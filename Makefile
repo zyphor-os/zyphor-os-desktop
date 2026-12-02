@@ -167,25 +167,17 @@ status:
 	git status
 
 add:
-	# Update Makefile
+	# Update main Makefile
 	git add Makefile
 	git commit -m "build: update Makefile"
 
-	# Update Ada Reforged Smart Downloads metadata
-	git add pkg/v2/reforged/apps/zyphor-smart-downloads/DEBIAN/control
-	git commit -m "pkg(ada): update Smart Downloads metadata"
+	# Update Ada Reforged ZyLearn Makefile
+	git add pkg/v2/reforged/apps/zylearn/Makefile
+	git commit -m "build(ada): update ZyLearn Makefile"
 
-	# Update Ada Reforged Smart Downloads post-install script
-	git add pkg/v2/reforged/apps/zyphor-smart-downloads/DEBIAN/postinst
-	git commit -m "fix(ada): update Smart Downloads post-install script"
-
-	# Update Bethany Smart Downloads metadata
-	git add pkg/v3/apps/zyphor-smart-downloads/DEBIAN/control
-	git commit -m "pkg(bethany): update Smart Downloads metadata"
-
-	# Update Bethany Smart Downloads post-install script
-	git add pkg/v3/apps/zyphor-smart-downloads/DEBIAN/postinst
-	git commit -m "fix(bethany): update Smart Downloads post-install script"
+	# Update Bethany ZyLearn Makefile
+	git add pkg/v3/apps/zylearn/Makefile
+	git commit -m "build(bethany): update ZyLearn Makefile"
 
 push:
 	git push origin $(branch)
@@ -310,10 +302,10 @@ release:
 # 	zyphor build package pkg/v2/reforged/apps/zycamera-launcher/zycamera-launcher
 # 	mv pkg/v2/reforged/apps/zycamera-launcher/zycamera-launcher.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
 	
-# 	make -C pkg/v2/reforged/apps/zylearn clean
-# 	make -C pkg/v2/reforged/apps/zylearn
-# 	make -C pkg/v2/reforged/apps/zylearn deb
-# 	mv pkg/v2/reforged/apps/zylearn/zylearn.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z/ --verbose
+	make -C pkg/v2/reforged/apps/zylearn clean
+	make -C pkg/v2/reforged/apps/zylearn
+	make -C pkg/v2/reforged/apps/zylearn deb
+	mv pkg/v2/reforged/apps/zylearn/zylearn.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z/ --verbose
 	
 # 	zyphor build package pkg/v2/reforged/apps/zywin/zywin
 # 	mv pkg/v2/reforged/apps/zywin/zywin.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
@@ -321,8 +313,8 @@ release:
 # 	zyphor build package pkg/v2/reforged/apps/zywin-ui/zywin-ui
 # 	mv pkg/v2/reforged/apps/zywin-ui/zywin-ui.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
 
-	zyphor build package pkg/v2/reforged/apps/zyphor-smart-downloads
-	mv pkg/v2/reforged/apps/zyphor-smart-downloads.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
+# 	zyphor build package pkg/v2/reforged/apps/zyphor-smart-downloads
+# 	mv pkg/v2/reforged/apps/zyphor-smart-downloads.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
 
 # V3 UPDATES ===========================================================
 
@@ -385,10 +377,10 @@ release:
 # 	zyphor build package pkg/v3/apps/zyphor-cli
 # 	mv pkg/v3/apps/zyphor-cli.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
 
-# 	make -C pkg/v3/apps/zylearn clean
-# 	make -C pkg/v3/apps/zylearn
-# 	make -C pkg/v3/apps/zylearn deb
-# 	mv pkg/v3/apps/zylearn/zylearn.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z/ --verbose
+	make -C pkg/v3/apps/zylearn clean
+	make -C pkg/v3/apps/zylearn
+	make -C pkg/v3/apps/zylearn deb
+	mv pkg/v3/apps/zylearn/zylearn.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z/ --verbose
 	
 # 	zyphor build package pkg/v3/apps/zywin/zywin
 # 	mv pkg/v3/apps/zywin/zywin.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
@@ -409,8 +401,8 @@ release:
 # 	zyphor build package pkg/v3/apps/zyphor-whats-new
 # 	mv pkg/v3/apps/zyphor-whats-new.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
 
-	zyphor build package pkg/v3/apps/zyphor-smart-downloads
-	mv pkg/v3/apps/zyphor-smart-downloads.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
+# 	zyphor build package pkg/v3/apps/zyphor-smart-downloads
+# 	mv pkg/v3/apps/zyphor-smart-downloads.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
 
 # 	---
 
