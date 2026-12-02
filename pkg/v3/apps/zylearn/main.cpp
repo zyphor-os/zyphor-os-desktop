@@ -34,7 +34,7 @@ using std::vector;
 
 namespace {
 
-constexpr const char *VERSION = "1.2.0";
+constexpr const char *VERSION = "1.3.1";
 constexpr const char *REPO_URL = "https://github.com/zyphor-os/zyphor-os-minimal";
 constexpr const char *REPO_DIR = "zyphor-os-minimal";
 constexpr const char *DEFAULT_LESSONS_DIR = "/usr/share/zylearn/lessons";
