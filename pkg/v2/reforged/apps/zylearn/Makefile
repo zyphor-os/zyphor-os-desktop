@@ -1,4 +1,4 @@
-VERSION := 1.3.0-r4
+VERSION := 1.3.1-r5
 ARCH    := $(shell dpkg --print-architecture 2>/dev/null || echo amd64)
 
 CXX      ?= g++
