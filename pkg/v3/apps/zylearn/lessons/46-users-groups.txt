@@ -1,0 +1,24 @@
+# Users and groups
+
+Every user has a number (UID) and belongs to groups (GIDs).
+
+  whoami          your user name            id        your UID, GID and groups
+  groups          your groups               getent passwd NAME   look a user up
+  /etc/passwd     one line per user:  name:x:UID:GID:comment:home:shell
+  /etc/group      one line per group
+
+The "x" in passwd means the password hash lives in /etc/shadow (root only).
+
+Try it:
+  whoami                    
+  id                        uid=1000(you) gid=1000(you) groups=...
+  groups                    
+  getent passwd root        root:x:0:0:root:/root:/bin/bash
+  grep '^sudo' /etc/group   who may use sudo?
+
+Challenge (verify with: zylearn check 46-users-groups)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/users
+  2. Save your user name:   whoami > ~/zylearn-practice/users/me.txt
+  3. Save your id details:   id > ~/zylearn-practice/users/id.txt
+  4. Save the root account line:   getent passwd root > ~/zylearn-practice/users/root-entry.txt
+  5. Save the sudo group line:   grep '^sudo' /etc/group > ~/zylearn-practice/users/sudo-group.txt

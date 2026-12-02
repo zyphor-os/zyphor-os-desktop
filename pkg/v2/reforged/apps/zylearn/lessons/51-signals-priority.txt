@@ -1,0 +1,34 @@
+# Signals, kill and priority
+
+kill does not always kill - it SENDS A SIGNAL.
+
+  kill PID          SIGTERM (15): please stop, clean up      kill -l  list all signals
+  kill -9 PID       SIGKILL: cannot be ignored - last resort
+  kill -STOP / -CONT PID   pause / resume
+  pkill NAME        signal by name       killall NAME   same, exact name
+  nice -n 10 CMD    start with lower priority (-20 high ... 19 low); renice changes it
+
+Scripts can catch signals with:  trap 'echo caught' TERM
+
+Try it:
+  sleep 300 &          
+  kill $!              polite stop
+  pgrep -a sleep       find by name
+  kill -l              all signal names
+  nice -n 10 sleep 5   low priority
+
+Challenge (verify with: zylearn check 51-signals-priority)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/signals && cd ~/zylearn-practice/signals
+  2. Save the signal list:   kill -l > signals.txt
+  3. Show your priority when run with nice 10:   nice -n 10 nice > nice.txt
+  4. Write a script that catches SIGTERM:
+       cat > trap.sh <<'EOF'
+       #!/bin/bash
+       trap 'echo "caught it" > "$HOME/zylearn-practice/signals/trapped.txt"; exit 0' TERM
+       sleep 30 &
+       wait $!
+       EOF
+  5. Run it, then send SIGTERM:
+       chmod 755 trap.sh
+       ./trap.sh &
+       sleep 1; kill -TERM $!; wait; sleep 1

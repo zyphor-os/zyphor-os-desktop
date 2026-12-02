@@ -1,0 +1,3 @@
+report5.txt exists | exists | ~/zylearn-practice/wild/report5.txt | hint: touch report{1..5}.txt
+proj/tests folder exists | dir | ~/zylearn-practice/wild/proj/tests | hint: mkdir -p proj/{src,docs,tests}
+reports.txt lists 5 files | lines-at-least | ~/zylearn-practice/wild/reports.txt | 5 | hint: ls report*.txt > reports.txt

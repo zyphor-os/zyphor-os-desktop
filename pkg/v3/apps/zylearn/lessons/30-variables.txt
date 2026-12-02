@@ -1,0 +1,26 @@
+# Shell variables
+
+A variable stores a value. No spaces around "=" !
+
+  name="Mark"          create it
+  echo "$name"         use it ($ reads the value)
+  echo "${name}ly"     braces mark where the name ends
+  export NAME=value    also pass it to programs you start
+  unset name           remove it
+  env                  list exported variables
+
+Handy built-ins: $HOME  $USER  $PWD  $HOSTNAME  $SHELL
+
+Try it:
+  city=Manila              
+  echo "I live in $city"   
+  export EDITOR=nano       child programs can see it
+  bash -c 'echo $EDITOR'   proves export works
+  env | grep HOME          find a variable
+  echo $SHELL $USER        built-in variables
+
+Challenge (verify with: zylearn check 30-variables)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/vars
+  2. Store text in a variable and save it:   greeting="Hello Linux" && echo "$greeting" > ~/zylearn-practice/vars/greeting.txt
+  3. Save your user name:   echo "$USER" > ~/zylearn-practice/vars/user.txt
+  4. Export a variable and read it from a child shell:   export COURSE=zylearn && bash -c 'echo $COURSE' > ~/zylearn-practice/vars/exported.txt

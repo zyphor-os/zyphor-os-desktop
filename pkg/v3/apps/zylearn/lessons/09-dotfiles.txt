@@ -1,0 +1,21 @@
+# Hidden files and your home folder
+
+Names that start with "." are hidden. Programs keep their settings there:
+
+  ~/.bashrc          settings for your shell
+  ~/.config/         settings for most desktop apps (XFCE, editors ...)
+  ~/.local/share/    app data       ~/.cache/   disposable cache
+
+Back up a dotfile before you edit it - one typo can break your shell.
+
+Try it:
+  ls -a ~                      show hidden files too
+  ls -A ~                      same, without . and ..
+  ls ~/.config                 app settings
+  head ~/.bashrc               peek at your shell settings
+  cp ~/.bashrc ~/.bashrc.bak   make a backup before editing
+
+Challenge (verify with: zylearn check 09-dotfiles)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/dots
+  2. Save everything in your home folder:   ls -A ~ > ~/zylearn-practice/dots/home-all.txt
+  3. Make your own hidden file:   echo "export EDITOR=nano" > ~/zylearn-practice/dots/.myrc

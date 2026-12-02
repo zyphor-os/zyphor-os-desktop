@@ -1,0 +1,31 @@
+# Writing files from the shell: here-docs and tee
+
+A here-document feeds several lines into a command until a marker line:
+
+  cat > file.txt <<'EOF'
+  line one
+  line two
+  EOF
+
+The closing EOF must be at the START of its own line. Quoting 'EOF' stops
+the shell from expanding $variables inside.
+
+tee writes to a file AND shows the output:  command | tee file.txt
+tee -a adds to the end of the file instead of replacing it.
+
+Try it:
+  cat > notes.txt <<'EOF'          start typing; finish with EOF
+  echo hi | tee out.txt            print and save
+  echo more | tee -a out.txt       append
+  ls /etc | tee list.txt | wc -l   save AND count
+
+Challenge (verify with: zylearn check 26-heredocs-tee)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/heredoc && cd ~/zylearn-practice/heredoc
+  2. Write a 3-line file:
+       cat > notes.txt <<'EOF'
+       Zyphor OS is Debian based
+       I am learning Linux
+       This is line three
+       EOF
+  3. Use tee to save a line:   echo "logged" | tee log.txt
+  4. Append a second line with tee -a:   echo "second" | tee -a log.txt

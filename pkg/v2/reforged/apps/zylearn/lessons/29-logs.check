@@ -1,0 +1,3 @@
+loglist.txt lists logs | lines-at-least | ~/zylearn-practice/logs/loglist.txt | 3 | hint: ls /var/log > loglist.txt
+dpkg-tail.txt is not empty | nonempty | ~/zylearn-practice/logs/dpkg-tail.txt | hint: tail -n 20 /var/log/dpkg.log > file
+dpkg-count.txt names the log | contains | ~/zylearn-practice/logs/dpkg-count.txt | dpkg.log | hint: wc -l /var/log/dpkg.log > file

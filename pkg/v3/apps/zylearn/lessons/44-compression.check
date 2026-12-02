@@ -1,0 +1,3 @@
+numbers.txt.gz exists | exists | ~/zylearn-practice/compress/numbers.txt.gz | hint: gzip -k numbers.txt
+last.txt holds 1000 | contains | ~/zylearn-practice/compress/last.txt | 1000 | hint: zcat numbers.txt.gz | tail -1 > last.txt
+nums.zip exists | exists | ~/zylearn-practice/compress/nums.zip | hint: sudo apt install zip, then: zip nums.zip numbers.txt

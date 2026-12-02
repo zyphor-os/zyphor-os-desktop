@@ -1,0 +1,18 @@
+# Checksums: is this file really intact?
+
+A checksum is a fingerprint of a file's content. If even one byte changes,
+the fingerprint changes. Always verify downloaded ISOs and installers!
+
+  sha256sum FILE > FILE.sha256     create a fingerprint
+  sha256sum -c FILE.sha256         check it  (prints OK or FAILED)
+  md5sum FILE                      older, fine for accidents, not for security
+
+Try it:
+  sha256sum /etc/hostname   show a fingerprint
+  sha256sum -c SHA256SUMS   check downloaded files against the publisher's list
+
+Challenge (verify with: zylearn check 45-checksums)
+  1. Create a file:   mkdir -p ~/zylearn-practice/checksum && cd ~/zylearn-practice/checksum && echo "zyphor" > data.txt
+  2. Make its fingerprint:   sha256sum data.txt > data.sha256
+  3. Verify it:   sha256sum -c data.sha256 > verify.txt
+  4. Tamper with the file, then verify again:   echo "tamper" >> data.txt && sha256sum -c data.sha256 > broken.txt 2>&1

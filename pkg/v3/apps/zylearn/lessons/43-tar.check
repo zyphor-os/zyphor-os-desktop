@@ -1,0 +1,3 @@
+backup.tar.gz exists | exists | ~/zylearn-practice/tar/backup.tar.gz | hint: tar -czf backup.tar.gz -C folder project
+contents.txt lists project/a.txt | contains | ~/zylearn-practice/tar/contents.txt | project/a.txt | hint: tar -tzf backup.tar.gz > contents.txt
+restore/project/b.txt exists | exists | ~/zylearn-practice/tar/restore/project/b.txt | hint: tar -xzf backup.tar.gz -C restore

@@ -1,0 +1,3 @@
+hello.txt arrived on main | exists | ~/zylearn-practice/gitbranch/hello.txt | hint: git merge feature/hello while on main
+graph.txt shows the feature commit | contains | ~/zylearn-practice/gitbranch/graph.txt | add hello | hint: git log --oneline --graph --all > graph.txt
+branches.txt lists the feature branch | contains | ~/zylearn-practice/gitbranch/branches.txt | feature/hello | hint: git branch > branches.txt

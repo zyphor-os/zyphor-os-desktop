@@ -1,0 +1,3 @@
+df.txt has the table | contains | ~/zylearn-practice/disk/df.txt | Filesystem | hint: df -h > df.txt
+du.txt names the folder | contains | ~/zylearn-practice/disk/du.txt | zylearn-practice | hint: du -sh ~/zylearn-practice > du.txt
+biggest.txt lists 3+ folders | lines-at-least | ~/zylearn-practice/disk/biggest.txt | 3 | hint: du -h --max-depth=1 /usr 2>/dev/null | sort -h | tail -5 > file

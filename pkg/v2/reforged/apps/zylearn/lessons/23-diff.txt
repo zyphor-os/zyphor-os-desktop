@@ -1,0 +1,22 @@
+# Comparing files with diff
+
+  diff A B        show what differs (< from A, > from B)
+  diff -u A B     "unified" format - the one git and patches use
+  diff -y A B     side by side
+  cmp A B         just tell me if they differ (byte by byte)
+  comm A B        compare two SORTED files in three columns
+
+Exit status: 0 = identical, 1 = different.
+
+Try it:
+  diff v1.txt v2.txt      classic format
+  diff -u v1.txt v2.txt   unified format
+  diff -y v1.txt v2.txt   side by side
+  diff -r dirA dirB       compare two folders
+  cmp a.bin b.bin         binary files
+
+Challenge (verify with: zylearn check 23-diff)
+  1. Create two versions:   mkdir -p ~/zylearn-practice/diff && cd ~/zylearn-practice/diff && printf "one\ntwo\nthree\n" > v1.txt && printf "one\n2\nthree\nfour\n" > v2.txt
+  2. Save the unified diff:   diff -u v1.txt v2.txt > changes.diff
+  3. Save the plain diff:   diff v1.txt v2.txt > plain.diff
+  4. Lines both files share:   comm -12 <(sort v1.txt) <(sort v2.txt) > common.txt

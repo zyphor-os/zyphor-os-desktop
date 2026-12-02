@@ -1,0 +1,21 @@
+# Finding files with find
+
+find walks through folders and tests every file it meets:
+
+  find WHERE -name "pattern"     by name (quote the pattern!)
+  -type f / -type d              only files / only folders
+  -mtime -1                      changed in the last day
+  -size +1M                      bigger than 1 megabyte
+  -maxdepth 1                    do not go into sub-folders
+
+Try it:
+  find ~ -name "*.txt"                           every .txt under your home
+  find /etc -maxdepth 1 -type f -name '*.conf'   only the top level of /etc
+  find ~ -type d -name "zylearn*"                folders only
+  find ~/zylearn-practice -mtime -1              changed in the last day
+  find /var/log -size +1M 2>/dev/null            big logs, hide permission errors
+
+Challenge (verify with: zylearn check 10-find)
+  1. Create practice files:   mkdir -p ~/zylearn-practice/find && touch ~/zylearn-practice/find/{a,b,c}.txt
+  2. Find every .txt file in the folder:   find ~/zylearn-practice/find -type f -name "*.txt" > ~/zylearn-practice/find/found.txt
+  3. Find the .conf files directly in /etc:   find /etc -maxdepth 1 -name "*.conf" > ~/zylearn-practice/find/etc-confs.txt

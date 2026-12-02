@@ -1,0 +1,3 @@
+headers.txt has an HTTP status | contains | ~/zylearn-practice/web/headers.txt | HTTP | hint: curl -sI https://example.com > headers.txt (needs internet)
+page.html has the page | contains | ~/zylearn-practice/web/page.html | Example Domain | hint: curl -sL -o page.html https://example.com
+page-wget.html was downloaded | nonempty | ~/zylearn-practice/web/page-wget.html | hint: wget -q -O page-wget.html https://example.com

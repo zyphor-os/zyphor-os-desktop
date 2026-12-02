@@ -1,0 +1,23 @@
+# Output streams: stdout and stderr
+
+Every program has three streams:
+
+  0  stdin   input        1  stdout   normal output        2  stderr   errors
+
+  cmd > file         saves stdout only (errors still appear on screen)
+  cmd 2> file        saves stderr only
+  cmd > file 2>&1    saves both in one file       (short form:  cmd &> file)
+  cmd 2>/dev/null    throw the errors away (/dev/null is a black hole)
+
+Try it:
+  ls /etc /nope                              one result, one error
+  ls /etc /nope > out.txt                    error still shows
+  ls /etc /nope 2> err.txt                   stdout shows, error saved
+  ls /etc /nope > all.txt 2>&1               everything saved
+  find / -name '*.conf' 2>/dev/null | head   hide permission errors
+
+Challenge (verify with: zylearn check 27-stderr)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/streams && cd ~/zylearn-practice/streams
+  2. Save only the error message:   ls /nonexistent-folder 2> error.txt
+  3. Save output AND errors together:   ls /etc /nonexistent-folder > both.txt 2>&1
+  4. Search /etc and hide the errors:   find /etc -name shadow 2>/dev/null > found.txt

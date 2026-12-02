@@ -1,0 +1,3 @@
+double.txt expanded the variable | contains | ~/zylearn-practice/quoting/double.txt | Hello Zyphor | hint: echo "Hello $name" > double.txt
+single.txt stayed literal | contains | ~/zylearn-practice/quoting/single.txt | name | hint: single quotes: echo 'Hello $name' > single.txt
+listing.txt shows the spaced name | contains | ~/zylearn-practice/quoting/listing.txt | my file.txt | hint: touch "my file.txt" (with quotes!)

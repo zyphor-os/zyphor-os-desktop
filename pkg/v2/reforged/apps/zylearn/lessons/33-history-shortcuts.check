@@ -1,0 +1,3 @@
+history.txt has your commands | lines-at-least | ~/zylearn-practice/hist/history.txt | 5 | hint: history 20 > history.txt (type some commands first)
+recent.txt has 3+ lines | lines-at-least | ~/zylearn-practice/hist/recent.txt | 3 | hint: history 5 > recent.txt
+histsize.txt holds a number | nonempty | ~/zylearn-practice/hist/histsize.txt | hint: echo $HISTSIZE > histsize.txt

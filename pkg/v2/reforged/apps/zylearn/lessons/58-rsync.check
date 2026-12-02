@@ -1,0 +1,2 @@
+dst/hello.txt was copied | contains | ~/zylearn-practice/rsync/dst/hello.txt | rsync works | hint: rsync -av src/ dst/ (note the trailing slashes)
+dry.txt is an rsync report | contains | ~/zylearn-practice/rsync/dry.txt | sending incremental file list | hint: rsync -avn src/ dst/ > dry.txt

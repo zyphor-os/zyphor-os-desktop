@@ -1,0 +1,25 @@
+# Scheduling jobs with cron
+
+cron runs commands on a schedule. A crontab line has 5 time fields:
+
+  minute  hour  day-of-month  month  day-of-week   command
+  30      2     *             *      *             /home/you/backup.sh
+
+  *  = every      */10 = every 10      1-5 = Monday to Friday
+  @daily  @hourly  @reboot   are shortcuts
+
+  crontab -e    edit YOUR crontab         crontab -l   list it
+Use full paths in cron - it has a tiny PATH. (systemd timers are the modern alternative.)
+
+Try it:
+  crontab -l                         show your jobs
+  crontab -e                         edit them
+  ls /etc/cron.d /etc/cron.daily     system jobs
+  grep CRON /var/log/syslog | tail   did it run?
+
+Challenge (verify with: zylearn check 42-cron)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/cron && cd ~/zylearn-practice/cron
+  2. Write two schedule lines into a practice file (daily 02:30, and every 10 minutes):
+       echo "30 2 * * * $HOME/backup.sh" > mycron.txt
+       echo "*/10 * * * * echo tick >> $HOME/tick.log" >> mycron.txt
+  3. Save what your real crontab holds (this is safe, nothing is installed):   crontab -l > crontab-now.txt 2>&1

@@ -1,0 +1,4 @@
+demo_key exists | exists | ~/zylearn-practice/ssh/demo_key | hint: ssh-keygen -t ed25519 -f demo_key -N ""
+demo_key is private (600) | mode | ~/zylearn-practice/ssh/demo_key | 600 | hint: ssh-keygen sets this for you - do not chmod it open
+demo_key.pub is an ed25519 key | contains | ~/zylearn-practice/ssh/demo_key.pub | ssh-ed25519 | hint: the .pub file is the public half
+fingerprint.txt shows SHA256 | contains | ~/zylearn-practice/ssh/fingerprint.txt | SHA256 | hint: ssh-keygen -lf demo_key.pub > fingerprint.txt

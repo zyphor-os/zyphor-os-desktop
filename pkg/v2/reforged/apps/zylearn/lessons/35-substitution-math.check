@@ -1,0 +1,3 @@
+date.txt has a date | nonempty | ~/zylearn-practice/subst/date.txt | hint: today=$(date +%F); echo "$today" > date.txt
+math.txt holds 42 | contains | ~/zylearn-practice/subst/math.txt | 42 | hint: echo $((6 * 7)) > math.txt
+count.txt has the sentence | contains | ~/zylearn-practice/subst/count.txt | files in /etc: | hint: echo "files in /etc: $(ls /etc | wc -l)" > count.txt

@@ -1,0 +1,25 @@
+# Links: shortcuts between files
+
+A symbolic link (symlink) is a shortcut that points to another path.
+A hard link is a second name for the very same data.
+
+  ln -s TARGET LINKNAME     create a symlink
+  ln TARGET LINKNAME        create a hard link
+  readlink LINKNAME         where does the symlink point?
+
+ls -l shows symlinks as  name -> target.  If you delete the target, a
+symlink breaks; a hard link keeps working.
+
+Try it:
+  cd ~/zylearn-practice     
+  echo hi > orig.txt        
+  ln -s orig.txt soft.txt   symlink
+  ln orig.txt hard.txt      hard link
+  ls -l                     see  soft.txt -> orig.txt
+  readlink soft.txt         orig.txt
+
+Challenge (verify with: zylearn check 13-links)
+  1. Create the folder and a file:   mkdir -p ~/zylearn-practice/links && cd ~/zylearn-practice/links && echo "original" > data.txt
+  2. Make a symlink:   ln -s data.txt soft.txt
+  3. Make a hard link:   ln data.txt hard.txt
+  4. Save where the symlink points:   readlink soft.txt > where.txt

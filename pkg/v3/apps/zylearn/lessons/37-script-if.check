@@ -1,0 +1,3 @@
+check.sh is executable | mode | ~/zylearn-practice/ifelse/check.sh | 755 | hint: chmod 755 check.sh
+exists.txt says exists | contains | ~/zylearn-practice/ifelse/exists.txt | exists | hint: ./check.sh /etc/passwd > exists.txt
+missing.txt says missing | contains | ~/zylearn-practice/ifelse/missing.txt | missing | hint: ./check.sh /no/such/file > missing.txt

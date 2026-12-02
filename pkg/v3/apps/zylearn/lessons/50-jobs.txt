@@ -1,0 +1,26 @@
+# Background jobs
+
+Run long tasks without blocking your terminal:
+
+  command &        start in the background       jobs     list your jobs
+  Ctrl+Z           pause the running command     bg %1    resume it in background
+  fg %1            bring job 1 back              wait     wait for all jobs
+  nohup cmd &      keep running after you close the terminal
+  $!               PID of the last background job
+
+Try it:
+  sleep 100 &   [1] 12345
+  jobs          [1]+ Running sleep 100 &
+  fg %1         bring it forward; Ctrl+Z pauses it
+  bg %1         continue it in the background
+  kill %1       stop job 1
+
+Challenge (verify with: zylearn check 50-jobs)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/jobs && cd ~/zylearn-practice/jobs
+  2. Start a background sleep and list jobs:
+       sleep 120 &
+       jobs > jobs.txt
+  3. Stop it:   kill %1
+  4. Run a delayed job in the background and wait for it:
+       (sleep 2; echo "finished" > bg.txt) &
+       wait

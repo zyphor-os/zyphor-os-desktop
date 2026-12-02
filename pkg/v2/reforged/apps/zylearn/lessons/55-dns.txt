@@ -1,0 +1,22 @@
+# DNS: names to addresses
+
+DNS turns names (example.com) into IP addresses.
+
+  getent hosts NAME     ask the system resolver (what programs really use)
+  host NAME   /  dig NAME   query DNS directly  (sudo apt install dnsutils)
+  dig +short NAME           just the answer
+  /etc/hosts                your own name->IP list, checked first
+  /etc/resolv.conf          which DNS server you use
+
+Try it:
+  cat /etc/hosts              local names
+  cat /etc/resolv.conf        nameserver 127.0.0.53 ...
+  getent ahostsv4 localhost   
+  dig +short example.com      needs internet
+  host example.com            
+
+Challenge (verify with: zylearn check 55-dns)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/dns
+  2. Save your hosts file:   cat /etc/hosts > ~/zylearn-practice/dns/hosts.txt
+  3. Save your DNS settings:   cat /etc/resolv.conf > ~/zylearn-practice/dns/resolv.txt
+  4. Resolve localhost to IPv4:   getent ahostsv4 localhost > ~/zylearn-practice/dns/localhost.txt

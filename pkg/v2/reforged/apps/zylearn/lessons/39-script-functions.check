@@ -1,0 +1,4 @@
+greet.sh is executable | mode | ~/zylearn-practice/functions/greet.sh | 755 | hint: chmod 755 greet.sh add.sh
+add.sh is executable | mode | ~/zylearn-practice/functions/add.sh | 755 | hint: chmod 755 greet.sh add.sh
+greet.txt has the greeting | contains | ~/zylearn-practice/functions/greet.txt | Hello, Mark! | hint: ./greet.sh Mark > greet.txt
+sum.txt holds 42 | contains | ~/zylearn-practice/functions/sum.txt | 42 | hint: ./add.sh 20 22 > sum.txt

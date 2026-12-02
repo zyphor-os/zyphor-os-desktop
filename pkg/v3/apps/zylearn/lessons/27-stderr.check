@@ -1,0 +1,4 @@
+error.txt holds the error | contains | ~/zylearn-practice/streams/error.txt | nonexistent-folder | hint: ls /nonexistent-folder 2> error.txt
+both.txt holds output and error | contains | ~/zylearn-practice/streams/both.txt | nonexistent-folder | hint: ls /etc /nonexistent-folder > both.txt 2>&1
+both.txt also holds the listing | contains | ~/zylearn-practice/streams/both.txt | passwd | hint: the order matters: > file 2>&1
+found.txt lists /etc/shadow | contains | ~/zylearn-practice/streams/found.txt | shadow | hint: find /etc -name shadow 2>/dev/null > found.txt

@@ -1,0 +1,23 @@
+# umask and special permission bits
+
+umask decides the DEFAULT permissions of new files.
+  new files start at 666, new folders at 777, then the umask is subtracted:
+  umask 022 -> files 644, folders 755 (typical)     umask 077 -> files 600
+
+Special bits seen in ls -l:
+  s in the owner slot (-rwsr-xr-x)  setuid: runs with the OWNER's power (/usr/bin/passwd)
+  t at the end (drwxrwxrwt)         sticky: in /tmp, only owners can delete their files
+
+Try it:
+  umask                            0022
+  (umask 077; touch private.txt)   subshell, so it does not stick
+  ls -l private.txt                -rw-------
+  ls -ld /tmp                      drwxrwxrwt
+  ls -l /usr/bin/passwd            -rwsr-xr-x
+
+Challenge (verify with: zylearn check 49-umask-special)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/umask && cd ~/zylearn-practice/umask
+  2. Create a private file with umask 077:   (umask 077; touch private.txt)
+  3. Create a normal file with umask 022:   (umask 022; touch public.txt)
+  4. See the sticky bit on /tmp:   ls -ld /tmp > tmp-perms.txt
+  5. See the setuid bit on passwd:   ls -l /usr/bin/passwd > passwd-perms.txt

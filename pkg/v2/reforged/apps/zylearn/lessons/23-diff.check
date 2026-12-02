@@ -1,0 +1,3 @@
+changes.diff shows the added line | contains | ~/zylearn-practice/diff/changes.diff | +four | hint: diff -u v1.txt v2.txt > changes.diff
+plain.diff has several lines | lines-at-least | ~/zylearn-practice/diff/plain.diff | 3 | hint: diff v1.txt v2.txt > plain.diff
+common.txt contains three | contains | ~/zylearn-practice/diff/common.txt | three | hint: comm -12 <(sort v1.txt) <(sort v2.txt) > common.txt

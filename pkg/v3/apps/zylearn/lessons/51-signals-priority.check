@@ -1,0 +1,3 @@
+signals.txt lists SIGTERM | contains | ~/zylearn-practice/signals/signals.txt | SIGTERM | hint: kill -l > signals.txt
+nice.txt shows priority 10 | contains | ~/zylearn-practice/signals/nice.txt | 10 | hint: nice -n 10 nice > nice.txt
+trapped.txt proves the signal was caught | contains | ~/zylearn-practice/signals/trapped.txt | caught it | hint: run ./trap.sh & then kill -TERM $!

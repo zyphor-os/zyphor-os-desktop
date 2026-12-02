@@ -1,0 +1,4 @@
+preview.txt listed 3 files | lines-at-least | ~/zylearn-practice/safe/preview.txt | 3 | hint: ls data/*.tmp > preview.txt
+dryrun.txt shows the planned rm | contains | ~/zylearn-practice/safe/dryrun.txt | a.tmp | hint: echo rm data/*.tmp > dryrun.txt
+the backup still has the files | exists | ~/zylearn-practice/safe/data-backup/c.tmp | hint: cp -a data data-backup BEFORE deleting
+left.txt shows 0 files remain | contains | ~/zylearn-practice/safe/left.txt | 0 | hint: rm data/*.tmp; ls -A data | wc -l > left.txt

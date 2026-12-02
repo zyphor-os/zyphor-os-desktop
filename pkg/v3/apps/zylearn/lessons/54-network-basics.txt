@@ -1,0 +1,23 @@
+# Networking basics
+
+  ip addr  (ip -br addr)    your network interfaces and IP addresses
+  ip route                   where traffic goes; "default via" is your router
+  hostname  /  hostname -I   your machine name / your IP addresses
+  ping -c 3 HOST             is HOST reachable? (-c = how many tries)
+  nmcli device status        NetworkManager's view (desktop systems)
+
+lo is the loopback interface: 127.0.0.1, "this computer talking to itself".
+
+Try it:
+  ip -br addr           short interface list
+  ip route              default via 192.168.x.1 ...
+  hostname -I           your IPs
+  ping -c 3 127.0.0.1   always works
+  nmcli device status   
+
+Challenge (verify with: zylearn check 54-network-basics)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/net
+  2. Save the short address list:   ip -br addr > ~/zylearn-practice/net/addr.txt
+  3. Save the routing table:   ip route > ~/zylearn-practice/net/route.txt
+  4. Ping yourself 3 times:   ping -c 3 127.0.0.1 > ~/zylearn-practice/net/ping.txt
+  5. Save your machine name:   hostname > ~/zylearn-practice/net/hostname.txt

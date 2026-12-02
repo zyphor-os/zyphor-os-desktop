@@ -1,0 +1,23 @@
+# Getting help: man pages and --help
+
+Nobody remembers every option. Linux ships its own documentation:
+
+  COMMAND --help      short summary (fast)
+  man COMMAND         the full manual (q quits, /word searches, n = next hit)
+  man -k WORD         search all manuals for a keyword (same as apropos)
+  type COMMAND        is it a built-in? built-ins use "help COMMAND"
+
+Manual sections: 1 = commands, 5 = file formats, 8 = admin tools.
+
+Try it:
+  ls --help | head   quick reminder
+  man ls             full manual - press q to leave
+  man -k copy        which commands mention copy?
+  help cd            built-ins have no man page
+  man 5 passwd       section 5: the FILE format
+
+Challenge (verify with: zylearn check 12-getting-help)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/help
+  2. Save the start of ls --help:   ls --help | head -15 > ~/zylearn-practice/help/ls-help.txt
+  3. Save the start of grep --help:   grep --help | head -5 > ~/zylearn-practice/help/grep-help.txt
+  4. Save the start of the ls manual:   man ls | head -30 > ~/zylearn-practice/help/man-ls.txt

@@ -1,0 +1,3 @@
+which.txt points to bash | contains | ~/zylearn-practice/cmds/which.txt | bash | hint: which bash > file
+type.txt says builtin | contains | ~/zylearn-practice/cmds/type.txt | builtin | hint: type cd > file (cd is not a program)
+whereis.txt starts with ls: | contains | ~/zylearn-practice/cmds/whereis.txt | ls: | hint: whereis ls > file

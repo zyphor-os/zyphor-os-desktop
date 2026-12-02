@@ -1,0 +1,24 @@
+# Package tools: dpkg and apt maintenance
+
+apt is the friendly front end; dpkg works on single .deb files.
+
+  dpkg -l                  all installed packages     dpkg -L PKG   files a package installed
+  dpkg -S /path/file       which package owns a file  dpkg -i x.deb install a downloaded .deb
+  apt-cache policy PKG     installed vs available version
+  apt list --upgradable    updates waiting
+  sudo apt full-upgrade    install all updates        sudo apt autoremove   remove unused
+  sudo apt-mark hold PKG   stop a package from updating
+
+Try it:
+  dpkg -l | head                      
+  dpkg -L bash | head                 files from the bash package
+  dpkg -S $(which ls)                 coreutils: /usr/bin/ls
+  apt-cache policy bash               versions
+  apt list --upgradable 2>/dev/null   pending updates
+
+Challenge (verify with: zylearn check 60-dpkg-apt)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/dpkg
+  2. Save 20 installed packages:   dpkg -l | head -20 > ~/zylearn-practice/dpkg/installed.txt
+  3. Which package owns ls?:   dpkg -S $(which ls) > ~/zylearn-practice/dpkg/owner.txt
+  4. List 10 files that bash installed:   dpkg -L bash | head -10 > ~/zylearn-practice/dpkg/bash-files.txt
+  5. Save the version info of bash:   apt-cache policy bash > ~/zylearn-practice/dpkg/policy.txt

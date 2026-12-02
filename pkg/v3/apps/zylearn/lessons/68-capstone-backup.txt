@@ -1,0 +1,38 @@
+# Capstone: a backup script that runs by itself
+
+Time to combine everything: variables, $( ), tar, loops, exit codes and cron.
+
+The script will:
+  - pack a folder into a time-stamped .tar.gz,
+  - keep only the 3 newest backups (older ones are deleted),
+  - print a message.
+
+  set -euo pipefail      stop at the first error
+  date +%F-%H%M%S        a time stamp like 2026-12-02-153000
+  ls -1t | tail -n +4    everything after the 3 newest files
+
+Try it:
+  ./backup.sh                              run it
+  ls ~/zylearn-practice/capstone/backups   see the archives
+  tar -tzf BACKUPFILE                      check what is inside
+
+Challenge (verify with: zylearn check 68-capstone-backup)
+  1. Create the folders and some documents:
+       mkdir -p ~/zylearn-practice/capstone/documents && cd ~/zylearn-practice/capstone
+       touch documents/{report,notes,todo}.txt
+  2. Write backup.sh:
+       cat > backup.sh <<'EOF'
+       #!/bin/bash
+       set -euo pipefail
+       SRC="$HOME/zylearn-practice/capstone/documents"
+       DEST="$HOME/zylearn-practice/capstone/backups"
+       STAMP=$(date +%F-%H%M%S)
+       mkdir -p "$DEST"
+       tar -czf "$DEST/docs-$STAMP.tar.gz" -C "$(dirname "$SRC")" "$(basename "$SRC")"
+       echo "Backup created: docs-$STAMP.tar.gz"
+       ls -1t "$DEST" | tail -n +4 | while read -r old; do rm -- "$DEST/$old"; done
+       EOF
+  3. Make it executable:   chmod 755 backup.sh
+  4. Run it 4 times (one second apart), saving the last message:   for i in 1 2 3 4; do ./backup.sh > run.log; sleep 1; done
+  5. Count the backups (should be 3, not 4):   ls backups | wc -l > backup-count.txt
+  6. Write the cron line that would run it every night at 01:00:   echo "0 1 * * * $HOME/zylearn-practice/capstone/backup.sh" > cron-line.txt

@@ -1,0 +1,31 @@
+# Compiling a C program
+
+Linux is written in C, and compiling is one command.
+
+  sudo apt install build-essential     gcc, make and friends
+  gcc hello.c -o hello                 compile hello.c into the program "hello"
+  gcc -Wall -Wextra hello.c -o hello   turn on warnings (always do this!)
+  ./hello                              run it
+
+Stages: preprocess (gcc -E) -> compile (gcc -S) -> assemble (gcc -c) -> link.
+
+Try it:
+  gcc --version                
+  gcc -Wall hello.c -o hello   
+  ./hello                      
+  file hello                   ELF 64-bit executable
+  gcc -c hello.c               stop after making hello.o
+
+Challenge (verify with: zylearn check 64-gcc-compile)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/c && cd ~/zylearn-practice/c
+  2. Write hello.c:
+       cat > hello.c <<'EOF'
+       #include <stdio.h>
+       
+       int main(void) {
+           printf("Hello from C\n");
+           return 0;
+       }
+       EOF
+  3. Compile with warnings:   gcc -Wall -Wextra hello.c -o hello
+  4. Run it and save the output:   ./hello > run.txt

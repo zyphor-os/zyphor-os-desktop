@@ -1,0 +1,21 @@
+# Editing streams with sed
+
+sed edits text as it flows past - perfect for find-and-replace.
+
+  sed 's/old/new/' FILE       replace the FIRST "old" on each line
+  sed 's/old/new/g' FILE      replace ALL of them (g = global)
+  sed -n '2p' FILE            print only line 2
+  sed '/word/d' FILE          delete lines containing word
+  sed -i 's/a/b/' FILE        change the file IN PLACE (try -i.bak for a backup)
+
+Try it:
+  sed 's/cats/dogs/g' pets.txt   preview the change
+  sed -n '1,3p' pets.txt         lines 1 to 3
+  sed '/#/d' config.txt          drop comment lines
+  sed -i.bak 's/a/b/' f.txt      edit + keep f.txt.bak
+
+Challenge (verify with: zylearn check 20-sed)
+  1. Create a test file:   mkdir -p ~/zylearn-practice/sed && cd ~/zylearn-practice/sed && printf "I like cats\nCats are cute\nI like cats a lot\n" > pets.txt
+  2. Replace cats with dogs:   sed 's/cats/dogs/g' pets.txt > dogs.txt
+  3. Print only line 2:   sed -n '2p' pets.txt > line2.txt
+  4. Edit a copy in place:   cp pets.txt edit.txt && sed -i 's/like/love/' edit.txt

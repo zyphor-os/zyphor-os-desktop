@@ -1,0 +1,21 @@
+# File information: file, stat, ls -l
+
+Linux does not trust file extensions. Ask the system what a file really is:
+
+  file NAME     guess the type from the content
+  stat NAME     size, owner, permissions, timestamps
+  ls -lh        sizes in human units (K, M, G)
+  ls -lt        newest files first          ls -lS   biggest first
+
+Try it:
+  file /etc/passwd     ASCII text
+  file /usr/bin/ls     ELF executable
+  stat /etc/passwd     full details
+  ls -lh /etc | head   readable sizes
+  ls -lt ~ | head      newest first
+
+Challenge (verify with: zylearn check 14-file-info)
+  1. Create a file:   mkdir -p ~/zylearn-practice/info && echo "hello" > ~/zylearn-practice/info/a.txt
+  2. Identify it:   file ~/zylearn-practice/info/a.txt > ~/zylearn-practice/info/file.txt
+  3. Show its details:   stat ~/zylearn-practice/info/a.txt > ~/zylearn-practice/info/stat.txt
+  4. Newest files in /etc:   ls -lt /etc | head -10 > ~/zylearn-practice/info/newest.txt

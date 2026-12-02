@@ -1,0 +1,2 @@
+notes.txt has your first line | contains | ~/zylearn-practice/vim/notes.txt | I survived vim | hint: type exactly: I survived vim
+notes.txt has 3 lines | lines-at-least | ~/zylearn-practice/vim/notes.txt | 3 | hint: Esc, then :wq

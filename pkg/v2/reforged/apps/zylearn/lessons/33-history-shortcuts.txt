@@ -1,0 +1,26 @@
+# Work faster: history and keyboard shortcuts
+
+Your shell remembers what you typed.
+
+  history             numbered list of old commands      history 10   last 10
+  !!                  repeat the last command            sudo !!  = again, as root
+  !123                run command number 123             !$   last word of last command
+  Ctrl+R              search history as you type (Enter runs, Esc edits)
+
+  Ctrl+A / Ctrl+E     jump to start / end of the line    Ctrl+L   clear the screen
+  Ctrl+C              cancel                             Ctrl+D   exit / end of input
+  Tab                 auto-complete (press twice for choices)
+
+Try it:
+  history | tail -5          recent commands
+  !!                         repeat the last one
+  sudo !!                    forgot sudo? repeat it with sudo
+  mkdir -p ~/demo && cd !$   !$ reuses ~/demo
+  echo $HISTSIZE             how many are kept
+
+Challenge (verify with: zylearn check 33-history-shortcuts)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/hist
+  2. Save your last 20 commands:   history 20 > ~/zylearn-practice/hist/history.txt
+  3. Save the 5 most recent:   history 5 > ~/zylearn-practice/hist/recent.txt
+  4. Save how many commands are remembered:   echo $HISTSIZE > ~/zylearn-practice/hist/histsize.txt
+  5. Now try Ctrl+R: press it, type  mkdir , then Esc

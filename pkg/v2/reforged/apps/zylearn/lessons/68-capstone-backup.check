@@ -1,0 +1,4 @@
+backup.sh is executable | mode | ~/zylearn-practice/capstone/backup.sh | 755 | hint: chmod 755 backup.sh
+run.log has the success message | contains | ~/zylearn-practice/capstone/run.log | Backup created | hint: ./backup.sh > run.log
+only 3 backups were kept | contains | ~/zylearn-practice/capstone/backup-count.txt | 3 | hint: the ls -1t | tail -n +4 loop deletes the older ones
+cron-line.txt schedules backup.sh | contains | ~/zylearn-practice/capstone/cron-line.txt | backup.sh | hint: echo "0 1 * * * $HOME/zylearn-practice/capstone/backup.sh" > cron-line.txt

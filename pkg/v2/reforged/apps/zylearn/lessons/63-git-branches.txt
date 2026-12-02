@@ -1,0 +1,31 @@
+# Git branches
+
+A branch is a parallel line of work. Good habit: one branch per feature or fix.
+
+  git branch                   list branches (* = current)
+  git switch -c feature/x      create AND switch to a new branch
+  git switch main              go back to main
+  git merge feature/x          bring the branch's work into the current branch
+  git log --oneline --graph --all     draw the history
+
+If a merge conflicts, git marks the clash in the files - fix them, git add, commit.
+
+Try it:
+  git switch -c feature/login   new branch
+  git branch                    
+  git switch main               
+  git merge feature/login       
+  git branch -d feature/login   delete it after merging
+
+Challenge (verify with: zylearn check 63-git-branches)
+  1. Create a repository:   mkdir -p ~/zylearn-practice/gitbranch && cd ~/zylearn-practice/gitbranch && git init -q && git branch -M main
+  2. Identify yourself and commit a file:
+       git config user.name "Zylearn Student" && git config user.email "student@example.com"
+       echo "base" > base.txt && git add base.txt && git commit -qm "add base"
+  3. Create a feature branch and commit there:
+       git switch -c feature/hello
+       echo "hello" > hello.txt && git add hello.txt && git commit -qm "add hello"
+  4. Go back and merge it:   git switch main && git merge feature/hello
+  5. Save the graph and the branch list:
+       git log --oneline --graph --all > graph.txt
+       git branch > branches.txt

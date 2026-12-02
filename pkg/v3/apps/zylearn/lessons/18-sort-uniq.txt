@@ -1,0 +1,21 @@
+# Sorting and counting: sort and uniq
+
+  sort FILE        alphabetical order          sort -r   reverse
+  sort -n FILE     numeric order               sort -u   sort + remove duplicates
+  uniq             removes REPEATED NEIGHBOURS (so sort first!)
+  uniq -c          counts how often each line appears
+
+The classic "top list" recipe:  sort | uniq -c | sort -rn
+
+Try it:
+  sort names.txt                        A to Z
+  sort -n numbers.txt                   2 before 10
+  sort names.txt | uniq                 remove duplicates
+  sort names.txt | uniq -c              count them
+  sort names.txt | uniq -c | sort -rn   most common first
+
+Challenge (verify with: zylearn check 18-sort-uniq)
+  1. Create a word list:   mkdir -p ~/zylearn-practice/sortuniq && cd ~/zylearn-practice/sortuniq && printf "pear\napple\npear\nfig\napple\npear\n" > words.txt
+  2. Sort it:   sort words.txt > sorted.txt
+  3. Keep each word once:   sort -u words.txt > unique.txt
+  4. Top list with counts:   sort words.txt | uniq -c | sort -rn > counts.txt

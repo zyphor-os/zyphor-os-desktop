@@ -1,0 +1,4 @@
+mycron.txt has 2 schedules | lines-at-least | ~/zylearn-practice/cron/mycron.txt | 2 | hint: use >> for the second line
+mycron.txt schedules backup.sh | contains | ~/zylearn-practice/cron/mycron.txt | backup.sh | hint: echo "30 2 * * * $HOME/backup.sh" > mycron.txt
+mycron.txt has the tick job | contains | ~/zylearn-practice/cron/mycron.txt | tick | hint: echo "*/10 * * * * echo tick >> $HOME/tick.log" >> mycron.txt
+crontab-now.txt was saved | nonempty | ~/zylearn-practice/cron/crontab-now.txt | hint: crontab -l > crontab-now.txt 2>&1

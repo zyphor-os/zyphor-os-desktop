@@ -1,0 +1,2 @@
+home-all.txt has entries | lines-at-least | ~/zylearn-practice/dots/home-all.txt | 1 | hint: ls -A ~ > file
+.myrc exists and sets EDITOR | contains | ~/zylearn-practice/dots/.myrc | EDITOR=nano | hint: echo "export EDITOR=nano" > .myrc

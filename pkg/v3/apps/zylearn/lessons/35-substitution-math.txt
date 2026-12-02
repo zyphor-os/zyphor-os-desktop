@@ -1,0 +1,22 @@
+# Command substitution and arithmetic
+
+  $(command)    run a command and paste its output right here
+  $((2 + 3))    do integer arithmetic
+  `command`     old style of $( ) - avoid it, it nests badly
+
+Examples:  today=$(date +%F)   echo "Files: $(ls | wc -l)"   echo $((7 * 6))
+Division is whole numbers only: $((7 / 2)) is 3.
+
+Try it:
+  date +%F                                     2026-12-02 style
+  today=$(date +%F)                            
+  echo "Today is $today"                       
+  echo $((6 * 7))                              42
+  echo "Entries in /etc: $(ls /etc | wc -l)"   
+  echo $((17 % 5))                             remainder: 2
+
+Challenge (verify with: zylearn check 35-substitution-math)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/subst
+  2. Save today's date:   today=$(date +%F) && echo "$today" > ~/zylearn-practice/subst/date.txt
+  3. Save the answer to 6 x 7:   echo $((6 * 7)) > ~/zylearn-practice/subst/math.txt
+  4. Save a sentence with a count in it:   echo "files in /etc: $(ls /etc | wc -l)" > ~/zylearn-practice/subst/count.txt

@@ -1,0 +1,4 @@
+errors.txt has 2 lines | lines-at-least | ~/zylearn-practice/greppower/errors.txt | 2 | hint: grep ERROR app.log > errors.txt
+not-info.txt has 3 lines | lines-at-least | ~/zylearn-practice/greppower/not-info.txt | 3 | hint: grep -v INFO app.log > not-info.txt
+problems.txt has 3 lines | lines-at-least | ~/zylearn-practice/greppower/problems.txt | 3 | hint: grep -E "ERROR|WARN" app.log > problems.txt
+files.txt lists app.log | contains | ~/zylearn-practice/greppower/files.txt | app.log | hint: grep -rl timeout . > files.txt

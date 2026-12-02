@@ -1,0 +1,30 @@
+# Asking questions: read and case
+
+  read -p "Question: " answer     wait for the user to type, store in $answer
+  case "$answer" in               choose between many options
+    1) echo "one" ;;
+    2|two) echo "two" ;;          | means "or"
+    *) echo "unknown" ;;          * is the catch-all
+  esac
+
+Scripts can also read piped input:  echo 2 | ./menu.sh
+
+Try it:
+  read -p "Your name: " n; echo "Hi $n"   interactive
+  echo Mark | ./ask.sh                    feed the answer through a pipe
+
+Challenge (verify with: zylearn check 41-script-input-case)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/menu && cd ~/zylearn-practice/menu
+  2. Write menu.sh:
+       cat > menu.sh <<'EOF'
+       #!/bin/bash
+       read -p "Pick 1 or 2: " choice
+       case "$choice" in
+         1) echo "You chose option one" ;;
+         2) echo "You chose option two" ;;
+         *) echo "Unknown choice" ;;
+       esac
+       EOF
+  3. Make it executable:   chmod 755 menu.sh
+  4. Answer 2 through a pipe:   echo 2 | ./menu.sh > menu-out.txt
+  5. Answer 9 through a pipe:   echo 9 | ./menu.sh > menu-bad.txt

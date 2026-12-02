@@ -1,0 +1,3 @@
+ls-help.txt has 10+ lines | lines-at-least | ~/zylearn-practice/help/ls-help.txt | 10 | hint: ls --help | head -15 > file
+grep-help.txt has 3+ lines | lines-at-least | ~/zylearn-practice/help/grep-help.txt | 3 | hint: grep --help | head -5 > file
+man-ls.txt has 5+ lines | lines-at-least | ~/zylearn-practice/help/man-ls.txt | 5 | hint: man ls | head -30 > file (sudo apt install man-db if missing)

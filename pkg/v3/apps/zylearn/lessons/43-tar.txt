@@ -1,0 +1,21 @@
+# Archives with tar
+
+tar bundles many files into one. Add gzip and it is also compressed.
+
+  tar -czf out.tar.gz FOLDER      create     (c create, z gzip, f file name)
+  tar -tzf out.tar.gz             list the contents
+  tar -xzf out.tar.gz             extract here
+  tar -xzf out.tar.gz -C DEST     extract into DEST
+
+Remember it as: "Create Zee File" and "eXtract Zee File".
+
+Try it:
+  tar -czf docs.tar.gz ~/Documents   make an archive
+  tar -tzf docs.tar.gz | head        look inside
+  tar -xzf docs.tar.gz -C /tmp       unpack into /tmp
+
+Challenge (verify with: zylearn check 43-tar)
+  1. Create a project:   mkdir -p ~/zylearn-practice/tar/project && echo "hi" > ~/zylearn-practice/tar/project/a.txt && echo "yo" > ~/zylearn-practice/tar/project/b.txt
+  2. Pack it:   tar -czf ~/zylearn-practice/tar/backup.tar.gz -C ~/zylearn-practice/tar project
+  3. List the archive:   tar -tzf ~/zylearn-practice/tar/backup.tar.gz > ~/zylearn-practice/tar/contents.txt
+  4. Unpack into a new folder:   mkdir -p ~/zylearn-practice/tar/restore && tar -xzf ~/zylearn-practice/tar/backup.tar.gz -C ~/zylearn-practice/tar/restore

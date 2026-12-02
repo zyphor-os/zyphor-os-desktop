@@ -1,0 +1,2 @@
+jobs.txt lists the sleep job | contains | ~/zylearn-practice/jobs/jobs.txt | sleep | hint: sleep 120 & then jobs > jobs.txt
+bg.txt was written by the background job | contains | ~/zylearn-practice/jobs/bg.txt | finished | hint: run the ( ... ) & block, then wait

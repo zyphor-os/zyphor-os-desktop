@@ -1,0 +1,27 @@
+# Git basics: track your work
+
+Git records the history of a folder so you can undo mistakes and share work.
+
+  git init                  start tracking a folder
+  git status                what changed?              git diff   see the changes
+  git add FILE              stage a change             git add .  stage everything
+  git commit -m "message"   save a snapshot            git log --oneline   history
+  .gitignore                list of files git must ignore (passwords, build output)
+
+First time only:  git config --global user.name "Your Name"
+                  git config --global user.email "you@example.com"
+(sudo apt install git)
+
+Try it:
+  git init                       
+  git status                     
+  git add README.md              
+  git commit -m "first commit"   
+  git log --oneline              one line per commit
+
+Challenge (verify with: zylearn check 62-git-basics)
+  1. Create a repository:   mkdir -p ~/zylearn-practice/gitbasics && cd ~/zylearn-practice/gitbasics && git init
+  2. Tell git who you are (this repo only):   git config user.name "Zylearn Student" && git config user.email "student@example.com"
+  3. Make the first commit:   echo "# demo" > README.md && git add README.md && git commit -m "first commit"
+  4. Make a second commit:   echo "notes" > notes.txt && git add notes.txt && git commit -m "add notes"
+  5. Save the history:   git log --oneline > history.txt

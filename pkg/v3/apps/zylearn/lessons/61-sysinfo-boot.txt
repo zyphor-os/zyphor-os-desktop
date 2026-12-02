@@ -1,0 +1,27 @@
+# System information and how Linux boots
+
+Know your machine:
+
+  cat /etc/os-release   which distribution      uname -r   kernel version
+  lscpu                 processor               free -h    memory
+  lsblk                 disks and partitions    uptime -p  how long it has run
+  lspci / lsusb         hardware on PCI / USB
+
+The boot chain:  firmware (UEFI/BIOS) -> bootloader (GRUB) -> kernel + initramfs
+-> systemd (PID 1) -> services -> login screen.
+
+Try it:
+  cat /etc/os-release   
+  uname -r              6.x.x-amd64
+  lscpu | head          
+  free -h               
+  lsblk                 tree of disks
+  uptime -p             up 2 hours, 5 minutes
+
+Challenge (verify with: zylearn check 61-sysinfo-boot)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/sysinfo
+  2. Save the OS information:   cat /etc/os-release > ~/zylearn-practice/sysinfo/os.txt
+  3. Save the kernel version:   uname -r > ~/zylearn-practice/sysinfo/kernel.txt
+  4. Save the memory table:   free -h > ~/zylearn-practice/sysinfo/memory.txt
+  5. Save the disk layout:   lsblk > ~/zylearn-practice/sysinfo/disks.txt
+  6. Save the uptime:   uptime -p > ~/zylearn-practice/sysinfo/uptime.txt

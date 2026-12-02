@@ -1,0 +1,3 @@
+my-aliases.sh defines ll | contains | ~/zylearn-practice/alias/my-aliases.sh | alias ll | hint: alias ll='ls -lah'
+my-aliases.sh defines gs | contains | ~/zylearn-practice/alias/my-aliases.sh | alias gs | hint: alias gs='git status'
+alias-list.txt shows ll loaded | contains | ~/zylearn-practice/alias/alias-list.txt | alias ll | hint: source my-aliases.sh first, then: alias > alias-list.txt

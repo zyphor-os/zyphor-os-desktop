@@ -1,0 +1,2 @@
+emails.txt has 2 emails | lines-at-least | ~/zylearn-practice/regex/emails.txt | 2 | hint: grep -E '^[a-z]+@[a-z]+\.[a-z]+$' data.txt > emails.txt
+numbers.txt holds 12345 | contains | ~/zylearn-practice/regex/numbers.txt | 12345 | hint: grep -E '^[0-9]+$' data.txt > numbers.txt

@@ -1,0 +1,24 @@
+# Surviving vim
+
+vim is on every server, so learn the basics. It has MODES:
+
+  Normal mode (default)   keys are commands.    Esc always returns here
+  Insert mode             press i, then type normally
+  Command mode            press :  then a command
+
+  i  start typing         Esc  stop typing        :w  save       :q  quit
+  :wq  save and quit      :q!  quit WITHOUT saving
+  dd  delete line         yy  copy line           p   paste       u  undo
+  /word  search           :set number  show line numbers
+
+Tip: run  vimtutor  for a 30-minute interactive course.
+
+Try it:
+  vim notes.txt   open a file
+  vimtutor        interactive tutorial
+
+Challenge (verify with: zylearn check 25-vim)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/vim
+  2. Open a file:   vim ~/zylearn-practice/vim/notes.txt
+  3. Press i, type the line  I survived vim  then add two more lines of anything
+  4. Press Esc, then type  :wq  and Enter to save and quit

@@ -1,0 +1,23 @@
+# Slicing text: cut, tr and paste
+
+Small tools for reshaping text:
+
+  cut -d: -f1 FILE     split each line at ":" and keep field 1
+  cut -c1-5 FILE       keep characters 1 to 5
+  tr a-z A-Z           translate characters (lower to UPPER)
+  tr -s ' '            squeeze repeated spaces into one
+  tr -d '\r'           delete characters
+  paste A B            join files side by side (-d, sets the separator)
+
+Try it:
+  cut -d: -f1 /etc/passwd     all user names
+  cut -d: -f1,7 /etc/passwd   name and shell
+  echo 'a   b' | tr -s ' '    a b
+  echo hello | tr a-z A-Z     HELLO
+  paste -d, a.txt b.txt       1,a 2,b ...
+
+Challenge (verify with: zylearn check 19-cut-tr-paste)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/cut && cd ~/zylearn-practice/cut
+  2. List all user names:   cut -d: -f1 /etc/passwd > users.txt
+  3. Squeeze the spaces:   echo "hello   world" | tr -s " " > squeezed.txt
+  4. Join two lists with a comma:   printf "1\n2\n3\n" > nums.txt && printf "a\nb\nc\n" > letters.txt && paste -d, nums.txt letters.txt > pasted.txt

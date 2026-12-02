@@ -1,0 +1,19 @@
+# Loops: for and while
+
+  for i in 1 2 3; do echo "$i"; done          loop over a list
+  for f in *.txt; do wc -l "$f"; done         loop over files
+  for i in $(seq 1 5); do ... done            loop over a number range
+  while [ $i -le 3 ]; do ...; i=$((i+1)); done   loop while a test is true
+
+break leaves the loop, continue skips to the next round.
+
+Try it:
+  for n in 1 2 3; do echo "n=$n"; done                     
+  for f in /etc/hostname /etc/hosts; do wc -l "$f"; done   one result per file
+  i=1; while [ $i -le 3 ]; do echo $i; i=$((i+1)); done    count to 3
+
+Challenge (verify with: zylearn check 38-script-loops)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/loops && cd ~/zylearn-practice/loops
+  2. Count 1 to 5:   for i in 1 2 3 4 5; do echo "number $i"; done > counted.txt
+  3. Count lines in three files:   for f in /etc/hostname /etc/passwd /etc/hosts; do wc -l "$f"; done > linecounts.txt
+  4. Use a while loop:   i=1; while [ $i -le 3 ]; do echo "tick $i"; i=$((i+1)); done > ticks.txt

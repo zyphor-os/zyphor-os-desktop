@@ -1,0 +1,23 @@
+# Ports and sockets: ss
+
+Network services listen on numbered ports (ssh 22, web 80/443).
+
+  ss -tuln        listening TCP/UDP ports, numeric  (t tcp, u udp, l listening, n numbers)
+  ss -tulpn       also the program names (needs sudo)
+  ss -tn          current connections
+  python3 -m http.server 8000     a one-line web server for the current folder
+
+Only open the ports you need.
+
+Try it:
+  ss -tuln                      what is listening?
+  sudo ss -tulpn                which program owns each port
+  python3 -m http.server 8000   Ctrl+C to stop
+  curl -s localhost:8000        test it
+
+Challenge (verify with: zylearn check 59-ports-ss)
+  1. Create a folder with a page:   mkdir -p ~/zylearn-practice/ports && cd ~/zylearn-practice/ports && echo "<h1>hello</h1>" > index.html
+  2. Save all listening ports:   ss -tuln > listening.txt
+  3. Start a web server in the background:   python3 -m http.server 8123 > /dev/null 2>&1 &
+  4. Prove port 8123 is open:   sleep 1; ss -tln | grep 8123 > port8123.txt
+  5. Fetch the page and stop the server:   curl -s localhost:8123 > fetched.html; kill %1

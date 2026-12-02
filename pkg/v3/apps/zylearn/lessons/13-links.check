@@ -1,0 +1,3 @@
+soft.txt follows to the data | contains | ~/zylearn-practice/links/soft.txt | original | hint: ln -s data.txt soft.txt
+hard.txt shares the data | contains | ~/zylearn-practice/links/hard.txt | original | hint: ln data.txt hard.txt
+where.txt names the target | contains | ~/zylearn-practice/links/where.txt | data.txt | hint: readlink soft.txt > where.txt

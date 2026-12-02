@@ -1,0 +1,2 @@
+found.txt lists a.txt b.txt c.txt | lines-at-least | ~/zylearn-practice/find/found.txt | 3 | hint: find folder -type f -name "*.txt" > found.txt
+etc-confs.txt lists config files | lines-at-least | ~/zylearn-practice/find/etc-confs.txt | 3 | hint: find /etc -maxdepth 1 -name "*.conf" > file

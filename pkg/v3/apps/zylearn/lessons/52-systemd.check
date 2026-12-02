@@ -1,0 +1,3 @@
+version.txt names systemd | contains | ~/zylearn-practice/systemd/version.txt | systemd | hint: systemctl --version | head -1 > version.txt
+services.txt lists services | lines-at-least | ~/zylearn-practice/systemd/services.txt | 5 | hint: systemctl list-units --type=service --no-pager | head -15 > services.txt
+state.txt has the state | nonempty | ~/zylearn-practice/systemd/state.txt | hint: systemctl is-system-running > state.txt

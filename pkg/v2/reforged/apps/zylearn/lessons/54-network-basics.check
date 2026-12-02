@@ -1,0 +1,4 @@
+addr.txt shows the loopback | contains | ~/zylearn-practice/net/addr.txt | lo | hint: ip -br addr > addr.txt
+route.txt is saved | nonempty | ~/zylearn-practice/net/route.txt | hint: ip route > route.txt (needs a network connection)
+ping.txt reports 3 packets | contains | ~/zylearn-practice/net/ping.txt | 3 packets transmitted | hint: ping -c 3 127.0.0.1 > ping.txt
+hostname.txt is saved | nonempty | ~/zylearn-practice/net/hostname.txt | hint: hostname > hostname.txt

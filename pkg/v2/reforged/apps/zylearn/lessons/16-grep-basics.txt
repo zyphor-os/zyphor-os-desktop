@@ -1,0 +1,23 @@
+# Searching inside files with grep
+
+grep prints the lines that match a word or pattern.
+
+  grep WORD FILE        lines containing WORD
+  grep -i WORD FILE     ignore upper/lower case
+  grep -n WORD FILE     show line numbers
+  grep -c WORD FILE     only COUNT the matching lines
+
+grep also works at the end of a pipe: ps aux | grep firefox
+
+Try it:
+  grep root /etc/passwd      lines that mention root
+  grep -i ROOT /etc/passwd   case does not matter
+  grep -n bash /etc/passwd   with line numbers
+  grep -c bash /etc/passwd   how many?
+  ps aux | grep bash         search command output
+
+Challenge (verify with: zylearn check 16-grep-basics)
+  1. Create a test file:   mkdir -p ~/zylearn-practice/grep && cd ~/zylearn-practice/grep && printf "apple\nbanana\ncherry\nBanana split\n" > fruits.txt
+  2. Find banana in any case:   grep -i banana fruits.txt > banana.txt
+  3. Find lines with  an  and number them:   grep -n an fruits.txt > numbered.txt
+  4. Count lines containing the letter a:   grep -c a fruits.txt > count.txt

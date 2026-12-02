@@ -1,0 +1,25 @@
+# Ownership and group access
+
+Every file has an owner and a group. Permissions apply to owner / group / others.
+
+  chown USER FILE            change the owner (needs sudo)
+  chown USER:GROUP FILE      owner and group at once
+  chgrp GROUP FILE           change just the group
+  chmod g+w FILE             let the group write   (u = owner, g = group, o = others)
+  chmod 640 FILE             owner rw-, group r--, others ---
+
+Rule of thumb: private = 600/700, shared with a group = 660/770.
+
+Try it:
+  ls -l file.txt                  -rw-r--r-- 1 owner group ...
+  sudo chown root:root file.txt   
+  chmod g+w file.txt              add group write
+  chmod o-rwx file.txt            remove all access for others
+  ls -ld ~                        folders: use -d
+
+Challenge (verify with: zylearn check 48-ownership)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/owner/shared && cd ~/zylearn-practice/owner
+  2. A folder only you and your group may use:   chmod 770 shared
+  3. A report that others cannot read:   touch report.txt && chmod 640 report.txt
+  4. Set owner and group explicitly (to yourself):   chown "$USER:$(id -gn)" report.txt
+  5. Save the listing:   ls -l report.txt > report-perms.txt

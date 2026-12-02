@@ -1,0 +1,5 @@
+hello.desktop has a name | contains | ~/zylearn-practice/desktop/hello.desktop | Name=Hello Zylearn | hint: Name=Hello Zylearn
+hello.desktop is an application | contains | ~/zylearn-practice/desktop/hello.desktop | Type=Application | hint: Type=Application
+hello.desktop has an Exec line | contains | ~/zylearn-practice/desktop/hello.desktop | Exec= | hint: Exec=...
+hello.desktop is executable | mode | ~/zylearn-practice/desktop/hello.desktop | 755 | hint: chmod 755 hello.desktop
+apps.txt lists launchers | lines-at-least | ~/zylearn-practice/desktop/apps.txt | 5 | hint: ls /usr/share/applications | head -10 > apps.txt

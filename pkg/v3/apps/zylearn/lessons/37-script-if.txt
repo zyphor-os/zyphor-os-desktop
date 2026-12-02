@@ -1,0 +1,32 @@
+# Decisions in scripts: if / else
+
+  if [ -f "$file" ]; then          -f  is a regular file     -d  is a folder
+      echo "exists"                -e  exists at all         -z  string is empty
+  elif [ -d "$file" ]; then        -eq -ne -lt -gt  compare NUMBERS
+      echo "folder"                =   !=           compare TEXT
+  else
+      echo "missing"
+  fi
+
+Keep the spaces inside [ ] - they are required. Quote your variables.
+
+Try it:
+  [ -f /etc/passwd ] && echo yes            test on one line
+  [ -d /tmp ] && echo folder                
+  [ "$USER" = "root" ] || echo "not root"   
+  [ 5 -gt 3 ] && echo bigger                numbers use -gt, -lt, -eq
+
+Challenge (verify with: zylearn check 37-script-if)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/ifelse && cd ~/zylearn-practice/ifelse
+  2. Write check.sh:
+       cat > check.sh <<'EOF'
+       #!/bin/bash
+       if [ -e "$1" ]; then
+         echo "exists"
+       else
+         echo "missing"
+       fi
+       EOF
+  3. Make it executable:   chmod 755 check.sh
+  4. Test a real file:   ./check.sh /etc/passwd > exists.txt
+  5. Test a fake file:   ./check.sh /no/such/file > missing.txt

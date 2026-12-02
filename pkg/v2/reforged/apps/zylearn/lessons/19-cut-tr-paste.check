@@ -1,0 +1,3 @@
+users.txt contains root | contains | ~/zylearn-practice/cut/users.txt | root | hint: cut -d: -f1 /etc/passwd > users.txt
+squeezed.txt has single space | contains | ~/zylearn-practice/cut/squeezed.txt | hello world | hint: echo "hello   world" | tr -s " " > squeezed.txt
+pasted.txt joins with commas | contains | ~/zylearn-practice/cut/pasted.txt | 1,a | hint: paste -d, nums.txt letters.txt > pasted.txt

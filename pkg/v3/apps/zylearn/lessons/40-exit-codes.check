@@ -1,0 +1,4 @@
+ok-code.txt holds 0 | contains | ~/zylearn-practice/exitcodes/ok-code.txt | 0 | hint: ls /etc/passwd; echo $? > ok-code.txt
+bad-code.txt holds 2 | contains | ~/zylearn-practice/exitcodes/bad-code.txt | 2 | hint: ls /nonexistent-xyz 2>/dev/null; echo $? > bad-code.txt
+fallback.txt was written by || | contains | ~/zylearn-practice/exitcodes/fallback.txt | fallback worked | hint: false || echo "fallback worked" > fallback.txt
+chain.txt was written by && | contains | ~/zylearn-practice/exitcodes/chain.txt | chained | hint: true && echo "chained" > chain.txt

@@ -1,0 +1,22 @@
+# Where do commands come from? which, type, whereis
+
+When you type "ls", the shell searches the folders in $PATH for a program
+with that name. Some commands are not programs at all - they are shell
+built-ins (cd, echo ...) or aliases.
+
+  which NAME      path of the program that would run
+  type NAME       what kind of thing NAME is (program, builtin, alias)
+  whereis NAME    program, manual page and source locations
+
+Try it:
+  which ls             /usr/bin/ls
+  type cd              cd is a shell builtin
+  type -a echo         builtin AND program
+  whereis bash         all related files
+  command -v python3   script-friendly check that a command exists
+
+Challenge (verify with: zylearn check 11-finding-commands)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/cmds
+  2. Where is bash?:   which bash > ~/zylearn-practice/cmds/which.txt
+  3. What is cd?:   type cd > ~/zylearn-practice/cmds/type.txt
+  4. Where is ls?:   whereis ls > ~/zylearn-practice/cmds/whereis.txt

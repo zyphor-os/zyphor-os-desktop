@@ -1,0 +1,5 @@
+os.txt names the system | contains | ~/zylearn-practice/sysinfo/os.txt | NAME | hint: cat /etc/os-release > os.txt
+kernel.txt is saved | nonempty | ~/zylearn-practice/sysinfo/kernel.txt | hint: uname -r > kernel.txt
+memory.txt has the Mem line | contains | ~/zylearn-practice/sysinfo/memory.txt | Mem: | hint: free -h > memory.txt
+disks.txt has the table | contains | ~/zylearn-practice/sysinfo/disks.txt | NAME | hint: lsblk > disks.txt
+uptime.txt is saved | nonempty | ~/zylearn-practice/sysinfo/uptime.txt | hint: uptime -p > uptime.txt

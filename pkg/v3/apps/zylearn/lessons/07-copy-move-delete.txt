@@ -1,0 +1,24 @@
+# Copy, move, rename and delete
+
+Four commands do almost all file management:
+
+  cp    copy       mv   move OR rename       rm   delete (NO recycle bin!)
+  mkdir make a folder                         rmdir delete an EMPTY folder
+
+Deleting with rm is permanent. Use "rm -i" to be asked first.
+
+Try it:
+  cd ~/zylearn-practice   
+  touch a.txt             create a file
+  cp a.txt b.txt          copy a.txt to b.txt
+  cp -r folder1 folder2   copy a whole folder (-r = recursive)
+  mv b.txt c.txt          rename b.txt to c.txt
+  mv c.txt ~/Documents/   move it into another folder
+  rm -i a.txt             delete, but ask first
+  rm -r folder2           delete a folder and everything in it
+
+Challenge (verify with: zylearn check 07-copy-move-delete)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/files
+  2. Write a file:   echo "draft" > ~/zylearn-practice/files/notes.txt
+  3. Copy it to backup.txt:   cp ~/zylearn-practice/files/notes.txt ~/zylearn-practice/files/backup.txt
+  4. Rename notes.txt to final.txt:   mv ~/zylearn-practice/files/notes.txt ~/zylearn-practice/files/final.txt

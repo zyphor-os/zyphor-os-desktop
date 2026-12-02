@@ -1,0 +1,19 @@
+# Editing text with nano
+
+nano is the friendliest terminal editor. The shortcuts are listed at the
+bottom of the screen (^ means the Ctrl key):
+
+  Ctrl+O   save ("write Out"), then press Enter    Ctrl+X   exit
+  Ctrl+W   search                                  Ctrl+K   cut the line
+  Ctrl+U   paste                                   Ctrl+G   help
+  Ctrl+_   go to line number                       Alt+U    undo
+
+Try it:
+  nano notes.txt         open (or create) a file
+  nano +10 notes.txt     open at line 10
+  sudo nano /etc/hosts   edit a system file (needs sudo)
+
+Challenge (verify with: zylearn check 24-nano)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/nano
+  2. Open a new file:   nano ~/zylearn-practice/nano/poem.txt
+  3. Type a 4-line poem (anything you like), save with Ctrl+O + Enter, leave with Ctrl+X

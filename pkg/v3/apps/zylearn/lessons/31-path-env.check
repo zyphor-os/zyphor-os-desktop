@@ -1,0 +1,3 @@
+mytool is executable | mode | ~/zylearn-practice/path/bin/mytool | 755 | hint: chmod 755 mytool
+run.txt has the output | contains | ~/zylearn-practice/path/run.txt | hi from mytool | hint: PATH must include the bin folder, then run: mytool > run.txt
+path-list.txt has your folders | lines-at-least | ~/zylearn-practice/path/path-list.txt | 3 | hint: echo $PATH | tr ':' '\n' > path-list.txt

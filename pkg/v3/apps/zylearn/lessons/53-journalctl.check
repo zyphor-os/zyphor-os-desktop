@@ -1,0 +1,3 @@
+recent.txt has log lines | lines-at-least | ~/zylearn-practice/journal/recent.txt | 5 | hint: journalctl -b -n 20 --no-pager > recent.txt (try sudo if denied)
+errors.txt is saved | nonempty | ~/zylearn-practice/journal/errors.txt | hint: journalctl -p err -b --no-pager | head -20 > errors.txt
+disk.txt is saved | nonempty | ~/zylearn-practice/journal/disk.txt | hint: journalctl --disk-usage > disk.txt

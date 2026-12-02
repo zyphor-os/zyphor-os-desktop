@@ -1,0 +1,21 @@
+# grep power tools
+
+More grep options you will use every week:
+
+  -v   invert: lines that do NOT match      -r   search a whole folder tree
+  -l   only print the FILE NAMES            -w   match whole words only
+  -E   extended patterns:  "ERROR|WARN"     -A 2 / -B 2   show lines after/before
+
+Try it:
+  grep -v '^#' /etc/fstab                 skip comment lines
+  grep -r 'PATH' ~/.bashrc ~/.profile     search several files
+  grep -rl 'zylearn' ~/zylearn-practice   which files mention it?
+  grep -E 'ERROR|WARN' app.log            either word
+  grep -A 2 ERROR app.log                 match plus 2 lines after
+
+Challenge (verify with: zylearn check 17-grep-power)
+  1. Create a log file:   mkdir -p ~/zylearn-practice/greppower && cd ~/zylearn-practice/greppower && printf "INFO start\nERROR disk full\nINFO ok\nWARN slow\nERROR timeout\n" > app.log
+  2. Only the ERROR lines:   grep ERROR app.log > errors.txt
+  3. Everything except INFO:   grep -v INFO app.log > not-info.txt
+  4. ERROR or WARN:   grep -E "ERROR|WARN" app.log > problems.txt
+  5. Which files mention timeout?:   grep -rl timeout . > files.txt

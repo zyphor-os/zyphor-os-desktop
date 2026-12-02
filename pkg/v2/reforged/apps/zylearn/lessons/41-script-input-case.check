@@ -1,0 +1,3 @@
+menu.sh is executable | mode | ~/zylearn-practice/menu/menu.sh | 755 | hint: chmod 755 menu.sh
+choice 2 works | contains | ~/zylearn-practice/menu/menu-out.txt | option two | hint: echo 2 | ./menu.sh > menu-out.txt
+choice 9 is rejected | contains | ~/zylearn-practice/menu/menu-bad.txt | Unknown | hint: the * branch of case: echo 9 | ./menu.sh > menu-bad.txt

@@ -1,0 +1,21 @@
+# Copying and syncing: rsync and scp
+
+  rsync -av SRC/ DEST/        copy only what changed, keep permissions (a = archive, v = verbose)
+  rsync -avn SRC/ DEST/       DRY RUN - show what would happen (n = nothing is changed)
+  rsync -av --delete SRC/ DEST/   make DEST an exact mirror (careful!)
+  rsync -av SRC/ user@host:DIR/   over SSH
+  scp FILE user@host:DIR/     simple one-off copy over SSH
+
+A trailing slash matters: "src/" = the CONTENTS of src,  "src" = the folder itself.
+(sudo apt install rsync)
+
+Try it:
+  rsync -av ~/Documents/ /backup/docs/    
+  rsync -avn ~/Documents/ /backup/docs/   preview first
+  scp file.txt user@host:/tmp/            
+  scp -r folder user@host:~/              whole folder
+
+Challenge (verify with: zylearn check 58-rsync)
+  1. Create a source folder with a file:   mkdir -p ~/zylearn-practice/rsync/src && echo "rsync works" > ~/zylearn-practice/rsync/src/hello.txt
+  2. Sync it:   rsync -av ~/zylearn-practice/rsync/src/ ~/zylearn-practice/rsync/dst/
+  3. Dry-run the same sync again:   rsync -avn ~/zylearn-practice/rsync/src/ ~/zylearn-practice/rsync/dst/ > ~/zylearn-practice/rsync/dry.txt

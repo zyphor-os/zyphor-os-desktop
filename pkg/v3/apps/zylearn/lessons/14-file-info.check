@@ -1,0 +1,3 @@
+file.txt says it is text | contains | ~/zylearn-practice/info/file.txt | text | hint: file a.txt > file.txt
+stat.txt shows the Size | contains | ~/zylearn-practice/info/stat.txt | Size | hint: stat a.txt > stat.txt
+newest.txt has a listing | lines-at-least | ~/zylearn-practice/info/newest.txt | 5 | hint: ls -lt /etc | head -10 > newest.txt

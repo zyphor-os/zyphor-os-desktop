@@ -1,0 +1,3 @@
+banana.txt has 2 lines | lines-at-least | ~/zylearn-practice/grep/banana.txt | 2 | hint: grep -i banana fruits.txt > banana.txt
+numbered.txt shows line numbers | contains | ~/zylearn-practice/grep/numbered.txt | 2:banana | hint: grep -n an fruits.txt > numbered.txt
+count.txt holds 3 | contains | ~/zylearn-practice/grep/count.txt | 3 | hint: grep -c a fruits.txt > count.txt

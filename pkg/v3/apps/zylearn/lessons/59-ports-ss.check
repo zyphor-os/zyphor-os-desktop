@@ -1,0 +1,3 @@
+listening.txt has the table | contains | ~/zylearn-practice/ports/listening.txt | State | hint: ss -tuln > listening.txt
+port8123.txt shows the open port | contains | ~/zylearn-practice/ports/port8123.txt | 8123 | hint: start python3 -m http.server 8123 first
+fetched.html is the page we served | contains | ~/zylearn-practice/ports/fetched.html | hello | hint: curl -s localhost:8123 > fetched.html

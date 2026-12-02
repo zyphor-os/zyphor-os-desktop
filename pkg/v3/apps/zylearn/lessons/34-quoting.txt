@@ -1,0 +1,25 @@
+# Quoting: single, double and backslash
+
+Quotes tell the shell how much to interpret.
+
+  "double"   spaces are kept together, $variables ARE expanded
+  'single'   everything is literal, nothing is expanded
+  \          escape ONE character:  echo \$HOME  or a space in a name
+
+Always quote variables that might contain spaces:  rm "$file"
+Without quotes, "my file.txt" becomes two arguments: my and file.txt.
+
+Try it:
+  name=Zyphor           
+  echo "Hi $name"       Hi Zyphor
+  echo 'Hi $name'       Hi $name (literal)
+  echo Hi \$name        Hi $name (escaped)
+  touch "my file.txt"   one file with a space
+  touch my file.txt     makes TWO files: my and file.txt
+
+Challenge (verify with: zylearn check 34-quoting)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/quoting && cd ~/zylearn-practice/quoting
+  2. Expand a variable with double quotes:   name=Zyphor && echo "Hello $name" > double.txt
+  3. Keep it literal with single quotes:   echo 'Hello $name' > single.txt
+  4. Create a file whose name has a space:   touch "my file.txt"
+  5. List the folder:   ls > listing.txt

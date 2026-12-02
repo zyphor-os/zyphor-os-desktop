@@ -1,0 +1,3 @@
+dogs.txt has the replacement | contains | ~/zylearn-practice/sed/dogs.txt | I like dogs | hint: sed 's/cats/dogs/g' pets.txt > dogs.txt
+line2.txt holds line 2 | contains | ~/zylearn-practice/sed/line2.txt | Cats are cute | hint: sed -n '2p' pets.txt > line2.txt
+edit.txt was changed in place | contains | ~/zylearn-practice/sed/edit.txt | I love cats | hint: cp pets.txt edit.txt && sed -i 's/like/love/' edit.txt

@@ -1,0 +1,3 @@
+the folder is a git repository | dir | ~/zylearn-practice/gitbasics/.git | hint: git init
+history.txt has the first commit | contains | ~/zylearn-practice/gitbasics/history.txt | first commit | hint: git commit -m "first commit"
+history.txt has 2 commits | lines-at-least | ~/zylearn-practice/gitbasics/history.txt | 2 | hint: make a second commit, then git log --oneline > history.txt

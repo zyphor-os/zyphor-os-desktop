@@ -1,0 +1,21 @@
+# Turning output into arguments: xargs
+
+Some commands read FILE NAMES as arguments, not from a pipe. xargs bridges
+the gap: it takes lines from stdin and builds a command from them.
+
+  find . -name "*.log" | xargs rm       delete every match
+  echo "a b c" | xargs -n1              one argument per run
+  ls *.txt | xargs -I{} echo "got {}"   {} marks where each item goes
+
+For odd file names use  find ... -print0 | xargs -0 ...
+
+Try it:
+  echo 'a b c' | xargs -n1             a / b / c on separate lines
+  ls *.txt | xargs wc -l               count lines in each file
+  find . -name '*.tmp' | xargs rm      bulk delete
+  ls *.txt | xargs -I{} cp {} {}.bak   copy each with .bak
+
+Challenge (verify with: zylearn check 28-xargs)
+  1. Create files:   mkdir -p ~/zylearn-practice/xargs && cd ~/zylearn-practice/xargs && touch a.txt b.txt c.txt
+  2. Split words onto separate lines:   echo "one two three" | xargs -n1 > words.txt
+  3. Build a command per file:   ls *.txt | xargs -I{} echo "file: {}" > listed.txt

@@ -1,0 +1,23 @@
+# Exit codes, && and ||
+
+Every command ends with a number: 0 means success, anything else means
+failure. $? holds the code of the last command.
+
+  cmd1 && cmd2     run cmd2 ONLY if cmd1 succeeded
+  cmd1 || cmd2     run cmd2 ONLY if cmd1 failed
+  exit 3           end your script with code 3
+  true / false     commands that always succeed / fail
+
+Try it:
+  ls /etc/passwd; echo $?                       0
+  ls /nope 2>/dev/null; echo $?                 2
+  mkdir ~/x && cd ~/x                           cd only if mkdir worked
+  cd /nope 2>/dev/null || echo "could not cd"   fallback
+  grep -q root /etc/passwd && echo found        -q = quiet, only the code
+
+Challenge (verify with: zylearn check 40-exit-codes)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/exitcodes && cd ~/zylearn-practice/exitcodes
+  2. Save the code of a successful command:   ls /etc/passwd > /dev/null; echo $? > ok-code.txt
+  3. Save the code of a failing command:   ls /nonexistent-xyz 2>/dev/null; echo $? > bad-code.txt
+  4. Use ||:   false || echo "fallback worked" > fallback.txt
+  5. Use &&:   true && echo "chained" > chain.txt

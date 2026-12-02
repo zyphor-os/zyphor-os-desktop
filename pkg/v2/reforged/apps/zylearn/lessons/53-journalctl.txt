@@ -1,0 +1,22 @@
+# Reading the journal with journalctl
+
+systemd collects logs from every service in one place.
+
+  journalctl -b               this boot only         journalctl -b -1   previous boot
+  journalctl -u ssh           one service            journalctl -p err  errors and worse
+  journalctl --since "1 hour ago"                    journalctl -f      follow live
+  journalctl -n 20 --no-pager   last 20 lines, no scrolling
+
+If you get "no access", use sudo or add yourself to the systemd-journal group.
+
+Try it:
+  journalctl -b -n 20 --no-pager                  
+  journalctl -u NetworkManager -n 10 --no-pager   one service
+  journalctl -p err -b --no-pager | head          errors this boot
+  journalctl --since "10 min ago" --no-pager      
+
+Challenge (verify with: zylearn check 53-journalctl)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/journal
+  2. Save the last 20 lines of this boot:   journalctl -b -n 20 --no-pager > ~/zylearn-practice/journal/recent.txt
+  3. Save up to 20 errors:   journalctl -p err -b --no-pager | head -20 > ~/zylearn-practice/journal/errors.txt
+  4. Save the journal size:   journalctl --disk-usage > ~/zylearn-practice/journal/disk.txt

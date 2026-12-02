@@ -1,0 +1,21 @@
+# Compression: gzip and zip
+
+  gzip FILE          compress (replaces FILE with FILE.gz); -k keeps the original
+  gunzip FILE.gz     decompress              zcat FILE.gz   read without unpacking
+  zip -r out.zip FOLDER      zip a folder     unzip out.zip   extract
+  unzip -l out.zip           list contents    (zip: sudo apt install zip unzip)
+
+gzip = best for single files on Linux.  zip = best for sharing with Windows.
+
+Try it:
+  gzip -k big.log          big.log.gz + original
+  zcat big.log.gz | head   read it compressed
+  gunzip big.log.gz        back to normal
+  zip -r site.zip site/    zip a folder
+  unzip -l site.zip        list files
+
+Challenge (verify with: zylearn check 44-compression)
+  1. Make a big file:   mkdir -p ~/zylearn-practice/compress && cd ~/zylearn-practice/compress && seq 1 1000 > numbers.txt
+  2. Compress it but keep the original:   gzip -k numbers.txt
+  3. Read the last line without unpacking:   zcat numbers.txt.gz | tail -1 > last.txt
+  4. Zip it too:   zip nums.zip numbers.txt

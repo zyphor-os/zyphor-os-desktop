@@ -1,0 +1,4 @@
+gcc is installed | command | gcc | hint: sudo apt install build-essential
+hello.c has a main function | contains | ~/zylearn-practice/c/hello.c | main | hint: int main(void) { ... }
+the hello program was built | exists | ~/zylearn-practice/c/hello | hint: gcc -Wall -Wextra hello.c -o hello
+run.txt has the program output | contains | ~/zylearn-practice/c/run.txt | Hello from C | hint: ./hello > run.txt

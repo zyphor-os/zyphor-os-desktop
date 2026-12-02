@@ -1,0 +1,2 @@
+words.txt has 3 lines | lines-at-least | ~/zylearn-practice/xargs/words.txt | 3 | hint: echo "one two three" | xargs -n1 > words.txt
+listed.txt names a.txt | contains | ~/zylearn-practice/xargs/listed.txt | file: a.txt | hint: ls *.txt | xargs -I{} echo "file: {}" > listed.txt

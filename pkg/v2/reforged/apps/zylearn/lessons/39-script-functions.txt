@@ -1,0 +1,39 @@
+# Script arguments and functions
+
+Arguments given to a script are available as variables:
+
+  $0 script name   $1 first argument   $2 second   $# how many   "$@" all of them
+
+A function groups commands under a name:
+
+  greet() {
+    local name="$1"          local = visible only inside the function
+    echo "Hello, $name!"
+  }
+  greet "Mark"
+
+return N sets the function's exit code; use echo to give back text.
+
+Try it:
+  ./greet.sh Mark                     prints Hello, Mark!
+  echo "$#"                           number of arguments
+  for a in "$@"; do echo "$a"; done   loop over all arguments
+
+Challenge (verify with: zylearn check 39-script-functions)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/functions && cd ~/zylearn-practice/functions
+  2. Write greet.sh:
+       cat > greet.sh <<'EOF'
+       #!/bin/bash
+       greet() {
+         local name="$1"
+         echo "Hello, $name!"
+       }
+       greet "$1"
+       EOF
+  3. Write add.sh:
+       cat > add.sh <<'EOF'
+       #!/bin/bash
+       echo $(( $1 + $2 ))
+       EOF
+  4. Make both executable:   chmod 755 greet.sh add.sh
+  5. Run them:   ./greet.sh Mark > greet.txt && ./add.sh 20 22 > sum.txt

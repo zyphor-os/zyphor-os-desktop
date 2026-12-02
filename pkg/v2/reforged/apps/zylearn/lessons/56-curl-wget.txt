@@ -1,0 +1,21 @@
+# Downloading with curl and wget
+
+  curl URL            print the page to the screen       curl -s   silent (no progress bar)
+  curl -o FILE URL    save to a file                     curl -I   headers only
+  curl -L URL         follow redirects                   curl -fsSL  good script defaults
+  wget URL            download a file (resumes with -c)  wget -O FILE URL   choose the name
+
+Never pipe a download straight into a shell (curl ... | sh) unless you
+trust the source AND have read the script first.
+
+Try it:
+  curl -sI https://example.com                headers
+  curl -s https://example.com | head          page source
+  curl -sL -o page.html https://example.com   save it
+  wget -q -O page2.html https://example.com   same with wget
+
+Challenge (verify with: zylearn check 56-curl-wget)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/web && cd ~/zylearn-practice/web
+  2. Save the response headers:   curl -sI https://example.com > headers.txt
+  3. Save the page with curl:   curl -sL -o page.html https://example.com
+  4. Save the page with wget:   wget -q -O page-wget.html https://example.com

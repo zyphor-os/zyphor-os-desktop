@@ -1,0 +1,24 @@
+# Reading system logs
+
+Logs are the first place to look when something breaks.
+
+  /var/log/             where most logs live
+  /var/log/dpkg.log     every package installed or removed
+  /var/log/auth.log     logins and sudo (on some systems; else use journalctl)
+  tail -f FILE          follow a log live (Ctrl+C to stop)
+  grep -i error FILE    hunt for problems
+
+Many logs need sudo to read.
+
+Try it:
+  ls /var/log                                    what logs exist?
+  tail -n 20 /var/log/dpkg.log                   recent package activity
+  grep ' install ' /var/log/dpkg.log | tail -5   recent installs
+  sudo tail -f /var/log/auth.log                 watch logins live
+  zcat /var/log/*.gz | head                      rotated logs are compressed
+
+Challenge (verify with: zylearn check 29-logs)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/logs
+  2. List the log folder:   ls /var/log > ~/zylearn-practice/logs/loglist.txt
+  3. Last 20 lines of the package log:   tail -n 20 /var/log/dpkg.log > ~/zylearn-practice/logs/dpkg-tail.txt
+  4. Count lines in the package log:   wc -l /var/log/dpkg.log > ~/zylearn-practice/logs/dpkg-count.txt

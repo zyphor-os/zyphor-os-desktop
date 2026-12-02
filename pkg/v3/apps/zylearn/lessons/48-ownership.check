@@ -1,0 +1,3 @@
+shared folder is 770 | mode | ~/zylearn-practice/owner/shared | 770 | hint: chmod 770 shared
+report.txt is 640 | mode | ~/zylearn-practice/owner/report.txt | 640 | hint: chmod 640 report.txt
+report-perms.txt shows rw-r----- | contains | ~/zylearn-practice/owner/report-perms.txt | rw-r----- | hint: ls -l report.txt > report-perms.txt

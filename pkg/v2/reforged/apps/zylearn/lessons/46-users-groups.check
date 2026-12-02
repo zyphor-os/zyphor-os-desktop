@@ -1,0 +1,4 @@
+me.txt holds your name | nonempty | ~/zylearn-practice/users/me.txt | hint: whoami > me.txt
+id.txt has your uid | contains | ~/zylearn-practice/users/id.txt | uid= | hint: id > id.txt
+root-entry.txt has the root line | contains | ~/zylearn-practice/users/root-entry.txt | root:x:0:0 | hint: getent passwd root > root-entry.txt
+sudo-group.txt has the group line | contains | ~/zylearn-practice/users/sudo-group.txt | sudo | hint: grep '^sudo' /etc/group > sudo-group.txt

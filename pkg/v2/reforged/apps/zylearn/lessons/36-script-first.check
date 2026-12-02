@@ -1,0 +1,3 @@
+hello.sh is executable (755) | mode | ~/zylearn-practice/scripts/hello.sh | 755 | hint: chmod 755 hello.sh
+hello.sh starts with a shebang | contains | ~/zylearn-practice/scripts/hello.sh | #!/bin/bash | hint: first line must be #!/bin/bash
+output.txt has the greeting | contains | ~/zylearn-practice/scripts/output.txt | Hello from my first script | hint: ./hello.sh > output.txt

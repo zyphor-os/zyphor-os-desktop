@@ -1,0 +1,27 @@
+# Your first shell script
+
+A script is a text file of commands.
+
+  1. First line (the "shebang") names the interpreter:  #!/bin/bash
+  2. Make it executable:  chmod 755 script.sh
+  3. Run it with a path:  ./script.sh      (or:  bash script.sh)
+
+Lines starting with # are comments. Good scripts start with:
+  set -euo pipefail    stop on errors, unset variables and broken pipes
+
+Try it:
+  nano hello.sh        
+  chmod 755 hello.sh   make it executable
+  ./hello.sh           run it
+  bash hello.sh        run without chmod
+
+Challenge (verify with: zylearn check 36-script-first)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/scripts && cd ~/zylearn-practice/scripts
+  2. Write the script:
+       cat > hello.sh <<'EOF'
+       #!/bin/bash
+       # my first script
+       echo "Hello from my first script"
+       EOF
+  3. Make it executable:   chmod 755 hello.sh
+  4. Run it and save the output:   ./hello.sh > output.txt

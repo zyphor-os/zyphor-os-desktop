@@ -1,0 +1,21 @@
+# Disk space: df and du
+
+Two questions come up constantly: "is my disk full?" and "what is using it?"
+
+  df -h             free space per filesystem (-h = human readable)
+  du -sh FOLDER     total size of one folder (-s summary)
+  du -h --max-depth=1 FOLDER    size of each sub-folder
+  sort -h           sorts sizes like 2K, 4M, 1G correctly
+
+Try it:
+  df -h                             all mounted disks
+  du -sh ~                          size of your home
+  du -h --max-depth=1 ~ | sort -h   biggest at the bottom
+  du -sh /var/log 2>/dev/null       hide permission errors
+  free -h                           memory usage
+
+Challenge (verify with: zylearn check 15-disk-usage)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/disk
+  2. Save the disk overview:   df -h > ~/zylearn-practice/disk/df.txt
+  3. Size of the practice folder:   du -sh ~/zylearn-practice > ~/zylearn-practice/disk/du.txt
+  4. Five biggest folders in /usr:   du -h --max-depth=1 /usr 2>/dev/null | sort -h | tail -5 > ~/zylearn-practice/disk/biggest.txt

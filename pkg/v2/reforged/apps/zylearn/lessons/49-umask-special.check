@@ -1,0 +1,4 @@
+private.txt is 600 | mode | ~/zylearn-practice/umask/private.txt | 600 | hint: (umask 077; touch private.txt)
+public.txt is 644 | mode | ~/zylearn-practice/umask/public.txt | 644 | hint: (umask 022; touch public.txt)
+tmp-perms.txt shows the sticky t | contains | ~/zylearn-practice/umask/tmp-perms.txt | rwxrwxrwt | hint: ls -ld /tmp > tmp-perms.txt
+passwd-perms.txt shows setuid s | contains | ~/zylearn-practice/umask/passwd-perms.txt | rws | hint: ls -l /usr/bin/passwd > passwd-perms.txt

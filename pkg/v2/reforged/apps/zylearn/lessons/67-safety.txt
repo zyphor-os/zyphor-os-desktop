@@ -1,0 +1,27 @@
+# Staying safe: dry runs and backups
+
+Linux assumes you know what you are doing. Build safe habits:
+
+  - PREVIEW a wildcard first:   ls *.tmp   before   rm *.tmp
+  - Put echo in front:          echo rm *.tmp   shows what WOULD run
+  - Ask first:                  rm -i      cp -i      mv -i
+  - Back up before big changes: cp -a folder folder.bak
+  - Use dry-run flags:          rsync -n    apt -s install pkg
+  - Never run:  rm -rf /    chmod -R 777 /    dd to a disk you have not double-checked
+  - Read scripts before running them, especially anything piped to sh.
+
+Try it:
+  ls *.tmp              look first
+  echo rm *.tmp         dry run
+  rm -i *.tmp           ask for each file
+  cp -a data data.bak   backup that keeps permissions
+  apt -s install tree   simulate an install
+
+Challenge (verify with: zylearn check 67-safety)
+  1. Create test data:   mkdir -p ~/zylearn-practice/safe/data && cd ~/zylearn-practice/safe && touch data/{a,b,c}.tmp
+  2. Preview what the wildcard matches:   ls data/*.tmp > preview.txt
+  3. Dry-run the delete with echo:   echo rm data/*.tmp > dryrun.txt
+  4. Make a backup:   cp -a data data-backup
+  5. Now delete for real and count what is left:
+       rm data/*.tmp
+       ls -A data | wc -l > left.txt

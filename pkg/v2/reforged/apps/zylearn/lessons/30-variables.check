@@ -1,0 +1,3 @@
+greeting.txt holds the text | contains | ~/zylearn-practice/vars/greeting.txt | Hello Linux | hint: greeting="Hello Linux"; echo "$greeting" > file
+user.txt is not empty | nonempty | ~/zylearn-practice/vars/user.txt | hint: echo "$USER" > file
+child shell saw COURSE | contains | ~/zylearn-practice/vars/exported.txt | zylearn | hint: export COURSE=zylearn first, then bash -c 'echo $COURSE'

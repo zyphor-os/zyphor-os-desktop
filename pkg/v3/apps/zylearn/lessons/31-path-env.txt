@@ -1,0 +1,25 @@
+# PATH: how the shell finds programs
+
+$PATH is a list of folders separated by ":". When you type a command, the
+shell checks each folder in order and runs the first match.
+
+  echo $PATH
+  echo $PATH | tr ':' '\n'                  one folder per line
+  export PATH="$HOME/bin:$PATH"             add a folder at the front
+
+Export only lasts for this terminal. To keep it, put the line in ~/.bashrc.
+Programs not in PATH need a path:  ./script.sh
+
+Try it:
+  echo $PATH | tr ':' '\n'        see the folders
+  which ls                        found in PATH
+  mkdir -p ~/bin                  a personal tools folder
+  export PATH="$HOME/bin:$PATH"   add it (this session)
+
+Challenge (verify with: zylearn check 31-path-env)
+  1. Make a tools folder:   mkdir -p ~/zylearn-practice/path/bin
+  2. Write a tiny program:   printf '#!/bin/bash\necho "hi from mytool"\n' > ~/zylearn-practice/path/bin/mytool
+  3. Make it executable:   chmod 755 ~/zylearn-practice/path/bin/mytool
+  4. Add the folder to PATH:   export PATH="$HOME/zylearn-practice/path/bin:$PATH"
+  5. Run it by name only:   mytool > ~/zylearn-practice/path/run.txt
+  6. Save your PATH one folder per line:   echo $PATH | tr ':' '\n' > ~/zylearn-practice/path/path-list.txt

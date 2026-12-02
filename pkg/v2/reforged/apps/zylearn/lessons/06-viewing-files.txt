@@ -1,0 +1,22 @@
+# Viewing files: cat, less, head, tail, wc
+
+You will read files all the time: config files, logs, notes.
+Pick the right viewer for the job:
+
+  cat    print the whole file (best for short files)
+  less   scroll through a long file (q quits, /word searches)
+  head   the first lines        tail   the last lines
+  wc     count lines, words and bytes
+
+Try it:
+  cat /etc/hostname       show a short file
+  less /etc/services      scroll with arrows, press q to quit
+  head -n 5 /etc/passwd   first 5 lines
+  tail -n 5 /etc/passwd   last 5 lines
+  wc -l /etc/passwd       count lines (-w words, -c bytes)
+
+Challenge (verify with: zylearn check 06-viewing-files)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/viewing
+  2. Save the first 3 lines of /etc/passwd:   head -n 3 /etc/passwd > ~/zylearn-practice/viewing/first3.txt
+  3. Save the last 2 lines:   tail -n 2 /etc/passwd > ~/zylearn-practice/viewing/last2.txt
+  4. Save the line count:   wc -l /etc/passwd > ~/zylearn-practice/viewing/count.txt

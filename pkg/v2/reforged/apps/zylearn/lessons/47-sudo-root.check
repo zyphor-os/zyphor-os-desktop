@@ -1,0 +1,3 @@
+whoami-root.txt says root | contains | ~/zylearn-practice/sudo/whoami-root.txt | root | hint: sudo whoami > whoami-root.txt
+sudo-list.txt is saved | nonempty | ~/zylearn-practice/sudo/sudo-list.txt | hint: sudo -l > sudo-list.txt
+shadow-perms.txt names the file | contains | ~/zylearn-practice/sudo/shadow-perms.txt | shadow | hint: ls -l /etc/shadow > shadow-perms.txt

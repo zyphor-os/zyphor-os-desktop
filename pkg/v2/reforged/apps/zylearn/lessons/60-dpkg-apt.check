@@ -1,0 +1,4 @@
+installed.txt has a package list | lines-at-least | ~/zylearn-practice/dpkg/installed.txt | 10 | hint: dpkg -l | head -20 > installed.txt
+owner.txt says coreutils | contains | ~/zylearn-practice/dpkg/owner.txt | coreutils | hint: dpkg -S $(which ls) > owner.txt
+bash-files.txt lists files | lines-at-least | ~/zylearn-practice/dpkg/bash-files.txt | 5 | hint: dpkg -L bash | head -10 > bash-files.txt
+policy.txt shows the installed version | contains | ~/zylearn-practice/dpkg/policy.txt | Installed: | hint: apt-cache policy bash > policy.txt

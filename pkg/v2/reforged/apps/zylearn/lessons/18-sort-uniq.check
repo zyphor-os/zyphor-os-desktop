@@ -1,0 +1,3 @@
+sorted.txt has 6 lines | lines-at-least | ~/zylearn-practice/sortuniq/sorted.txt | 6 | hint: sort words.txt > sorted.txt
+unique.txt has 3 words | lines-at-least | ~/zylearn-practice/sortuniq/unique.txt | 3 | hint: sort -u words.txt > unique.txt
+counts.txt shows pear 3 times | contains | ~/zylearn-practice/sortuniq/counts.txt | 3 pear | hint: sort words.txt | uniq -c | sort -rn > counts.txt

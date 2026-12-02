@@ -1,0 +1,24 @@
+# Terminal multiplexing with tmux
+
+tmux keeps sessions alive when you disconnect, and splits one terminal into
+many panes. (sudo apt install tmux) The prefix key is Ctrl+B, then:
+
+  d    detach (session keeps running)        c   new window        n / p   next / previous window
+  %    split left|right                      "   split top/bottom  arrows  move between panes
+  x    close pane                            [   scroll mode (q to leave)
+
+  tmux new -s NAME    start a named session     tmux ls   list sessions
+  tmux attach -t NAME come back                 tmux kill-session -t NAME
+
+Try it:
+  tmux new -s work            start
+  tmux ls                     list
+  tmux attach -t work         return
+  tmux kill-session -t work   end it
+
+Challenge (verify with: zylearn check 66-tmux)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/tmux
+  2. Save the tmux version:   tmux -V > ~/zylearn-practice/tmux/version.txt
+  3. Start a session in the background:   tmux new-session -d -s zylearn
+  4. Save the session list:   tmux ls > ~/zylearn-practice/tmux/sessions.txt 2>&1
+  5. Clean up:   tmux kill-session -t zylearn

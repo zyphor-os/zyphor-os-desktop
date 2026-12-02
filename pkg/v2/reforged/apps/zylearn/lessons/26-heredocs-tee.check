@@ -1,0 +1,4 @@
+notes.txt has 3 lines | lines-at-least | ~/zylearn-practice/heredoc/notes.txt | 3 | hint: cat > notes.txt <<'EOF' ... EOF
+notes.txt mentions Zyphor | contains | ~/zylearn-practice/heredoc/notes.txt | Zyphor | hint: first line: Zyphor OS is Debian based
+log.txt has both lines | contains | ~/zylearn-practice/heredoc/log.txt | second | hint: echo "second" | tee -a log.txt
+log.txt kept the first line | contains | ~/zylearn-practice/heredoc/log.txt | logged | hint: use -a so the first line is not erased

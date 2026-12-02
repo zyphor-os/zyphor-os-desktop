@@ -1,0 +1,21 @@
+# Wildcards and brace expansion
+
+The shell expands patterns BEFORE the command runs:
+
+  *      any number of characters     ?     exactly one character
+  [abc]  one of a, b or c             {a,b}  list of alternatives
+  {1..5} a number range
+
+So "ls *.txt" really runs ls with every matching name filled in.
+
+Try it:
+  ls /etc/*.conf                   every .conf file in /etc
+  ls /etc/host?                    hosts, hostN ... one character
+  ls /etc/[a-c]*                   names starting with a, b or c
+  echo file{1..3}.txt              see the expansion
+  mkdir -p proj/{src,docs,tests}   three folders in one go
+
+Challenge (verify with: zylearn check 08-wildcards-braces)
+  1. Create 5 files:   mkdir -p ~/zylearn-practice/wild && touch ~/zylearn-practice/wild/report{1..5}.txt
+  2. Create three folders at once:   mkdir -p ~/zylearn-practice/wild/proj/{src,docs,tests}
+  3. Save the list of reports:   ls ~/zylearn-practice/wild/report*.txt > ~/zylearn-practice/wild/reports.txt

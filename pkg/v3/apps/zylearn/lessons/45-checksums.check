@@ -1,0 +1,3 @@
+data.sha256 exists | exists | ~/zylearn-practice/checksum/data.sha256 | hint: sha256sum data.txt > data.sha256
+verify.txt says OK | contains | ~/zylearn-practice/checksum/verify.txt | OK | hint: sha256sum -c data.sha256 > verify.txt
+broken.txt says FAILED | contains | ~/zylearn-practice/checksum/broken.txt | FAILED | hint: change the file, then run sha256sum -c again

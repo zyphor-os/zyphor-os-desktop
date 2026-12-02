@@ -1,0 +1,2 @@
+backup.txt holds the copy | contains | ~/zylearn-practice/files/backup.txt | draft | hint: cp notes.txt backup.txt
+final.txt is the renamed file | contains | ~/zylearn-practice/files/final.txt | draft | hint: mv notes.txt final.txt

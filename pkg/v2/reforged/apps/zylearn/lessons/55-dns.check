@@ -1,0 +1,3 @@
+hosts.txt has localhost | contains | ~/zylearn-practice/dns/hosts.txt | localhost | hint: cat /etc/hosts > hosts.txt
+resolv.txt has a nameserver | contains | ~/zylearn-practice/dns/resolv.txt | nameserver | hint: cat /etc/resolv.conf > resolv.txt
+localhost.txt has 127.0.0.1 | contains | ~/zylearn-practice/dns/localhost.txt | 127.0.0.1 | hint: getent ahostsv4 localhost > localhost.txt

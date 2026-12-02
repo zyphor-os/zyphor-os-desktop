@@ -1,0 +1,21 @@
+# Regular expressions in 10 minutes
+
+A regular expression (regex) describes a PATTERN of text.
+
+  .      any one character          ^   start of line     $   end of line
+  *      zero or more of the last   +   one or more       ?   zero or one
+  [a-z]  one lowercase letter       [0-9]  one digit      \.  a literal dot
+  (a|b)  a or b                     {3}    exactly three
+
+Use grep -E for the modern syntax and put the pattern in SINGLE quotes.
+
+Try it:
+  grep -E '^root' /etc/passwd   lines STARTING with root
+  grep -E 'bash$' /etc/passwd   lines ENDING with bash
+  grep -E '[0-9]{4}' file       four digits in a row
+  grep -E 'colou?r' file        color or colour
+
+Challenge (verify with: zylearn check 22-regex)
+  1. Create test data:   mkdir -p ~/zylearn-practice/regex && cd ~/zylearn-practice/regex && printf "alice@example.com\nnot-an-email\nbob@test.org\n12345\n" > data.txt
+  2. Keep only valid-looking emails:   grep -E '^[a-z]+@[a-z]+\.[a-z]+$' data.txt > emails.txt
+  3. Keep lines that are only digits:   grep -E '^[0-9]+$' data.txt > numbers.txt

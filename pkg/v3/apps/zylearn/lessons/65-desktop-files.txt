@@ -1,0 +1,35 @@
+# Desktop launchers: .desktop files
+
+Menu entries on Linux desktops (XFCE, GNOME ...) are plain text files:
+
+  ~/.local/share/applications/NAME.desktop     your own launchers
+  /usr/share/applications/                     system-wide launchers
+
+  [Desktop Entry]
+  Type=Application
+  Name=My App
+  Exec=/path/to/program %U      %U/%F = files passed to it
+  Icon=utilities-terminal
+  Terminal=false                true = open inside a terminal window
+  MimeType=text/plain;          which file types it can open
+
+Launchers should be executable. xdg-open FILE opens a file with its default app.
+
+Try it:
+  ls /usr/share/applications | head                  installed launchers
+  cat /usr/share/applications/*.desktop | head -20   read a real one
+  xdg-open https://example.com                       default browser
+
+Challenge (verify with: zylearn check 65-desktop-files)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/desktop && cd ~/zylearn-practice/desktop
+  2. Write hello.desktop:
+       cat > hello.desktop <<'EOF'
+       [Desktop Entry]
+       Type=Application
+       Name=Hello Zylearn
+       Exec=bash -c "echo Hello; read -p 'Press Enter'"
+       Terminal=true
+       Icon=utilities-terminal
+       EOF
+  3. Make it executable:   chmod 755 hello.desktop
+  4. List some installed launchers:   ls /usr/share/applications | head -10 > apps.txt

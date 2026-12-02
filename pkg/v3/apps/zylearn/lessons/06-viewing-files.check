@@ -1,0 +1,3 @@
+first3.txt has 3 lines | lines-at-least | ~/zylearn-practice/viewing/first3.txt | 3 | hint: head -n 3 /etc/passwd > file
+last2.txt has 2 lines | lines-at-least | ~/zylearn-practice/viewing/last2.txt | 2 | hint: tail -n 2 /etc/passwd > file
+count.txt mentions /etc/passwd | contains | ~/zylearn-practice/viewing/count.txt | /etc/passwd | hint: wc -l /etc/passwd > file (give wc the file name)

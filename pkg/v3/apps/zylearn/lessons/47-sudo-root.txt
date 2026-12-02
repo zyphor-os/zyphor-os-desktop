@@ -1,0 +1,25 @@
+# sudo and the root account
+
+root can do anything - including destroying the system. Linux keeps your
+daily account limited and lets you borrow root power for ONE command:
+
+  sudo COMMAND     run as root (asks for YOUR password)
+  sudo -l          what am I allowed to run?
+  sudo -i          a root shell (exit to leave) - use sparingly
+  su - USER        switch user
+
+On Zyphor OS the root account is locked; use sudo. Never run a command with
+sudo just because a website said so - read it first.
+
+Try it:
+  whoami                           you
+  sudo whoami                      root
+  sudo -l                          your permissions
+  cat /etc/shadow                  Permission denied
+  sudo cat /etc/shadow | head -2   works with sudo
+
+Challenge (verify with: zylearn check 47-sudo-root)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/sudo
+  2. Run whoami as root:   sudo whoami > ~/zylearn-practice/sudo/whoami-root.txt
+  3. Save your sudo permissions:   sudo -l > ~/zylearn-practice/sudo/sudo-list.txt
+  4. See who owns /etc/shadow:   ls -l /etc/shadow > ~/zylearn-practice/sudo/shadow-perms.txt

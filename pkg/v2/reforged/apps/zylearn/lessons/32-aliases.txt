@@ -1,0 +1,24 @@
+# Aliases and .bashrc
+
+An alias is your own short name for a long command.
+
+  alias ll='ls -lah'      create (lasts until you close the terminal)
+  alias                   list all aliases          unalias ll   remove one
+
+To keep aliases forever, put them in ~/.bashrc. Apply changes without
+reopening the terminal:  source ~/.bashrc
+
+In this lesson we use a practice file so your real ~/.bashrc stays safe.
+
+Try it:
+  alias ll='ls -lah'   
+  ll                   now it works
+  alias                list them
+  type ll              ll is aliased to ...
+  source ~/.bashrc     reload your settings
+
+Challenge (verify with: zylearn check 32-aliases)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/alias
+  2. Write two aliases into a file:   printf "alias ll='ls -lah'\nalias gs='git status'\n" > ~/zylearn-practice/alias/my-aliases.sh
+  3. Load the file:   source ~/zylearn-practice/alias/my-aliases.sh
+  4. Save the alias list:   alias > ~/zylearn-practice/alias/alias-list.txt

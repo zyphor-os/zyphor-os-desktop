@@ -1,0 +1,3 @@
+tmux is installed | command | tmux | hint: sudo apt install tmux
+version.txt names tmux | contains | ~/zylearn-practice/tmux/version.txt | tmux | hint: tmux -V > version.txt
+sessions.txt lists the zylearn session | contains | ~/zylearn-practice/tmux/sessions.txt | zylearn | hint: tmux new-session -d -s zylearn, then tmux ls > sessions.txt

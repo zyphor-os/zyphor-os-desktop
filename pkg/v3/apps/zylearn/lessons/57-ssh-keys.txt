@@ -1,0 +1,23 @@
+# SSH and key pairs
+
+SSH logs you in to another computer securely.
+
+  ssh user@host                         connect
+  ssh-keygen -t ed25519                 make a key pair (private + .pub)
+  ssh-copy-id user@host                 install your PUBLIC key on the server
+  ~/.ssh/config                         nicknames:  Host myserver / HostName ... / User ...
+
+The PRIVATE key (no .pub) is a secret: never share it, keep it at mode 600.
+The public key (.pub) is safe to give to anyone.
+This lesson makes a practice key - do not use it on real servers.
+
+Try it:
+  ssh user@192.168.1.10                  log in
+  ssh -p 2222 user@host                  different port
+  ssh user@host 'uptime'                 run one command
+  ssh-keygen -lf ~/.ssh/id_ed25519.pub   show a key's fingerprint
+
+Challenge (verify with: zylearn check 57-ssh-keys)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/ssh
+  2. Make a practice key with no passphrase:   ssh-keygen -t ed25519 -f ~/zylearn-practice/ssh/demo_key -N "" -C "zylearn-demo"
+  3. Save its fingerprint:   ssh-keygen -lf ~/zylearn-practice/ssh/demo_key.pub > ~/zylearn-practice/ssh/fingerprint.txt

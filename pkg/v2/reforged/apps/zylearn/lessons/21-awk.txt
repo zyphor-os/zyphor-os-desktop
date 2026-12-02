@@ -1,0 +1,21 @@
+# Columns and calculations with awk
+
+awk splits every line into fields: $1 is the first column, $2 the second,
+$0 the whole line, NF the number of fields, NR the line number.
+
+  awk '{print $1}' FILE           first column
+  awk -F: '{print $1}' FILE       use ":" as the separator
+  awk '$2 > 28 {print $1}' FILE   only lines where column 2 is above 28
+  awk '{s+=$2} END {print s}'     add up a column
+
+Try it:
+  awk -F: '{print $1, $3}' /etc/passwd          name and user id
+  awk -F: '$3 >= 1000 {print $1}' /etc/passwd   regular users
+  ls -l | awk '{print $5, $9}'                  size and name
+  df -h | awk 'NR>1 {print $5, $6}'             use% and mount point
+
+Challenge (verify with: zylearn check 21-awk)
+  1. Create a table:   mkdir -p ~/zylearn-practice/awk && cd ~/zylearn-practice/awk && printf "alice 30\nbob 25\ncarol 41\n" > people.txt
+  2. Print only the names:   awk '{print $1}' people.txt > names.txt
+  3. Add up the ages:   awk '{sum+=$2} END {print sum}' people.txt > total.txt
+  4. Names of people older than 28:   awk '$2 > 28 {print $1}' people.txt > older.txt

@@ -1,0 +1,23 @@
+# Services with systemd
+
+Background services (ssh, networking, printing) are managed by systemd.
+
+  systemctl status NAME        is it running? last log lines
+  systemctl start|stop|restart NAME      (needs sudo)
+  systemctl enable|disable NAME          start at boot or not (needs sudo)
+  systemctl is-active NAME     prints active / inactive
+  systemctl list-units --type=service    everything running
+  systemctl cat NAME           show its unit file
+
+Try it:
+  systemctl status ssh                                    q to leave
+  systemctl is-active NetworkManager                      active
+  systemctl list-units --type=service --no-pager | head   
+  sudo systemctl restart cups                             restart a service
+  systemctl cat ssh                                       read the unit file
+
+Challenge (verify with: zylearn check 52-systemd)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/systemd
+  2. Save the systemd version:   systemctl --version | head -1 > ~/zylearn-practice/systemd/version.txt
+  3. Save 15 running services:   systemctl list-units --type=service --no-pager | head -15 > ~/zylearn-practice/systemd/services.txt
+  4. Save the overall system state:   systemctl is-system-running > ~/zylearn-practice/systemd/state.txt
