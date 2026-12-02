@@ -175,9 +175,17 @@ add:
 	git add pkg/v2/reforged/apps/zylearn/Makefile
 	git commit -m "build(ada): update ZyLearn Makefile"
 
+	# Update Ada Reforged ZyLearn source
+	git add pkg/v2/reforged/apps/zylearn/main.cpp
+	git commit -m "feat(ada): update ZyLearn application"
+
 	# Update Bethany ZyLearn Makefile
 	git add pkg/v3/apps/zylearn/Makefile
 	git commit -m "build(bethany): update ZyLearn Makefile"
+
+	# Update Bethany ZyLearn source
+	git add pkg/v3/apps/zylearn/main.cpp
+	git commit -m "feat(bethany): update ZyLearn application"
 
 push:
 	git push origin $(branch)
