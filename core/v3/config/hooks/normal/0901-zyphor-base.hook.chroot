@@ -1,0 +1,25 @@
+#!/bin/bash
+set -e
+export DEBIAN_FRONTEND=noninteractive
+
+apt-get update
+apt-get install -y wget ca-certificates
+
+cd /tmp
+wget https://github.com/zyphor-os/zyphor-os.github.io/raw/refs/heads/main/bethany-lts/bethany/pool/main/z/zyphor-archive-keyring.deb
+wget https://github.com/zyphor-os/zyphor-os.github.io/raw/refs/heads/main/bethany-lts/bethany/pool/main/z/zyphor-repo-config.deb
+apt-get install -y ./zyphor-archive-keyring.deb ./zyphor-repo-config.deb
+rm -f ./zyphor-archive-keyring.deb ./zyphor-repo-config.deb
+
+apt-get update
+apt-get install -y \
+    zyphor-cli \
+    zyphor-plymouth \
+    zyphor-fastfetch-config \
+    zyphor-face-icon \
+    zyphor-bashrc-config \
+    zycamera-launcher \
+    vim
+
+zy system upgrade
+zy system clean

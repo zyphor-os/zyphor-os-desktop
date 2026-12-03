@@ -1,0 +1,23 @@
+#!/bin/bash
+set -e
+
+echo "Cleaning logs..."
+find /var/log -type f -exec truncate -s 0 {} \;
+rm -rf /var/log/journal/*
+
+echo "Cleaning APT cache..."
+apt-get clean
+apt-get autoclean
+rm -rf /var/lib/apt/lists/*
+
+echo "Cleaning temporary files..."
+rm -rf /tmp/* /var/tmp/* /root/.cache/*
+
+echo "Cleaning shell history..."
+rm -f /root/.bash_history /root/.zsh_history
+
+echo "Cleaning machine identity..."
+truncate -s 0 /etc/machine-id
+rm -f /var/lib/dbus/machine-id
+
+echo "Cleanup complete."

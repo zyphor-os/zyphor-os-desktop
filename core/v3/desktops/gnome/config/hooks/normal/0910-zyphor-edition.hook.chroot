@@ -1,0 +1,31 @@
+#!/bin/bash
+set -e
+export DEBIAN_FRONTEND=noninteractive
+
+apt-get install -y zyphor-command-center
+apt-get update
+apt-get install -y gnome-shell-extension-dashtodock
+
+mkdir -p /etc/dconf/db/local.d /etc/dconf/profile
+
+cat > /etc/dconf/db/local.d/00-zyphor-gnome <<'EOF'
+[org/gnome/desktop/wm/preferences]
+button-layout=':minimize,maximize,close'
+
+[org/gnome/shell]
+disable-user-extensions=false
+enabled-extensions=['dash-to-dock@micxgx.gmail.com']
+
+[org/gnome/shell/extensions/dash-to-dock]
+dock-fixed=true
+autohide=false
+intellihide=false
+dock-position='BOTTOM'
+EOF
+
+cat > /etc/dconf/profile/user <<'EOF'
+user-db:user
+system-db:local
+EOF
+
+dconf update
