@@ -171,21 +171,29 @@ add:
 	git add Makefile
 	git commit -m "build: update Makefile"
 
-	# Update Ada Reforged ZyLearn Makefile
-	git add pkg/v2/reforged/apps/zylearn/Makefile
-	git commit -m "build(ada): update ZyLearn Makefile"
+	# Update ZOR updater package metadata
+	git add pkg/v2/legacy/updater/zor/DEBIAN/control
+	git commit -m "pkg(legacy): update ZOR updater metadata"
 
-	# Update Ada Reforged ZyLearn source
-	git add pkg/v2/reforged/apps/zylearn/main.cpp
-	git commit -m "feat(ada): update ZyLearn application"
+	# Update ZOR updater post-install script
+	git add pkg/v2/legacy/updater/zor/DEBIAN/postinst
+	git commit -m "fix(legacy): update ZOR updater post-install script"
 
-	# Update Bethany ZyLearn Makefile
-	git add pkg/v3/apps/zylearn/Makefile
-	git commit -m "build(bethany): update ZyLearn Makefile"
+	# Update ZWN package metadata
+	git add pkg/v2/legacy/updater/zwn/DEBIAN/control
+	git commit -m "pkg(legacy): update ZWN metadata"
 
-	# Update Bethany ZyLearn source
-	git add pkg/v3/apps/zylearn/main.cpp
-	git commit -m "feat(bethany): update ZyLearn application"
+	# Update What's New release information
+	git add pkg/v2/legacy/updater/zwn/usr/share/zyphor-whats-new/release.js
+	git commit -m "feat(legacy): update What's New release information"
+
+	# Update Zyphor GRUB theme metadata
+	git add pkg/v2/legacy/zyphor-grub-theme/DEBIAN/control
+	git commit -m "pkg(legacy): update GRUB theme metadata"
+
+	# Update Zyphor GRUB theme post-install script
+	git add pkg/v2/legacy/zyphor-grub-theme/DEBIAN/postinst
+	git commit -m "fix(legacy): update GRUB theme post-install script"
 
 push:
 	git push origin $(branch)
@@ -208,11 +216,11 @@ release:
 # 	zyphor build package pkg/v2/legacy/updater/updates
 # 	mv pkg/v2/legacy/updater/updates.deb zyphor-updates.deb
 
-# 	zyphor build package pkg/v2/legacy/updater/zor
-# 	mv pkg/v2/legacy/updater/zor.deb zyphor-os-release.deb
+	zyphor build package pkg/v2/legacy/updater/zor
+	mv pkg/v2/legacy/updater/zor.deb zyphor-os-release.deb
 
-# 	zyphor build package pkg/v2/legacy/updater/zwn
-# 	mv pkg/v2/legacy/updater/zwn.deb zyphor-whats-new.deb
+	zyphor build package pkg/v2/legacy/updater/zwn
+	mv pkg/v2/legacy/updater/zwn.deb zyphor-whats-new.deb
 
 # 	zyphor build package pkg/v2/legacy/zywin/zywin
 # 	mv pkg/v2/legacy/zywin/zywin.deb zywin.deb
@@ -247,8 +255,8 @@ release:
 # 	zyphor build package pkg/v2/legacy/zou/grub-screensaver-1
 # 	mv pkg/v2/legacy/zou/grub-screensaver-1.deb grub-screensaver-1.deb
 
-# 	zyphor build package pkg/v2/legacy/zyphor-grub-theme
-# 	mv pkg/v2/legacy/zyphor-grub-theme.deb zyphor-grub-theme.deb
+	zyphor build package pkg/v2/legacy/zyphor-grub-theme
+	mv pkg/v2/legacy/zyphor-grub-theme.deb zyphor-grub-theme.deb
 
 # V2 Reforged UPDATES ====================================================
 
@@ -310,10 +318,10 @@ release:
 # 	zyphor build package pkg/v2/reforged/apps/zycamera-launcher/zycamera-launcher
 # 	mv pkg/v2/reforged/apps/zycamera-launcher/zycamera-launcher.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
 	
-	make -C pkg/v2/reforged/apps/zylearn clean
-	make -C pkg/v2/reforged/apps/zylearn
-	make -C pkg/v2/reforged/apps/zylearn deb
-	mv pkg/v2/reforged/apps/zylearn/zylearn.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z/ --verbose
+# 	make -C pkg/v2/reforged/apps/zylearn clean
+# 	make -C pkg/v2/reforged/apps/zylearn
+# 	make -C pkg/v2/reforged/apps/zylearn deb
+# 	mv pkg/v2/reforged/apps/zylearn/zylearn.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z/ --verbose
 	
 # 	zyphor build package pkg/v2/reforged/apps/zywin/zywin
 # 	mv pkg/v2/reforged/apps/zywin/zywin.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
@@ -385,10 +393,10 @@ release:
 # 	zyphor build package pkg/v3/apps/zyphor-cli
 # 	mv pkg/v3/apps/zyphor-cli.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
 
-	make -C pkg/v3/apps/zylearn clean
-	make -C pkg/v3/apps/zylearn
-	make -C pkg/v3/apps/zylearn deb
-	mv pkg/v3/apps/zylearn/zylearn.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z/ --verbose
+# 	make -C pkg/v3/apps/zylearn clean
+# 	make -C pkg/v3/apps/zylearn
+# 	make -C pkg/v3/apps/zylearn deb
+# 	mv pkg/v3/apps/zylearn/zylearn.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z/ --verbose
 	
 # 	zyphor build package pkg/v3/apps/zywin/zywin
 # 	mv pkg/v3/apps/zywin/zywin.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
@@ -414,7 +422,7 @@ release:
 
 # 	---
 
-# 	mv ./*.deb ../zyphor-os.github.io/ada-lovelace-lts/pool/main/z --verbose
+	mv ./*.deb ../zyphor-os.github.io/ada-lovelace-lts/pool/main/z --verbose
 
 # 	mv ./*.deb ../zyphor-os.github.io/bethany-lts/pool/main/z --verbose
 
