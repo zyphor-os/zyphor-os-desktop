@@ -1,69 +1,43 @@
 #!/bin/sh
 set -e
 
+[ "$1" = "configure" ] || exit 0
+
 echo "[zyphor-bashrc-config] Installing Bash configuration..."
 
-SKEL_BASHRC="/etc/skel/.bashrc"
-CONFIG="/etc/bashrc.d/zyphor.sh"
-
-# -------------------------
-# 1. PATCH /etc/skel/.bashrc
-# -------------------------
-
-if [ -f "$CONFIG" ]; then
-
-    if ! grep -q "bashrc.d/zyphor.sh" "$SKEL_BASHRC" 2>/dev/null; then
-
-        cat <<'EOF' >> "$SKEL_BASHRC"
-
+CONFIG=/etc/bashrc.d/zyphor.sh
+MARKER="bashrc.d/zyphor.sh"
+SNIPPET='
 # Zyphor OS Bash configuration
 if [ -f /etc/bashrc.d/zyphor.sh ]; then
     . /etc/bashrc.d/zyphor.sh
-fi
-EOF
+fi'
 
-    fi
-fi
+[ -f "$CONFIG" ] || exit 0
 
-# -------------------------
-# 2. PATCH CURRENT USER
-# -------------------------
-
-REAL_USER=$(logname 2>/dev/null || echo "")
-
-if [ -n "$REAL_USER" ] && [ -d "/home/$REAL_USER" ]; then
-
-    USER_BASHRC="/home/$REAL_USER/.bashrc"
-
-    if [ -f "$USER_BASHRC" ]; then
-
-        if ! grep -q "bashrc.d/zyphor.sh" "$USER_BASHRC" 2>/dev/null; then
-
-            cp "$USER_BASHRC" \
-               "$USER_BASHRC.bak.$(date +%Y%m%d%H%M%S)"
-
-            cat <<'EOF' >> "$USER_BASHRC"
-
-# Zyphor OS Bash configuration
-if [ -f /etc/bashrc.d/zyphor.sh ]; then
-    . /etc/bashrc.d/zyphor.sh
-fi
-EOF
-
-        fi
-
-        chown "$REAL_USER:$REAL_USER" "$USER_BASHRC" 2>/dev/null || true
-
-    fi
+# 1. New users: /etc/skel/.bashrc (root-owned, safe to edit directly)
+SKEL=/etc/skel/.bashrc
+if [ -f "$SKEL" ] && ! grep -q "$MARKER" "$SKEL" 2>/dev/null; then
+    printf '%s\n' "$SNIPPET" >> "$SKEL"
 fi
 
-# -------------------------
-# 3. PROTECT ZYPHOR CONFIG
-# -------------------------
+# 2. The user who ran the install. Never touch their files as root: a user-owned
+#    ~/.bashrc can be a symlink, and root following it would let that user get
+#    root to append to, copy from, or chown arbitrary files. Do the work AS the
+#    user instead, and skip symlinks.
+REAL_USER=${SUDO_USER:-$(logname 2>/dev/null || true)}
+case "$REAL_USER" in ""|root) exit 0 ;; esac
 
-if [ -f /etc/bashrc.d/zyphor.sh ]; then
-    chown root:root /etc/bashrc.d/zyphor.sh
-    chmod 555 /etc/bashrc.d/zyphor.sh
-fi
+USER_HOME=$(getent passwd "$REAL_USER" | cut -d: -f6)
+[ -n "$USER_HOME" ] && [ -d "$USER_HOME" ] || exit 0
+USER_BASHRC=$USER_HOME/.bashrc
+
+[ -f "$USER_BASHRC" ] && [ ! -L "$USER_BASHRC" ] || exit 0
+grep -q "$MARKER" "$USER_BASHRC" 2>/dev/null && exit 0
+
+SNIPPET="$SNIPPET" runuser -u "$REAL_USER" -- sh -c '
+    cp -p -- "$1" "$1.bak.$(date +%Y%m%d%H%M%S)" &&
+    printf "%s\n" "$SNIPPET" >> "$1"
+' sh "$USER_BASHRC" || echo "[zyphor-bashrc-config] Could not update $USER_BASHRC (skipped)" >&2
 
 exit 0
