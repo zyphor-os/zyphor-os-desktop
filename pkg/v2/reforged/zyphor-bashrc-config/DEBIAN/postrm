@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+if [ "$1" = "purge" ] && [ -f /etc/skel/.bashrc ]; then
+    sed -i '/^# Zyphor OS Bash configuration$/,/^fi$/d' /etc/skel/.bashrc
+fi
+exit 0
