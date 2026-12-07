@@ -1,7 +1,7 @@
 const releaseNotes = {
     distro: "Zyphor OS Ada Lovelace LTS",
-    version: "2.2.1-ada-lovelace-lts-u88",
-    date: "Updated On: December 04, 2026 @ 01:19 PM",
+    version: "2.2.1-ada-lovelace-lts-u89",
+    date: "Updated On: December 07, 2026 @ 09:27 AM",
 
     sections: [
         {
