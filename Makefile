@@ -171,17 +171,43 @@ add:
 	git add Makefile
 	git commit -m "build: update Makefile"
 
-	# Commit untracked directory 1
-	git add pkg/v2/reforged/excluded-core/
-	git commit -m "pkg(reforged): add excluded core files"
+# Zyphor Bashrc Config - Ada Reforged
+	git add pkg/v2/reforged/zyphor-bashrc-config/DEBIAN/control
+	git commit -m "pkg(ada): update bashrc config control"
 
-	# Commit untracked directory 2
-	git add pkg/v3/excluded-core/
-	git commit -m "pkg(bethany): add excluded core files"
+	git add pkg/v2/reforged/zyphor-bashrc-config/DEBIAN/postinst
+	git commit -m "pkg(ada): update bashrc config postinst"
 
-	# Commit untracked directory 3
-	git add pkg/v3/excluded/
-	git commit -m "pkg(bethany): add excluded files"
+	git add pkg/v2/reforged/zyphor-bashrc-config/etc/bashrc.d/zyphor.sh
+	git commit -m "pkg(ada): update zyphor shell configuration"
+
+	git add pkg/v2/reforged/zyphor-bashrc-config/etc/zyphor/blerc
+	git commit -m "pkg(ada): update ble.sh configuration"
+
+	git add pkg/v2/reforged/zyphor-bashrc-config/DEBIAN/conffiles
+	git commit -m "pkg(ada): add bashrc config conffiles"
+
+	git add pkg/v2/reforged/zyphor-bashrc-config/DEBIAN/postrm
+	git commit -m "pkg(ada): add bashrc config postrm"
+
+	# Zyphor Bashrc Config - Bethany
+	git add pkg/v3/zyphor-bashrc-config/DEBIAN/control
+	git commit -m "pkg(bethany): update bashrc config control"
+
+	git add pkg/v3/zyphor-bashrc-config/DEBIAN/postinst
+	git commit -m "pkg(bethany): update bashrc config postinst"
+
+	git add pkg/v3/zyphor-bashrc-config/etc/bashrc.d/zyphor.sh
+	git commit -m "pkg(bethany): update zyphor shell configuration"
+
+	git add pkg/v3/zyphor-bashrc-config/etc/zyphor/blerc
+	git commit -m "pkg(bethany): update ble.sh configuration"
+
+	git add pkg/v3/zyphor-bashrc-config/DEBIAN/conffiles
+	git commit -m "pkg(bethany): add bashrc config conffiles"
+
+	git add pkg/v3/zyphor-bashrc-config/DEBIAN/postrm
+	git commit -m "pkg(bethany): add bashrc config postrm"
 
 push:
 	git push origin $(branch)
@@ -204,11 +230,11 @@ release:
 # 	zyphor build package pkg/v2/legacy/updater/updates
 # 	mv pkg/v2/legacy/updater/updates.deb zyphor-updates.deb
 
-	zyphor build package pkg/v2/legacy/updater/zor
-	mv pkg/v2/legacy/updater/zor.deb zyphor-os-release.deb
+# 	zyphor build package pkg/v2/legacy/updater/zor
+# 	mv pkg/v2/legacy/updater/zor.deb zyphor-os-release.deb
 
-	zyphor build package pkg/v2/legacy/updater/zwn
-	mv pkg/v2/legacy/updater/zwn.deb zyphor-whats-new.deb
+# 	zyphor build package pkg/v2/legacy/updater/zwn
+# 	mv pkg/v2/legacy/updater/zwn.deb zyphor-whats-new.deb
 
 # 	zyphor build package pkg/v2/legacy/zywin/zywin
 # 	mv pkg/v2/legacy/zywin/zywin.deb zywin.deb
@@ -243,8 +269,8 @@ release:
 # 	zyphor build package pkg/v2/legacy/zou/grub-screensaver-1
 # 	mv pkg/v2/legacy/zou/grub-screensaver-1.deb grub-screensaver-1.deb
 
-	zyphor build package pkg/v2/legacy/zyphor-grub-theme
-	mv pkg/v2/legacy/zyphor-grub-theme.deb zyphor-grub-theme.deb
+# 	zyphor build package pkg/v2/legacy/zyphor-grub-theme
+# 	mv pkg/v2/legacy/zyphor-grub-theme.deb zyphor-grub-theme.deb
 
 # V2 Reforged UPDATES ====================================================
 
@@ -349,7 +375,7 @@ release:
 # 	zyphor build package pkg/v3/zyphor-background-themes
 # 	mv pkg/v3/zyphor-background-themes.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
-# 	zyphor build package pkg/v3/zyphor-bashrc-config
+	zyphor build package pkg/v3/zyphor-bashrc-config
 # 	mv pkg/v3/zyphor-bashrc-config.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
 # 	zyphor build package pkg/v3/zyphor-blesh
@@ -410,7 +436,7 @@ release:
 
 # 	---
 
-	mv ./*.deb ../zyphor-os.github.io/ada-lovelace-lts/pool/main/z --verbose
+# 	mv ./*.deb ../zyphor-os.github.io/ada-lovelace-lts/pool/main/z --verbose
 
 # 	mv ./*.deb ../zyphor-os.github.io/bethany-lts/pool/main/z --verbose
 
