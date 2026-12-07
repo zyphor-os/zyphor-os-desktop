@@ -171,17 +171,26 @@ add:
 	git add Makefile
 	git commit -m "build: update Makefile"
 
-	# Commit untracked directory 1
-	git add pkg/v2/reforged/excluded-core/
-	git commit -m "pkg(reforged): add excluded core files"
+	# Legacy ZOR updater
+	git add pkg/v2/legacy/updater/zor/DEBIAN/control
+	git commit -m "pkg(legacy): update ZOR updater control"
 
-	# Commit untracked directory 2
-	git add pkg/v3/excluded-core/
-	git commit -m "pkg(bethany): add excluded core files"
+	git add pkg/v2/legacy/updater/zor/DEBIAN/postinst
+	git commit -m "pkg(legacy): update ZOR updater postinst"
 
-	# Commit untracked directory 3
-	git add pkg/v3/excluded/
-	git commit -m "pkg(bethany): add excluded files"
+	# Legacy ZWN updater
+	git add pkg/v2/legacy/updater/zwn/DEBIAN/control
+	git commit -m "pkg(legacy): update ZWN updater control"
+
+	git add pkg/v2/legacy/updater/zwn/usr/share/zyphor-whats-new/release.js
+	git commit -m "pkg(legacy): update whats-new release information"
+
+	# Legacy GRUB theme
+	git add pkg/v2/legacy/zyphor-grub-theme/DEBIAN/control
+	git commit -m "pkg(legacy): update GRUB theme control"
+
+	git add pkg/v2/legacy/zyphor-grub-theme/DEBIAN/postinst
+	git commit -m "pkg(legacy): update GRUB theme postinst"
 
 push:
 	git push origin $(branch)
