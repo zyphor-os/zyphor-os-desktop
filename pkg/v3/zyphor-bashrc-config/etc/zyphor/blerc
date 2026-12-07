@@ -1,3 +1,5 @@
+# Zyphor OS defaults for ble.sh. Create ~/.blerc to override all of this.
+
 # Ghost text color (0-255 palette; higher = lighter, lower = darker)
 ble-face auto_complete='fg=240'
 # Other styles:
@@ -15,7 +17,9 @@ bleopt complete_auto_delay=50
 ble-face command_builtin='fg=green'
 ble-face command_function='fg=cyan'
 ble-face syntax_error='fg=red,underline'
-# Cursor shape ble.sh sets (5 = blinking bar, 1 = blinking block, 3 = blinking underline)
+
+# Cursor shape (5 = blinking bar, 1 = blinking block, 3 = blinking underline)
 bleopt term_cursor_external=5
+
 # Disable command failure exit status notification
 bleopt exec_errexit_mark=''
