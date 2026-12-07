@@ -1,11 +1,11 @@
 Package: zyphor-bashrc-config
-Version: 2.2.1-r3
+Version: 2.2.2-r4
 Section: shells
 Priority: optional
 Architecture: all
-Depends: git, zyphor-blesh
-Recommends: fzf
+Depends: bash (>= 5.0)
+Recommends: zyphor-blesh, git, fzf, figlet, lolcat
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Description: Zyphor OS Bash configuration
- Provides the default Zyphor OS Bash prompt and shell startup information.
- 
+ Provides the default Zyphor OS Bash prompt, shell startup information,
+ and history autocomplete.
