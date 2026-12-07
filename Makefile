@@ -171,43 +171,26 @@ add:
 	git add Makefile
 	git commit -m "build: update Makefile"
 
-# Zyphor Bashrc Config - Ada Reforged
-	git add pkg/v2/reforged/zyphor-bashrc-config/DEBIAN/control
-	git commit -m "pkg(ada): update bashrc config control"
+	# Legacy ZOR updater
+	git add pkg/v2/legacy/updater/zor/DEBIAN/control
+	git commit -m "pkg(legacy): update ZOR updater control"
 
-	git add pkg/v2/reforged/zyphor-bashrc-config/DEBIAN/postinst
-	git commit -m "pkg(ada): update bashrc config postinst"
+	git add pkg/v2/legacy/updater/zor/DEBIAN/postinst
+	git commit -m "pkg(legacy): update ZOR updater postinst"
 
-	git add pkg/v2/reforged/zyphor-bashrc-config/etc/bashrc.d/zyphor.sh
-	git commit -m "pkg(ada): update zyphor shell configuration"
+	# Legacy ZWN updater
+	git add pkg/v2/legacy/updater/zwn/DEBIAN/control
+	git commit -m "pkg(legacy): update ZWN updater control"
 
-	git add pkg/v2/reforged/zyphor-bashrc-config/etc/zyphor/blerc
-	git commit -m "pkg(ada): update ble.sh configuration"
+	git add pkg/v2/legacy/updater/zwn/usr/share/zyphor-whats-new/release.js
+	git commit -m "pkg(legacy): update whats-new release information"
 
-	git add pkg/v2/reforged/zyphor-bashrc-config/DEBIAN/conffiles
-	git commit -m "pkg(ada): add bashrc config conffiles"
+	# Legacy GRUB theme
+	git add pkg/v2/legacy/zyphor-grub-theme/DEBIAN/control
+	git commit -m "pkg(legacy): update GRUB theme control"
 
-	git add pkg/v2/reforged/zyphor-bashrc-config/DEBIAN/postrm
-	git commit -m "pkg(ada): add bashrc config postrm"
-
-	# Zyphor Bashrc Config - Bethany
-	git add pkg/v3/zyphor-bashrc-config/DEBIAN/control
-	git commit -m "pkg(bethany): update bashrc config control"
-
-	git add pkg/v3/zyphor-bashrc-config/DEBIAN/postinst
-	git commit -m "pkg(bethany): update bashrc config postinst"
-
-	git add pkg/v3/zyphor-bashrc-config/etc/bashrc.d/zyphor.sh
-	git commit -m "pkg(bethany): update zyphor shell configuration"
-
-	git add pkg/v3/zyphor-bashrc-config/etc/zyphor/blerc
-	git commit -m "pkg(bethany): update ble.sh configuration"
-
-	git add pkg/v3/zyphor-bashrc-config/DEBIAN/conffiles
-	git commit -m "pkg(bethany): add bashrc config conffiles"
-
-	git add pkg/v3/zyphor-bashrc-config/DEBIAN/postrm
-	git commit -m "pkg(bethany): add bashrc config postrm"
+	git add pkg/v2/legacy/zyphor-grub-theme/DEBIAN/postinst
+	git commit -m "pkg(legacy): update GRUB theme postinst"
 
 push:
 	git push origin $(branch)
