@@ -1,9 +1,22 @@
 const releaseNotes = {
     distro: "Zyphor OS Ada Lovelace LTS Reforged",
-    version: "2.2.1-ada-lovelace-lts-u80",
-    date: "Updated On: November 26, 2026 @ 07:54 PM",
+    version: "2.2.1-ada-lovelace-lts-u81",
+    date: "Updated On: December 08, 2026 @ 08:40 AM",
 
     sections: [
+        {
+            "title": "A Safer, Smarter Terminal",
+            "items": [
+                "The Zyphor Bash setup has been rebuilt with a round of security fixes, so installing or updating it can no longer be abused to change files you don't own",
+                "Root terminals no longer load personal ble.sh files from a regular user's home folder, so a shell started with `su` or `sudo -E` stays safe",
+                "The prompt now shows `user@host` in red when you're running as root, so you always know when you have full control",
+                "The startup banner appears once per terminal instead of in every nested shell, and you can turn it off with `touch ~/.config/zyphor/no-banner`",
+                "The banner also respects `NO_COLOR`, and it no longer leaks system variables into your session",
+                "Shared history across terminals now works with modern Bash, and `!!` expansions are shown for you to review before they run",
+                "Your own ble.sh settings in `~/.blerc` or `~/.config/blesh/init.sh` always win over the Zyphor defaults, and upgrades no longer overwrite config files you've edited",
+                "Included by default on new ISO releases, and existing users get it with the next system upgrade"
+            ]
+        },
         {
             "title": "Install .deb Packages With a Double-Click",
             "items": [
