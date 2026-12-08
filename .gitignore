@@ -49,3 +49,5 @@ vmInit
 
 # git branch compare
 /git-branch-compare.*
+git-branch-compare.html
+git-branch-compare.php
