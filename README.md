@@ -12,6 +12,10 @@ After installing, open the terminal and run this command:
 ```bash
 zyphor help
 ```
+or
+```bash
+zy help
+```
 
 Old Versions  
 
@@ -65,11 +69,13 @@ Contributors are not limited to software developers. Some collaborators contribu
 
 # Introduction
 
-**Zyphor OS** is a custom Linux distribution built on top of the powerful foundations of **Kali Linux** and **Debian**.
+**Zyphor OS** is a community-driven Linux distribution built on the solid and reliable foundation of **Debian GNU/Linux**.
 
-Designed with simplicity, performance, and control in mind, **Zyphor OS** aims to deliver a streamlined operating system experience without unnecessary bloat.
+Designed with simplicity, stability, performance, and practicality in mind, Zyphor OS aims to provide a refined desktop experience with carefully selected tools, useful integrations, and a focus on long-term maintainability.
 
-One of **Zyphor OS**’s core goals is to provide a Windows-like user experience — making it easy for users transitioning from Windows to feel right at home. From layout and navigation to workflow and usability, **Zyphor OS** minimizes the learning curve while still offering the full power of Linux underneath.
+Built to make Linux more accessible without compromising its flexibility, Zyphor OS brings together a familiar desktop environment, streamlined system management, and its own collection of utilities through the Zyphor ecosystem.
+
+More than just another Linux distribution, Zyphor OS is an ongoing community-driven project focused on continuous improvement, responsible maintenance, and building an operating system that users can rely on.
 
 ## 📸 Screenshots
 
@@ -104,23 +110,18 @@ One of **Zyphor OS**’s core goals is to provide a Windows-like user experience
 
 ---
 
-## 📚 References
-
-- 🌐 [Debian Official Website](https://www.debian.org)
-- 🐉 [Kali Linux Official Website](https://www.kali.org)
-- 🧠 [The Linux Kernel (GitHub)](https://github.com/torvalds/linux)
-
----
-
 ## 📄 Attribution & Licensing
 
-**Zyphor OS** is a custom Linux distribution built on top of  
-**Debian** and **Kali Linux**.
+**Zyphor OS** is a community-driven Linux distribution built on the foundation of **Debian GNU/Linux**.
 
-We gratefully acknowledge the work of the developers and communities behind these projects.
+We gratefully acknowledge the developers, contributors, and communities whose work makes Zyphor OS possible.
 
-- **Debian** provides the core system and package ecosystem.  
-- **Kali Linux**, developed by **Offensive Security**, provides security tools and system enhancements.
+- **Debian** provides the core operating system, package infrastructure, and software foundation.
+- **Open-source projects and their respective contributors** provide many of the applications, tools, libraries, and technologies included in Zyphor OS.
+
+Zyphor OS is an independent project and is not affiliated with or endorsed by the Debian Project.
+
+All third-party software remains subject to its respective licenses and copyrights. Zyphor OS respects the original authorship, licensing terms, and attribution requirements of the software it distributes.
 
 ---
 
@@ -153,13 +154,11 @@ License details for individual packages can be found in:
 
 ## ⚠️ Disclaimer
 
-**Zyphor OS** is an independent project and is not affiliated with, endorsed by, or sponsored by:
+**Zyphor OS** is an independent community-driven project. It is not affiliated with, endorsed by, or sponsored by the **Debian Project** or any of its associated organizations.
 
-**Debian** 
-**Kali Linux** 
-**Offensive Security** 
+All trademarks, logos, and registered trademarks mentioned or used in Zyphor OS belong to their respective owners.
 
-All trademarks and registered trademarks are the property of their respective owners.
+Zyphor OS is independently developed and maintained, with no official endorsement or sponsorship from upstream projects.
 
 ---
 
@@ -167,8 +166,7 @@ All trademarks and registered trademarks are the property of their respective ow
 
 The name **"Zyphor OS"** and its logo are the property of the creator.
 
-Redistribution of modified versions using the **Zyphor OS** name or branding
-is not permitted without explicit permission.
+Redistribution of modified versions using the **Zyphor OS** name or branding is not permitted without explicit permission.
 
 ---
 
