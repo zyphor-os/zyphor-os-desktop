@@ -163,38 +163,6 @@ run-iso-uefi:
 
 # end...
 
-status:
-	git status
-
-add:
-	# Update main Makefile
-	git add Makefile
-	git commit -m "build: update Makefile"
-
-	git add pkg/v2/reforged/apps/zyphor-whats-new/DEBIAN/control
-	git commit -m "Update Zyphor What's New v2 package control"
-
-	git add pkg/v2/reforged/apps/zyphor-whats-new/usr/share/zyphor-whats-new/release.js
-	git commit -m "Update Zyphor What's New v2 release information"
-
-	git add pkg/v3/apps/zyphor-whats-new/DEBIAN/control
-	git commit -m "Update Zyphor What's New v3 package control"
-
-	git add pkg/v3/apps/zyphor-whats-new/usr/share/zyphor-whats-new/release.js
-	git commit -m "Update Zyphor What's New v3 release information"
-
-push:
-	git push origin $(branch)
-
-pull:
-	git pull origin $(branch)
-
-merge:
-	git merge $(branch)
-
-switch:
-	git checkout $(branch)
-
 # RELEASE AUTOMATION
 
 release:
