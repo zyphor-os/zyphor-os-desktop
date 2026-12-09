@@ -1,28 +1,33 @@
 #!/usr/bin/env bash
-# commit-each.sh
+# add-all.sh
 # Scans the repo for changed files (shown in red), lets you pick a commit type
-# (feat / chore / fix), then stages and commits the files ONE BY ONE:
+# (feat / chore / fix) or type your own message, then stages and commits the
+# files ONE BY ONE:
 #
 #   <type>: modified file <filename>
 #   <type>: added file <filename>        (new / untracked files)
 #   <type>: deleted file <filename>
 #   <type>: renamed file <old> -> <new>
 #
-# Usage: bash commit-each.sh [-t feat|chore|fix|ask] [-y] [-n]
-#   -t TYPE  preselect the type; "ask" = choose for every file
+# Or, with the "manual" choice, the message is whatever you type, e.g.
+#   chore: added something explanation
+#
+# Usage: bash add-all.sh [-t feat|chore|fix|ask|manual] [-y] [-n]
+#   -t TYPE  preselect the type; "ask" = choose for every file,
+#            "manual" = type your own message for every file
 #   -y       don't ask for confirmation
 #   -n       dry run: list what would be committed, change nothing
 #   -h       help
 set -uo pipefail
 
-usage() { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,/^set -/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; }
 
 ASSUME_YES=0
 DRY_RUN=0
 TYPE=""
 while getopts "t:ynh" opt; do
   case "$opt" in
-    t) case "$OPTARG" in feat|chore|fix|ask) TYPE="$OPTARG" ;; *) echo "Invalid type: $OPTARG (use feat, chore, fix or ask)" >&2; exit 1 ;; esac ;;
+    t) case "$OPTARG" in feat|chore|fix|ask|manual) TYPE="$OPTARG" ;; *) echo "Invalid type: $OPTARG (use feat, chore, fix, ask or manual)" >&2; exit 1 ;; esac ;;
     y) ASSUME_YES=1 ;;
     n) DRY_RUN=1 ;;
     h) usage; exit 0 ;;
@@ -88,7 +93,9 @@ if [ "$DRY_RUN" -eq 1 ]; then
 fi
 
 # ---------------------------------------------------------------- type selection
-# pick MODE PROMPT -> sets CHOSEN. MODE: all (feat/chore/fix/ask) or file (feat/chore/fix/skip)
+# pick MODE PROMPT -> sets CHOSEN.
+#   MODE all : feat / chore / fix / ask / manual
+#   MODE file: feat / chore / fix / manual / skip
 CHOSEN=""
 pick() {
   local mode="$1" prompt="$2" ans
@@ -98,7 +105,8 @@ pick() {
       1|feat|feat:)   CHOSEN="feat";  return 0 ;;
       2|chore|chore:) CHOSEN="chore"; return 0 ;;
       3|fix|fix:)     CHOSEN="fix";   return 0 ;;
-      4|a|ask)        [ "$mode" = all ]  && { CHOSEN="ask";  return 0; } ;;
+      4|a|ask)        [ "$mode" = all ] && { CHOSEN="ask"; return 0; } ;;
+      5|m|manual)     CHOSEN="manual"; return 0 ;;
       s|skip)         [ "$mode" = file ] && { CHOSEN="skip"; return 0; } ;;
     esac
     echo "  Please choose a valid option."
@@ -111,13 +119,18 @@ if [ -z "$TYPE" ]; then
   echo "  ${CYN}2)${RST} chore:  maintenance, config, tooling"
   echo "  ${CYN}3)${RST} fix:    a bug fix"
   echo "  ${CYN}4)${RST} ask for each file"
-  pick all "Select [1-4]: "
+  echo "  ${CYN}5)${RST} manual: type my own commit message for each file"
+  pick all "Select [1-5]: "
   TYPE="$CHOSEN"
   echo
 fi
 
 if [ "$ASSUME_YES" -ne 1 ]; then
-  if [ "$TYPE" = ask ]; then what="with a type you pick per file"; else what="as \"$TYPE:\""; fi
+  case "$TYPE" in
+    ask)    what="with a type you pick per file" ;;
+    manual) what="with a message you type per file" ;;
+    *)      what="as \"$TYPE:\"" ;;
+  esac
   read -r -p "Stage and commit $total file(s) one by one $what? [y/N] " ans
   case "$ans" in y|Y|yes|YES) ;; *) echo "Cancelled."; exit 0 ;; esac
   echo
@@ -133,13 +146,25 @@ for i in "${!PATHS[@]}"; do
   ftype="$TYPE"
   if [ "$TYPE" = ask ]; then
     echo "${RED}[$n/$total] ${DESCS[$i]}${RST}"
-    pick file "  type  1) feat  2) chore  3) fix  s) skip : "
+    pick file "  type  1) feat  2) chore  3) fix  m) manual message  s) skip : "
     ftype="$CHOSEN"
     if [ "$ftype" = skip ]; then
       echo "  ${DIM}skipped${RST}"; declined=$((declined + 1)); continue
     fi
+  elif [ "$TYPE" = manual ]; then
+    echo "${RED}[$n/$total] ${DESCS[$i]}${RST}"
   fi
-  msg="$ftype: ${DESCS[$i]}"
+
+  if [ "$ftype" = manual ]; then
+    read -r -p "  message (e.g. \"chore: added something explanation\", empty = skip): " custom \
+      || { echo; echo "Cancelled."; exit 1; }
+    if [ -z "${custom//[[:space:]]/}" ]; then
+      echo "  ${DIM}skipped${RST}"; declined=$((declined + 1)); continue
+    fi
+    msg="$custom"
+  else
+    msg="$ftype: ${DESCS[$i]}"
+  fi
 
   printf '[%d/%d] %s ... ' "$n" "$total" "$msg"
   # for a rename the old path is already staged (git mv), so only add the new one
