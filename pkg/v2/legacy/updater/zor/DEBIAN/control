@@ -1,5 +1,5 @@
 Package: zyphor-os-release
-Version: 91.0.0-r91-stable-release
+Version: 92.0.0-r92-stable-release
 Section: utils
 Priority: optional
 Architecture: all
