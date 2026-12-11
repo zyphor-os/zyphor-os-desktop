@@ -19,15 +19,51 @@ zyphor_build_package() {
   fi
 
   # Validate Debian structure
-  if [ ! -f "$PKG_DIR/DEBIAN/control" ]; then
+  CONTROL_FILE="$PKG_DIR/DEBIAN/control"
+
+  if [ ! -f "$CONTROL_FILE" ]; then
     echo "[error] '$PKG_DIR' is not a valid Debian package (missing DEBIAN/control)"
     exit 1
   fi
 
-  dpkg-deb --build "$PKG_DIR"
+  # ------------------------------------------------------------
+  # Read fields from DEBIAN/control
+  # ------------------------------------------------------------
+
+  PKG_NAME="$(grep -m1 '^Package:' "$CONTROL_FILE" | cut -d: -f2- | xargs)"
+  PKG_VERSION="$(grep -m1 '^Version:' "$CONTROL_FILE" | cut -d: -f2- | xargs)"
+  PKG_ARCH="$(grep -m1 '^Architecture:' "$CONTROL_FILE" | cut -d: -f2- | xargs)"
+
+  if [ -z "$PKG_VERSION" ]; then
+    echo "[error] No Version field found in $CONTROL_FILE"
+    exit 1
+  fi
+
+  # Fall back to the folder name if Package is missing
+  if [ -z "$PKG_NAME" ]; then
+    PKG_NAME="$(basename "$(realpath "$PKG_DIR")")"
+  fi
+
+  # Fall back to the host architecture if Architecture is missing
+  if [ -z "$PKG_ARCH" ]; then
+    PKG_ARCH="$(dpkg --print-architecture 2>/dev/null || echo all)"
+  fi
+
+  # Debian filenames leave out the epoch ("1:2.0-1" -> "2.0-1")
+  FILE_VERSION="${PKG_VERSION#*:}"
+
+  # Output goes next to the package folder, same as dpkg-deb's default
+  OUT_DIR="$(dirname "$(realpath "$PKG_DIR")")"
+  OUT_FILE="$OUT_DIR/${PKG_NAME}_${FILE_VERSION}_${PKG_ARCH}.deb"
+
+  # ------------------------------------------------------------
+  # Build
+  # ------------------------------------------------------------
+
+  dpkg-deb --build "$PKG_DIR" "$OUT_FILE"
 
   if [ $? -eq 0 ]; then
-    echo "[zyphor] Package build complete: ${PKG_DIR%/}.deb"
+    echo "[zyphor] Package build complete: $OUT_FILE"
   else
     echo "[error] Package build failed"
     exit 1
