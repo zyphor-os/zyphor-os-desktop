@@ -1,9 +1,44 @@
 const releaseNotes = {
     distro: "Zyphor OS Ada Lovelace LTS Reforged",
-    version: "2.2.1-ada-lovelace-lts-u81",
-    date: "Updated On: December 08, 2026 @ 08:40 AM",
+    version: "2.2.1-ada-lovelace-lts-u82",
+    date: "Updated On: December 11, 2026 @ 11:04 AM",
 
     sections: [
+        {
+            "title": "Updates Now Arrive in Separate Channels",
+            "items": [
+                "The Zyphor repository is now split into channels, so important updates, security fixes and applications each have their own dedicated source instead of being mixed together",
+                "The main `ada-lovelace` channel stays the stable default, so nothing changes for you unless you choose to follow another channel",
+                "Every channel is individually signed and verified, so your system can trust each one on its own",
+                "All channels draw from the same package pool, which keeps the repository lean and consistent"
+            ]
+        },
+        {
+            "title": "Choose What You Receive",
+            "items": [
+                "`ada-lovelace-updates` delivers important updates between stable releases",
+                "`ada-lovelace-security` delivers security fixes on their own, so you can stay protected without taking other changes",
+                "`ada-lovelace-apps` carries stable applications, separate from the base system",
+                "`ada-lovelace-apps-updates` carries application updates as they become available",
+                "`ada-lovelace-apps-security` carries security fixes for applications only"
+            ]
+        },
+        {
+            "title": "Safer, Easier Repository Publishing",
+            "items": [
+                "Building a channel is now a single optional step: press Enter for stable, or pick the channel you want",
+                "Each channel gets its own package index, release file and signatures, so one channel can be refreshed without touching the others",
+                "Unknown channel names are rejected before anything is built, which prevents mistakes",
+                "Existing stable repositories keep working exactly as before"
+            ]
+        },
+        {
+            "title": "Availability",
+            "items": [
+                "Existing users get the new channels with the next system upgrade",
+                "Included by default on new ISO releases"
+            ]
+        },
         {
             "title": "A Safer, Smarter Terminal",
             "items": [
