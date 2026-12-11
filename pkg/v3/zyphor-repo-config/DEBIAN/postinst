@@ -3,7 +3,11 @@ set -e
 
 cat > /etc/apt/sources.list.d/zyphor.list <<EOF
 deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/bethany-lts/bethany bethany main
+deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/bethany-lts/bethany bethany-updates main
+deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/bethany-lts/bethany bethany-security main
 deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/bethany-lts/bethany-apps bethany-apps main
+deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/bethany-lts/bethany-apps bethany-apps-updates main
+deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/bethany-lts/bethany-apps bethany-apps-security main
 EOF
 
 chown root:root /etc/apt/sources.list.d/zyphor.list
