@@ -1,4 +1,4 @@
-VERSION := 1.4.1-r7
+VERSION := 1.4.2-r8
 ARCH    := $(shell dpkg --print-architecture 2>/dev/null || echo amd64)
 
 CXX      ?= g++
@@ -33,6 +33,8 @@ deb: $(BIN)
 	rm -rf $(PKG)
 	$(MAKE) install DESTDIR=$(CURDIR)/$(PKG)
 	install -d $(PKG)/DEBIAN
+	sed -e 's/@VERSION@/$(VERSION)/' packaging/postinst.in > $(PKG)/DEBIAN/postinst
+	chmod 755 $(PKG)/DEBIAN/postinst
 	sed -e 's/@VERSION@/$(VERSION)/' -e 's/@ARCH@/$(ARCH)/' packaging/control.in > $(PKG)/DEBIAN/control
 	dpkg-deb --root-owner-group --build $(PKG) zylearn.deb
 	@echo "Built zylearn.deb"
