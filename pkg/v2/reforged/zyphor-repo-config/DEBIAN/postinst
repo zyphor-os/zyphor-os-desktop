@@ -3,7 +3,11 @@ set -e
 
 cat > /etc/apt/sources.list.d/zyphor.list <<EOF
 deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace ada-lovelace main
+deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace ada-lovelace-updates main
+deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace ada-lovelace-security main
 deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps ada-lovelace-apps main
+deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps ada-lovelace-apps-updates main
+deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps ada-lovelace-apps-security main
 EOF
 
 chown root:root /etc/apt/sources.list.d/zyphor.list
