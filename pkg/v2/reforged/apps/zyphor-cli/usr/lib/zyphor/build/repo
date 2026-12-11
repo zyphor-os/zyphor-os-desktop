@@ -25,8 +25,78 @@ zyphor_build_repo() {
     return 1
   fi
 
+  # ------------------------------------------------------------
+  # Ask for channel (optional)
+  #
+  #   (Enter)                  -> $codename                (stable, default)
+  #   updates                  -> $codename-updates
+  #   security                 -> $codename-security
+  #   apps                     -> $codename-apps
+  #   apps-updates             -> $codename-apps-updates
+  #   apps-security            -> $codename-apps-security
+  #
+  # The full suite name (e.g. "bethany-updates") is accepted too.
+  # ------------------------------------------------------------
+
+  echo ""
+  echo "[zyphor] Available channels:"
+  echo "         $codename                 stable (default)"
+  echo "         $codename-updates         important updates"
+  echo "         $codename-security        security updates"
+  echo "         $codename-apps            stable applications"
+  echo "         $codename-apps-updates    application updates"
+  echo "         $codename-apps-security   application security updates"
+  echo ""
+
+  read -rp "[zyphor] Enter channel (press Enter for stable): " channel
+
+  # Normalize: lowercase + trim whitespace
+  channel="$(echo "$channel" | tr '[:upper:]' '[:lower:]' | xargs)"
+
+  # Allow the full suite name; reduce it to just the channel suffix
+  case "$channel" in
+    "$codename")     channel="" ;;
+    "$codename"-*)   channel="${channel#"$codename"-}" ;;
+  esac
+
+  case "$channel" in
+    ""|stable)
+      SUITE="$codename"
+      CHANNEL_LABEL="stable"
+      ;;
+    updates)
+      SUITE="$codename-updates"
+      CHANNEL_LABEL="updates"
+      ;;
+    security)
+      SUITE="$codename-security"
+      CHANNEL_LABEL="security"
+      ;;
+    apps)
+      SUITE="$codename-apps"
+      CHANNEL_LABEL="apps"
+      ;;
+    apps-updates)
+      SUITE="$codename-apps-updates"
+      CHANNEL_LABEL="apps-updates"
+      ;;
+    apps-security)
+      SUITE="$codename-apps-security"
+      CHANNEL_LABEL="apps-security"
+      ;;
+    *)
+      echo "[error] Unknown channel: $channel"
+      echo "[error] Valid channels: stable, updates, security, apps, apps-updates, apps-security"
+      return 1
+      ;;
+  esac
+
+  echo "[zyphor] Building suite: $SUITE (channel: $CHANNEL_LABEL)"
+
+  # Each channel gets its own dists/<suite>/ tree (own Packages, Release and
+  # signatures) while all channels share the same pool/.
   REPO_DIR="$(pwd)"
-  DIST_DIR="$REPO_DIR/dists/$codename"
+  DIST_DIR="$REPO_DIR/dists/$SUITE"
   BINARY_DIR="$DIST_DIR/main/binary-amd64"
 
   mkdir -p "$BINARY_DIR"
@@ -76,11 +146,11 @@ zyphor_build_repo() {
   cat > "$DIST_DIR/repo-release.conf" <<EOF
 APT::FTPArchive::Release::Origin "Zyphor OS";
 APT::FTPArchive::Release::Label "Zyphor OS";
-APT::FTPArchive::Release::Suite "$codename";
-APT::FTPArchive::Release::Codename "$codename";
+APT::FTPArchive::Release::Suite "$SUITE";
+APT::FTPArchive::Release::Codename "$SUITE";
 APT::FTPArchive::Release::Architectures "amd64";
 APT::FTPArchive::Release::Components "main";
-APT::FTPArchive::Release::Description "Zyphor OS $codename Repository";
+APT::FTPArchive::Release::Description "Zyphor OS $SUITE Repository";
 EOF
 
   if ! apt-ftparchive \
@@ -261,6 +331,8 @@ EOF
   echo "============================================================"
   echo ""
   echo " LTS Codename : $codename"
+  echo " Channel      : $CHANNEL_LABEL"
+  echo " Suite        : $SUITE"
   echo " Repository   : $REPO_DIR"
   echo " Packages     : $BINARY_DIR/Packages"
   echo " Packages.gz  : $BINARY_DIR/Packages.gz"
