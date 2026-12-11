@@ -1,0 +1,36 @@
+#!/bin/sh
+# zylearn postinst - make sure the installed files can only be changed by root.
+set -e
+
+LESSONS=/usr/share/zylearn
+BINS="/usr/bin/zylearn"
+
+case "$1" in
+    configure)
+        # Lessons: root owns everything; folders 755, files 644 (readable, never writable by others).
+        if [ -d "$LESSONS" ]; then
+            chown -R root:root "$LESSONS"
+            find "$LESSONS" -type d -exec chmod 0755 {} +
+            find "$LESSONS" -type f -exec chmod 0644 {} +
+        fi
+
+        # Programs: root-owned, runnable by everyone, writable only by root.
+        # No setuid/setgid bit - these must always run with the CALLER's rights.
+        for bin in $BINS; do
+            if [ -f "$bin" ] && [ ! -L "$bin" ]; then
+                chown root:root "$bin"
+                chmod 0755 "$bin"
+            fi
+        done
+        ;;
+
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+
+    *)
+        echo "postinst called with unknown argument '$1'" >&2
+        exit 1
+        ;;
+esac
+
+exit 0
