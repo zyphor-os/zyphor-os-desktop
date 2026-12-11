@@ -259,8 +259,8 @@ release:
 
 # ADA LOVELACE APPS
 
-	zyphor build package pkg/v2/reforged/apps/zyphor-cli
-	mv pkg/v2/reforged/apps/zyphor-cli*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
+# 	zyphor build package pkg/v2/reforged/apps/zyphor-cli
+# 	mv pkg/v2/reforged/apps/zyphor-cli*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
 
 # 	zyphor build package pkg/v2/reforged/apps/zyphor-command-center
 # 	mv pkg/v2/reforged/apps/zyphor-command-center*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
@@ -274,11 +274,13 @@ release:
 # 	zyphor build package pkg/v2/reforged/apps/zycamera-launcher/zycamera-launcher
 # 	mv pkg/v2/reforged/apps/zycamera-launcher/zycamera-launcher*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
 	
-# 	make -C pkg/v2/reforged/apps/zylearn clean
-# 	make -C pkg/v2/reforged/apps/zylearn
-# 	make -C pkg/v2/reforged/apps/zylearn deb
-# 	mv pkg/v2/reforged/apps/zylearn/zylearn*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z/ --verbose
-	
+	make -C pkg/v2/reforged/apps/zylearn clean
+	make -C pkg/v2/reforged/apps/zylearn
+	make -C pkg/v2/reforged/apps/zylearn deb
+	zyphor build package pkg/v2/reforged/apps/zylearn/build/pkg
+	rm -rf pkg/v2/reforged/apps/zylearn/zylearn.deb
+	mv pkg/v2/reforged/apps/zylearn/build/zylearn*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z/ --verbose
+
 # 	zyphor build package pkg/v2/reforged/apps/zywin/zywin
 # 	mv pkg/v2/reforged/apps/zywin/zywin*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
 	
@@ -346,13 +348,15 @@ release:
 
 # BETHANY APPS
 
-	zyphor build package pkg/v3/apps/zyphor-cli
-	mv pkg/v3/apps/zyphor-cli*.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
+# 	zyphor build package pkg/v3/apps/zyphor-cli
+# 	mv pkg/v3/apps/zyphor-cli*.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
 
-# 	make -C pkg/v3/apps/zylearn clean
-# 	make -C pkg/v3/apps/zylearn
-# 	make -C pkg/v3/apps/zylearn deb
-# 	mv pkg/v3/apps/zylearn/zylearn*.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z/ --verbose
+	make -C pkg/v3/apps/zylearn clean
+	make -C pkg/v3/apps/zylearn
+	make -C pkg/v3/apps/zylearn deb
+	zyphor build package pkg/v3/apps/zylearn/build/pkg
+	rm -rf pkg/v3/apps/zylearn/zylearn.deb
+	mv pkg/v3/apps/zylearn/build/zylearn*.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z/ --verbose
 	
 # 	zyphor build package pkg/v3/apps/zywin/zywin
 # 	mv pkg/v3/apps/zywin/zywin*.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose

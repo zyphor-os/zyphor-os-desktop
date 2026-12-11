@@ -1,0 +1,5 @@
+xmas.txt is Friday | contains | ~/zylearn-practice/dates/xmas.txt | Friday | hint: date -d 2026-12-25 +%A
+epoch.txt is 1970-01-01 | contains | ~/zylearn-practice/dates/epoch.txt | 1970-01-01 | hint: date -d @0 -u +%F
+plus30.txt is 2026-03-31 | contains | ~/zylearn-practice/dates/plus30.txt | 2026-03-31 | hint: date -d "2026-03-01 + 30 days" +%F
+leap.txt is 2028-02-29 | contains | ~/zylearn-practice/dates/leap.txt | 2028-02-29 | hint: 2028 is a leap year
+now.txt has epoch time | nonempty | ~/zylearn-practice/dates/now.txt | hint: date +%s > now.txt

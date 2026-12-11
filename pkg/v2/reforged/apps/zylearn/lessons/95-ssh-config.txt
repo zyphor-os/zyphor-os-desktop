@@ -1,0 +1,36 @@
+# Make SSH easy: ~/.ssh/config
+
+Instead of typing  ssh -p 2222 -i ~/.ssh/id_ed25519 student@192.168.1.50  every time,
+give the server a nickname in ~/.ssh/config:
+
+  Host zyserver
+    HostName 192.168.1.50
+    User student
+    Port 2222
+    IdentityFile ~/.ssh/id_ed25519
+
+Now just:  ssh zyserver      scp file zyserver:~/      rsync -a dir/ zyserver:backup/
+
+More tricks:
+  ssh -J jumphost zyserver               hop through another machine
+  ssh -L 8080:localhost:80 zyserver      open local port 8080 -> the server's port 80
+  ssh -G zyserver                        print the settings ssh WOULD use (no connection)
+  chmod 600 ~/.ssh/config                the file must not be writable by others
+
+Try it:
+  ls -la ~/.ssh
+  ssh -V
+  ssh -G localhost | head
+
+Challenge (verify with: zylearn check 95-ssh-config)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/sshcfg && cd ~/zylearn-practice/sshcfg
+  2. Write a practice config (not your real one!):
+       cat > config <<'EOF'
+       Host zyserver
+         HostName 192.168.1.50
+         User student
+         Port 2222
+         IdentityFile ~/.ssh/id_ed25519
+       EOF
+  3. Protect it:   chmod 600 config
+  4. Ask ssh what it would use for zyserver:   ssh -F ./config -G zyserver > resolved.txt

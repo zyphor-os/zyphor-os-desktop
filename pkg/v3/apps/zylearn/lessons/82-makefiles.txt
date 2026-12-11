@@ -1,0 +1,43 @@
+# Automating builds with make
+
+make rebuilds only what changed. A Makefile is a list of RULES:
+
+  target: dependencies
+  <recipe lines that build the target>
+
+make TARGET runs the rule; plain make runs the first one. If the target file is
+newer than its dependencies, make does nothing - that is its superpower.
+
+Real Makefiles indent recipes with a TAB character, which is easy to break when
+copy-pasting. So here we use  .RECIPEPREFIX = >  to start recipe lines with ">" instead.
+
+  .PHONY: all clean        names that are actions, not files
+  make -n                  show what WOULD run (dry run)
+  make clean               by convention, deletes build results
+
+Try it:
+  make --version | head -1
+  ls /usr/share/doc | head -3
+
+Challenge (verify with: zylearn check 82-makefiles)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/make && cd ~/zylearn-practice/make
+  2. Write a tiny C program:
+       cat > hello.c <<'EOF'
+       #include <stdio.h>
+       int main(void) { puts("Make works"); return 0; }
+       EOF
+  3. Write the Makefile:
+       cat > Makefile <<'EOF'
+       .RECIPEPREFIX = >
+       .PHONY: all clean
+       all: hello
+       hello: hello.c
+       > gcc -Wall hello.c -o hello
+       clean:
+       > rm -f hello
+       EOF
+  4. Build, run, clean, then dry-run:
+       make > build.log
+       ./hello > run.txt
+       make clean
+       make -n > dryrun.txt

@@ -1,0 +1,6 @@
+diff.txt shows pear | contains | ~/zylearn-practice/psub/diff.txt | pear | hint: diff <(sort a.txt) <(sort b.txt) > diff.txt
+diff.txt shows kiwi | contains | ~/zylearn-practice/psub/diff.txt | kiwi | hint: kiwi only exists in b.txt
+common.txt has apple | contains | ~/zylearn-practice/psub/common.txt | apple | hint: comm -12 shows lines in both
+common.txt has fig | contains | ~/zylearn-practice/psub/common.txt | fig | hint: comm -12 <(sort a.txt) <(sort b.txt)
+shout.txt is capitals | contains | ~/zylearn-practice/psub/shout.txt | ZYPHOR OS | hint: tr a-z A-Z <<< "zyphor os" > shout.txt
+words.txt counted 4 | contains | ~/zylearn-practice/psub/words.txt | 4 | hint: wc -w <<< "a b c d" > words.txt

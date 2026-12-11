@@ -1,0 +1,5 @@
+os.txt identifies the system | contains | ~/zylearn-practice/aptinfo/os.txt | ID= | hint: cat /etc/os-release > os.txt
+sources.txt lists repositories | lines-at-least | ~/zylearn-practice/aptinfo/sources.txt | 1 | hint: grep -v '^#' removes comment lines
+policy.txt shows a candidate | contains | ~/zylearn-practice/aptinfo/policy.txt | Candidate | hint: apt-cache policy bash > policy.txt
+depends.txt lists dependencies | contains | ~/zylearn-practice/aptinfo/depends.txt | Depends | hint: apt-cache depends bash > depends.txt
+upgradable.txt exists | exists | ~/zylearn-practice/aptinfo/upgradable.txt | hint: apt list --upgradable 2>/dev/null > upgradable.txt

@@ -1,0 +1,6 @@
+subshell-pwd.txt is /tmp | contains | ~/zylearn-practice/groups/subshell-pwd.txt | /tmp | hint: (cd /tmp && pwd) > subshell-pwd.txt
+here.txt is still the groups folder | contains | ~/zylearn-practice/groups/here.txt | groups | hint: the cd inside ( ) did not change your folder
+group.txt has 3 lines | lines-at-least | ~/zylearn-practice/groups/group.txt | 3 | hint: { echo one; echo two; echo three; } > group.txt
+cond.txt says no | contains | ~/zylearn-practice/groups/cond.txt | no | hint: the && part fails so || runs
+bg1.txt exists | exists | ~/zylearn-practice/groups/bg1.txt | hint: (sleep 1; echo done1 > bg1.txt) &
+bg2.txt exists | exists | ~/zylearn-practice/groups/bg2.txt | hint: finish with wait so both jobs complete

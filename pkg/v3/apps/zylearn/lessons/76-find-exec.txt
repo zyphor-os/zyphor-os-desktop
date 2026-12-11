@@ -1,0 +1,32 @@
+# find in depth: -exec, -size, -mtime
+
+Lesson 10 found files by name. find can also filter by size and age,
+and then DO something to each match.
+
+  find . -name '*.log'            by name (quote the pattern!)
+  find . -type f / -type d        only files / only directories
+  find . -size +10M               bigger than 10 megabytes   (-size -1k = tiny)
+  find . -mtime -7                changed in the last 7 days  (+30 = older than 30 days)
+  find . -newer other.txt         newer than another file
+  find . -maxdepth 1              do not go into sub-folders
+
+Actions:
+  find . -name '*.tmp' -exec rm {} \;       run rm once per file   ({} = the file)
+  find . -name '*.txt' -exec wc -c {} +     pass many files to one command
+  find . -name '*.log' -print0 | xargs -0 ls -l      safe with odd names
+
+Preview first with -print (or plain find) BEFORE you add -exec rm.
+
+Try it:
+  find /etc -maxdepth 1 -name '*.conf' | head
+  find ~ -type f -mtime -1 | head
+  find /usr/bin -size +1M
+
+Challenge (verify with: zylearn check 76-find-exec)
+  1. Build a small tree:   mkdir -p ~/zylearn-practice/findx/{logs,docs} && cd ~/zylearn-practice/findx && touch logs/{a,b,c}.log docs/y.txt && echo 'big content' > docs/x.txt
+  2. Save all .log files:   find . -name '*.log' > logs-found.txt
+  3. Show the size of every .txt with -exec:   find . -name '*.txt' -exec wc -c {} + > sizes.txt
+  4. Save the folders:   find . -type d > dirs.txt
+  5. Delete the logs with -exec, then count what is left:
+       find . -type f -name '*.log' -exec rm {} \;
+       find . -name '*.log' | wc -l > left.txt

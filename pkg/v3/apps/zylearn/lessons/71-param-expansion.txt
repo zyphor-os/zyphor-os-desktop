@@ -1,0 +1,35 @@
+# Editing text inside variables
+
+Bash can slice and change a variable's text without calling other programs.
+
+  ${name}              the value               ${#name}        its length
+  ${name:-fallback}    use "fallback" if name is empty or unset
+  ${name#pat}          cut the shortest match from the FRONT    ## = longest
+  ${name%pat}          cut the shortest match from the END      %% = longest
+  ${name/old/new}      replace the first match   (//  replaces all)
+  ${name^^}  ${name,,} UPPER case / lower case
+  ${name:0:3}          3 characters starting at position 0
+
+Handy with file names:   f=report.final.txt
+  ${f%%.*}  -> report        ${f##*.}  -> txt        ${f%.txt}  -> report.final
+
+Try it:
+  f=photo.backup.png
+  echo ${f%%.*}  ${f##*.}  ${f%.png}
+  echo ${f/backup/old}   ${f^^}   ${#f}
+  echo ${NOPE:-default}
+
+Challenge (verify with: zylearn check 71-param-expansion)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/expand && cd ~/zylearn-practice/expand
+  2. Write expand.sh:
+       cat > expand.sh <<'EOF'
+       #!/bin/bash
+       file="report.final.txt"
+       echo "name: ${file%%.*}"
+       echo "ext: ${file##*.}"
+       echo "upper: ${file^^}"
+       echo "swap: ${file/final/draft}"
+       echo "length: ${#file}"
+       echo "default: ${MISSING:-fallback}"
+       EOF
+  3. Run it and save the output:   bash expand.sh > out.txt

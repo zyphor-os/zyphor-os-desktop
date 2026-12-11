@@ -1,0 +1,4 @@
+python3 is installed | command | python3 | hint: sudo apt install python3
+counts.txt has 2 lines | contains | ~/zylearn-practice/py/counts.txt | lines: 2 | hint: python3 count.py sample.txt > counts.txt
+counts.txt has 5 words | contains | ~/zylearn-practice/py/counts.txt | words: 5 | hint: len(text.split())
+sum.txt is 55 | contains | ~/zylearn-practice/py/sum.txt | 55 | hint: print(sum(range(1, 11)))

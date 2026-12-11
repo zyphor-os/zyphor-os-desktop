@@ -1,0 +1,4 @@
+syntax.txt says ok | contains | ~/zylearn-practice/debug/syntax.txt | syntax ok | hint: bash -n debug.sh && echo "syntax ok" > syntax.txt
+run.txt shows the cleanup trap ran | contains | ~/zylearn-practice/debug/run.txt | cleaned up | hint: trap '...; echo "cleaned up"' EXIT
+trace.txt shows the traced mktemp | contains | ~/zylearn-practice/debug/trace.txt | mktemp | hint: bash -x debug.sh > trace.txt 2>&1
+trace.txt has + trace lines | contains | ~/zylearn-practice/debug/trace.txt | +  | hint: -x prints every command with a + in front

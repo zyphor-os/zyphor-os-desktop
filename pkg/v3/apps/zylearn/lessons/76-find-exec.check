@@ -1,0 +1,4 @@
+logs-found.txt lists 3 logs | lines-at-least | ~/zylearn-practice/findx/logs-found.txt | 3 | hint: find . -name '*.log' > logs-found.txt
+sizes.txt has a total | contains | ~/zylearn-practice/findx/sizes.txt | total | hint: find . -name '*.txt' -exec wc -c {} +
+dirs.txt lists ./docs | contains | ~/zylearn-practice/findx/dirs.txt | ./docs | hint: find . -type d > dirs.txt
+no logs are left | contains | ~/zylearn-practice/findx/left.txt | 0 | hint: find . -type f -name '*.log' -exec rm {} \;

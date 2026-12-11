@@ -1,0 +1,4 @@
+jq is installed | command | jq | hint: sudo apt install jq
+names.txt lists 3 names | lines-at-least | ~/zylearn-practice/json/names.txt | 3 | hint: jq -r '.[].name' people.json
+adults.txt says 2 | contains | ~/zylearn-practice/json/adults.txt | 2 | hint: select(.age >= 18) then length
+sentences.txt has Ana | contains | ~/zylearn-practice/json/sentences.txt | Ana is 31 | hint: jq -r '.[] | "\(.name) is \(.age)"'

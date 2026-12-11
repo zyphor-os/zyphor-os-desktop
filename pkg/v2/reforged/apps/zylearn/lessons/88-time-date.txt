@@ -1,0 +1,31 @@
+# Dates and times
+
+date prints and calculates time - very handy in scripts and file names.
+
+  date                       now
+  date +%F                   2026-12-11           (%F = year-month-day)
+  date +%H:%M:%S             13:45:09
+  date +%A                   the weekday name     (%B month name, %j day of year)
+  date +%s                   seconds since 1 Jan 1970 ("epoch time")
+  date -d "2026-12-25" +%A   what weekday is that date?
+  date -d "tomorrow"         date -d "3 days ago"      date -d "2026-03-01 + 30 days"
+  date -d @0 -u +%F          turn epoch seconds back into a date
+
+  timedatectl                time zone and clock status
+  TZ=Asia/Tokyo date         show the time in another zone for one command
+
+Always use ISO dates (YYYY-MM-DD) in file names: they sort correctly.
+
+Try it:
+  date +%F
+  date -d "next friday" +%F
+  date +%s
+  timedatectl | head -3
+
+Challenge (verify with: zylearn check 88-time-date)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/dates && cd ~/zylearn-practice/dates
+  2. What weekday is 25 Dec 2026?:   date -d 2026-12-25 +%A > xmas.txt
+  3. What date is epoch second 0?:   date -d @0 -u +%F > epoch.txt
+  4. What is 30 days after 1 March 2026?:   date -d "2026-03-01 + 30 days" +%F > plus30.txt
+  5. What day follows 28 Feb 2028?:   date -d "2028-02-28 + 1 day" +%F > leap.txt
+  6. Save the current epoch time:   date +%s > now.txt

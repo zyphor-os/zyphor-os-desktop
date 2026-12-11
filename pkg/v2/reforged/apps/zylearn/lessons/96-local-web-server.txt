@@ -1,0 +1,33 @@
+# A web server in one line, and talking to it
+
+Python can serve any folder over HTTP - perfect for testing a page or sharing files.
+
+  python3 -m http.server 8099 --directory site --bind 127.0.0.1
+        serves ./site at http://127.0.0.1:8099   (--bind 127.0.0.1 = this computer only;
+        without it, anyone on your network can read the folder!)
+  curl -s URL               fetch a page            curl -sI URL      only the headers
+  ss -tln                   confirm something is listening on the port
+  &                         run the server in the background
+  $!                        the PID of the last background job
+  kill PID                  stop it
+
+HTTP status codes: 200 OK, 301 moved, 404 not found, 500 server error.
+
+Try it:
+  mkdir -p /tmp/demo && echo hi > /tmp/demo/index.html
+  python3 -m http.server 8098 --directory /tmp/demo --bind 127.0.0.1 &
+  curl -s http://127.0.0.1:8098/
+  kill %1
+
+Challenge (verify with: zylearn check 96-local-web-server)
+  1. Create the site:
+       mkdir -p ~/zylearn-practice/web/site && cd ~/zylearn-practice/web
+       echo '<h1>Zylearn works</h1>' > site/index.html
+  2. Start the server in the background and remember its PID:
+       python3 -m http.server 8099 --directory site --bind 127.0.0.1 > server.log 2>&1 &
+       echo $! > server.pid
+       sleep 1
+  3. Fetch the page and the headers:
+       curl -s http://127.0.0.1:8099/ > page.html
+       curl -sI http://127.0.0.1:8099/ > headers.txt
+  4. Stop the server:   kill $(cat server.pid)

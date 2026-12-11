@@ -1,0 +1,5 @@
+kernel.txt names Linux | contains | ~/zylearn-practice/proc/kernel.txt | Linux | hint: cat /proc/version > kernel.txt
+mem.txt shows MemTotal | contains | ~/zylearn-practice/proc/mem.txt | MemTotal | hint: head -n 3 /proc/meminfo > mem.txt
+cores.txt has a number | nonempty | ~/zylearn-practice/proc/cores.txt | hint: nproc > cores.txt
+shell.txt has the shell path | nonempty | ~/zylearn-practice/proc/shell.txt | hint: readlink /proc/$$/exe > shell.txt
+cmdline.txt has the command line | nonempty | ~/zylearn-practice/proc/cmdline.txt | hint: tr '\0' ' ' < /proc/$$/cmdline > cmdline.txt

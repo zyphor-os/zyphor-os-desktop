@@ -1,0 +1,5 @@
+make is installed | command | make | hint: sudo apt install build-essential
+Makefile compiles hello.c | contains | ~/zylearn-practice/make/Makefile | hello.c | hint: hello: hello.c
+build.log shows gcc ran | contains | ~/zylearn-practice/make/build.log | gcc | hint: make > build.log
+run.txt has the program output | contains | ~/zylearn-practice/make/run.txt | Make works | hint: ./hello > run.txt
+dryrun.txt shows the planned build | contains | ~/zylearn-practice/make/dryrun.txt | gcc | hint: after make clean, make -n prints the gcc command

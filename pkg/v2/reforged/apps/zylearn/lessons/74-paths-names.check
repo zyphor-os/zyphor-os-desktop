@@ -1,0 +1,4 @@
+base.txt has the file name | contains | ~/zylearn-practice/paths/base.txt | file.tar.gz | hint: basename a/b/file.tar.gz > base.txt
+base-nosuffix.txt is file.tar | contains | ~/zylearn-practice/paths/base-nosuffix.txt | file.tar | hint: basename PATH .gz
+dir.txt is a/b | contains | ~/zylearn-practice/paths/dir.txt | a/b | hint: dirname a/b/file.tar.gz > dir.txt
+abs.txt is a full path | contains | ~/zylearn-practice/paths/abs.txt | paths/a/b/file.tar.gz | hint: realpath a/b/file.tar.gz > abs.txt

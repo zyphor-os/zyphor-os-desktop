@@ -1,0 +1,34 @@
+# Debugging scripts: -n, -x and trap
+
+When a script misbehaves, do not guess - look.
+
+  bash -n script.sh      check the syntax WITHOUT running anything
+  bash -x script.sh      run it and print every command (with a leading +) as it executes
+  set -x / set +x        turn tracing on and off inside a script
+  set -u                 error on unset variables (catches typos)
+
+Clean up after yourself with a trap - it runs on exit, even after an error:
+  tmp=$(mktemp -d)                           a fresh, private temp folder
+  trap 'rm -rf "$tmp"' EXIT                  always delete it at the end
+  trap 'echo "failed on line $LINENO"' ERR   report where a command failed
+
+Try it:
+  bash -n /etc/profile && echo "syntax ok"
+  bash -x -c 'a=5; echo $((a*2))'
+  mktemp -d
+
+Challenge (verify with: zylearn check 73-script-debug)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/debug && cd ~/zylearn-practice/debug
+  2. Write debug.sh:
+       cat > debug.sh <<'EOF'
+       #!/bin/bash
+       set -u
+       tmp=$(mktemp -d)
+       trap 'rm -rf "$tmp"; echo "cleaned up"' EXIT
+       echo "working in $tmp"
+       echo data > "$tmp/work.txt"
+       wc -c < "$tmp/work.txt"
+       EOF
+  3. Check the syntax without running it:   bash -n debug.sh && echo "syntax ok" > syntax.txt
+  4. Run it normally:   bash debug.sh > run.txt
+  5. Run it with tracing, saving the trace too:   bash -x debug.sh > trace.txt 2>&1

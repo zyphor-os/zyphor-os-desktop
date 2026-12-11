@@ -1,0 +1,48 @@
+# Merging branches and fixing conflicts
+
+Lesson 63 made branches. Merging brings their work together.
+
+  git switch main
+  git merge feature         bring feature's commits into main
+
+If both branches changed the SAME lines, git stops and marks the file:
+  <<<<<<< HEAD
+  your version (current branch)
+  =======
+  their version (the branch being merged)
+  >>>>>>> feature
+
+To resolve: edit the file to what you want (delete the marker lines), then
+  git add FILE   and   git commit        finishes the merge
+  git merge --abort                      cancels and goes back to before
+  git log --oneline --graph              see the branch shape
+
+Try it:
+  git log --oneline --graph --all | head
+  git branch -a
+  git status
+
+Challenge (verify with: zylearn check 94-git-merge)
+  1. Create a fresh repository:
+       mkdir -p ~/zylearn-practice/gitmerge && cd ~/zylearn-practice/gitmerge
+       git init -q -b main
+       git config user.name "Zylearn Student"
+       git config user.email "student@example.com"
+       echo "line from main" > notes.txt
+       git add notes.txt && git commit -q -m "first note"
+  2. Change the same line on a feature branch:
+       git switch -q -c feature
+       echo "feature change" > notes.txt
+       git commit -q -am "feature edit"
+  3. Change it differently on main:
+       git switch -q main
+       echo "main change" > notes.txt
+       git commit -q -am "main edit"
+  4. Merge - this WILL conflict (that is the point):   git merge feature > merge.txt 2>&1 || true
+  5. Resolve it by keeping both lines, then finish:
+       printf 'main change\nfeature change\n' > notes.txt
+       git add notes.txt
+       git commit -q -m "Merge feature"
+  6. Save the history:
+       git log --oneline > log.txt
+       git log --oneline --graph > graph.txt

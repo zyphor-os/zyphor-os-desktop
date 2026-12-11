@@ -1,0 +1,4 @@
+merge.txt reports a conflict | contains | ~/zylearn-practice/gitmerge/merge.txt | CONFLICT | hint: git merge feature > merge.txt 2>&1 || true
+notes.txt keeps both changes | contains | ~/zylearn-practice/gitmerge/notes.txt | feature change | hint: edit the file so it has both lines, no <<<<<<< markers
+log.txt has 4 commits | lines-at-least | ~/zylearn-practice/gitmerge/log.txt | 4 | hint: first, feature, main and the merge commit
+graph.txt draws the branches | contains | ~/zylearn-practice/gitmerge/graph.txt | * | hint: git log --oneline --graph > graph.txt

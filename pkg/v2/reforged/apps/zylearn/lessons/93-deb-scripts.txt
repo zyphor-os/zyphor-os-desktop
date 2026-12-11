@@ -1,0 +1,64 @@
+# Package scripts: postinst, prerm and Depends
+
+A package can run scripts at key moments. They live in DEBIAN/ and MUST be executable (755):
+
+  preinst    before the files are unpacked       postinst   after install/configure
+  prerm      before removal                      postrm     after removal
+
+Good habits for these scripts:
+  - start with  #!/bin/sh  and  set -e  (stop on error), end with  exit 0
+  - make them safe to run twice (use mkdir -p, rm -f ...)
+  - undo in prerm/postrm whatever postinst created
+
+Dependencies go in control:
+  Depends: coreutils, bash (>= 5.0)        must be installed first
+  Recommends: tree                         installed by default but optional
+
+  dpkg-deb -e file.deb DIR     extract just the control files to inspect them
+  dpkg -s NAME                 status of an installed package
+  dpkg -L NAME                 which files a package installed
+
+Try it:
+  ls /var/lib/dpkg/info | grep bash
+  cat /var/lib/dpkg/info/bash.list | head
+  dpkg -s bash | head
+
+Challenge (verify with: zylearn check 93-deb-scripts)
+  1. Create the package folders:   mkdir -p ~/zylearn-practice/debscripts/pkg/DEBIAN && cd ~/zylearn-practice/debscripts
+  2. Write the control file:
+       cat > pkg/DEBIAN/control <<'EOF'
+       Package: marker-zy
+       Version: 1.0
+       Section: utils
+       Priority: optional
+       Architecture: all
+       Depends: coreutils
+       Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+       Description: Leaves a marker file while installed
+        Practice package with postinst and prerm scripts.
+       EOF
+  3. Write postinst and prerm:
+       cat > pkg/DEBIAN/postinst <<'EOF'
+       #!/bin/sh
+       set -e
+       echo "installed by marker-zy" > /var/lib/marker-zy-installed
+       exit 0
+       EOF
+       cat > pkg/DEBIAN/prerm <<'EOF'
+       #!/bin/sh
+       set -e
+       rm -f /var/lib/marker-zy-installed
+       exit 0
+       EOF
+  4. Make the scripts executable:   chmod 755 pkg/DEBIAN/postinst pkg/DEBIAN/prerm
+  5. Build and inspect the scripts:
+       dpkg-deb --build --root-owner-group pkg marker-zy_1.0_all.deb
+       dpkg-deb -e marker-zy_1.0_all.deb ctrl
+       ls ctrl > scripts.txt
+  6. Install, look at the status and the marker:
+       sudo dpkg -i marker-zy_1.0_all.deb
+       dpkg -s marker-zy > status.txt
+       cat /var/lib/marker-zy-installed > marker.txt
+  7. Remove it and prove the marker is gone:
+       sudo dpkg -r marker-zy
+       ls /var/lib/marker-zy-installed > after-remove.txt 2>&1

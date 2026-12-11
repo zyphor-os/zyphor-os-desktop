@@ -1,0 +1,30 @@
+# Disk images: make a filesystem inside a file
+
+A file can pretend to be a disk. This is how ISO and installer images are built
+and tested, and it is a safe way to practise formatting.
+
+  truncate -s 20M disk.img          make a 20 MB empty file (instantly)
+  mkfs.ext4 -q -F disk.img          format it with the ext4 filesystem
+  file disk.img                     reports "ext4 filesystem data"
+  sudo mount -o loop disk.img mnt   mount the file like a real disk (loop device)
+  sudo umount mnt                   unmount (do this before deleting the image)
+
+Real disks work the same way but the device is /dev/sdX - and formatting the WRONG one
+destroys its data. That is why we practise on a file.
+
+Try it:
+  truncate -s 5M tiny.img && ls -lh tiny.img
+  file tiny.img
+  losetup -a
+
+Challenge (verify with: zylearn check 85-disk-images)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/image/mnt && cd ~/zylearn-practice/image
+  2. Create and format the image:
+       truncate -s 20M disk.img
+       mkfs.ext4 -q -F disk.img
+  3. Mount it, write a file, and list the contents:
+       sudo mount -o loop disk.img mnt
+       echo "hello from the image" | sudo tee mnt/hello.txt > /dev/null
+       ls mnt > contents.txt
+  4. Unmount it:   sudo umount mnt
+  5. Identify the image:   file disk.img > type.txt

@@ -1,0 +1,52 @@
+# Writing your own systemd service and timer
+
+Lesson 52 used services. Now write one. A unit is a small ini-style text file.
+
+  SERVICE (name.service)             TIMER (name.timer, same name)
+  [Unit]                             [Unit]
+  Description=What it does           Description=Run it daily
+  [Service]                          [Timer]
+  Type=oneshot                       OnCalendar=daily
+  ExecStart=/usr/bin/cmd args        Persistent=true     catch up after downtime
+  [Install]                          [Install]
+  WantedBy=multi-user.target         WantedBy=timers.target
+
+  Where your own units go:  /etc/systemd/system/
+  After adding one:         sudo systemctl daemon-reload
+  Then:                     sudo systemctl enable --now name.timer
+  Check the schedule:       systemctl list-timers
+  Check a file for errors:  systemd-analyze verify ./name.service
+  Test a schedule:          systemd-analyze calendar "Mon *-*-* 08:00"
+
+ExecStart must be a FULL path to a program. Today we only write and verify - we do not install.
+
+Try it:
+  systemctl list-timers | head
+  systemd-analyze calendar daily
+  systemctl cat cron.service
+
+Challenge (verify with: zylearn check 87-systemd-units)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/units && cd ~/zylearn-practice/units
+  2. Write zylearn-hello.service:
+       cat > zylearn-hello.service <<'EOF'
+       [Unit]
+       Description=Zylearn hello service
+       
+       [Service]
+       Type=oneshot
+       ExecStart=/bin/echo hello from systemd
+       EOF
+  3. Write zylearn-hello.timer:
+       cat > zylearn-hello.timer <<'EOF'
+       [Unit]
+       Description=Run the Zylearn hello service daily
+       
+       [Timer]
+       OnCalendar=daily
+       Persistent=true
+       
+       [Install]
+       WantedBy=timers.target
+       EOF
+  4. Verify both files:   systemd-analyze verify ./zylearn-hello.service ./zylearn-hello.timer && echo verified > verified.txt
+  5. Explain the schedule:   systemd-analyze calendar daily > calendar.txt

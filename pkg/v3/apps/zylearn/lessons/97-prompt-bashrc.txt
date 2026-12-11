@@ -1,0 +1,33 @@
+# Your prompt and shell start-up files
+
+Every time you open a terminal, bash reads start-up files:
+  ~/.bashrc          for interactive terminals - put aliases, functions, your prompt here
+  ~/.bash_aliases    aliases only (Debian's .bashrc loads it if present)
+  ~/.profile         login shells - good for PATH and environment variables
+  source ~/.bashrc   reload a file without opening a new terminal
+
+The prompt is the variable PS1:
+  \u user   \h host   \w folder   \W folder name only   \t time   \$ $ or # (root)
+  Colours:  \[\e[32m\] starts green, \[\e[0m\] resets. Always wrap codes in \[ \].
+  PS1='\[\e[32m\]\u@\h\[\e[0m\]:\w\$ '
+
+A function can do more than an alias:  mkcd() { mkdir -p "$1" && cd "$1"; }
+
+Test changes in a separate file first. A typo in .bashrc affects every new terminal.
+
+Try it:
+  echo "$PS1"
+  grep -n alias ~/.bashrc
+  type ll
+
+Challenge (verify with: zylearn check 97-prompt-bashrc)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/bashrc && cd ~/zylearn-practice/bashrc
+  2. Write a practice start-up file:
+       cat > myprompt.sh <<'EOF'
+       PS1='\[\e[32m\]\u@\h\[\e[0m\]:\w\$ '
+       alias ll='ls -alF'
+       export EDITOR=nano
+       mkcd() { mkdir -p "$1" && cd "$1"; }
+       EOF
+  3. Test it safely in a throw-away shell:   bash -c 'source ./myprompt.sh; mkcd tmp-demo; pwd; echo "$EDITOR"' > source-test.txt
+  4. Check your file for syntax errors:   bash -n myprompt.sh && echo "prompt file ok" > syntax.txt

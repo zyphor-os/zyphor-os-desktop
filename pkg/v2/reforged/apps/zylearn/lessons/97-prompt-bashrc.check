@@ -1,0 +1,5 @@
+myprompt.sh sets PS1 | contains | ~/zylearn-practice/bashrc/myprompt.sh | PS1= | hint: PS1='...' in myprompt.sh
+myprompt.sh defines mkcd | contains | ~/zylearn-practice/bashrc/myprompt.sh | mkcd() | hint: mkcd() { mkdir -p "$1" && cd "$1"; }
+source-test.txt shows mkcd worked | contains | ~/zylearn-practice/bashrc/source-test.txt | tmp-demo | hint: the function created and entered tmp-demo
+source-test.txt shows EDITOR | contains | ~/zylearn-practice/bashrc/source-test.txt | nano | hint: export EDITOR=nano
+myprompt.sh has no syntax errors | contains | ~/zylearn-practice/bashrc/syntax.txt | prompt file ok | hint: bash -n myprompt.sh && echo "prompt file ok" > syntax.txt

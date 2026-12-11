@@ -1,0 +1,55 @@
+# Build your own .deb package
+
+A .deb is just a folder tree turned into one file, plus a control file. You can
+build one with no special tools except dpkg-deb.
+
+  pkg/
+    DEBIAN/control          the package's identity (required)
+    usr/local/bin/hello-zy  files exactly as they will land on the system
+
+control needs at least:
+  Package: hello-zy         lowercase letters, digits, - and .
+  Version: 1.0
+  Architecture: all         "all" = scripts; "amd64" = compiled programs
+  Maintainer: Name <email>
+  Description: short summary
+   A continuation line starts with ONE space.
+
+  dpkg-deb --build --root-owner-group pkg hello-zy_1.0_all.deb     build
+  dpkg-deb -I file.deb       show the control info       dpkg-deb -c file.deb   list the files
+  sudo dpkg -i file.deb      install it                  sudo dpkg -r NAME      remove it
+
+Naming convention: NAME_VERSION_ARCH.deb
+
+Try it:
+  apt download tree 2>/dev/null; ls *.deb
+  dpkg-deb -I tree_*.deb | head
+  dpkg -L bash | head
+
+Challenge (verify with: zylearn check 92-deb-build)
+  1. Create the package folders:   mkdir -p ~/zylearn-practice/deb/pkg/DEBIAN ~/zylearn-practice/deb/pkg/usr/local/bin && cd ~/zylearn-practice/deb
+  2. Write the program:
+       cat > pkg/usr/local/bin/hello-zy <<'EOF'
+       #!/bin/bash
+       echo "Hello from hello-zy"
+       EOF
+       chmod 755 pkg/usr/local/bin/hello-zy
+  3. Write the control file:
+       cat > pkg/DEBIAN/control <<'EOF'
+       Package: hello-zy
+       Version: 1.0
+       Section: utils
+       Priority: optional
+       Architecture: all
+       Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+       Description: Says hello from Zylearn
+        A tiny practice package built by hand.
+       EOF
+  4. Build the package:   dpkg-deb --build --root-owner-group pkg hello-zy_1.0_all.deb
+  5. Save its info and file list:
+       dpkg-deb -I hello-zy_1.0_all.deb > info.txt
+       dpkg-deb -c hello-zy_1.0_all.deb > contents.txt
+  6. Install it, run it, remove it:
+       sudo dpkg -i hello-zy_1.0_all.deb
+       hello-zy > run.txt
+       sudo dpkg -r hello-zy

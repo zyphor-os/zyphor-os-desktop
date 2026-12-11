@@ -1,0 +1,28 @@
+# Where packages come from: sources and policy
+
+apt downloads from the repositories listed in:
+  /etc/apt/sources.list            the classic one-line-per-repo file
+  /etc/apt/sources.list.d/         extra repos (*.list, or newer *.sources files)
+
+  apt-cache policy PKG       installed vs available versions, and which repo offers them
+  apt-cache depends PKG      what PKG needs           apt-cache rdepends PKG   what needs PKG
+  apt list --upgradable      packages with updates waiting
+  apt-mark showmanual        packages YOU asked for (not pulled in as dependencies)
+  apt-mark hold PKG          stop PKG from upgrading     apt-mark unhold PKG
+  apt-get -s upgrade         simulate an upgrade, change nothing
+
+Only add repositories you trust: a repository can replace ANY package on your system.
+
+Try it:
+  cat /etc/os-release
+  apt-cache policy bash
+  apt-cache depends bash
+  apt-mark showmanual | head
+
+Challenge (verify with: zylearn check 91-apt-sources-policy)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/aptinfo && cd ~/zylearn-practice/aptinfo
+  2. Save your OS identity:   cat /etc/os-release > os.txt
+  3. Save the active repository lines (no comments, no blanks):   cat /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null | grep -v '^#' | grep -v '^$' > sources.txt
+  4. Save where bash would come from:   apt-cache policy bash > policy.txt
+  5. Save what bash depends on:   apt-cache depends bash > depends.txt
+  6. Save the packages waiting for upgrade:   apt list --upgradable 2>/dev/null > upgradable.txt

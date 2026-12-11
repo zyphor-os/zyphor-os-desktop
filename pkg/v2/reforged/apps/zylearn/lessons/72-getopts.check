@@ -1,0 +1,5 @@
+greet.sh is executable | mode | ~/zylearn-practice/opts/greet.sh | 755 | hint: chmod 755 greet.sh
+loud.txt is shouted | contains | ~/zylearn-practice/opts/loud.txt | HELLO, MARK | hint: ./greet.sh -n Mark -l one two > loud.txt
+loud.txt counted 2 extra args | contains | ~/zylearn-practice/opts/loud.txt | extra args: 2 | hint: shift $((OPTIND - 1)) leaves only one and two
+plain.txt uses the default | contains | ~/zylearn-practice/opts/plain.txt | Hello, world | hint: ./greet.sh > plain.txt
+usage.txt shows usage | contains | ~/zylearn-practice/opts/usage.txt | usage: | hint: ./greet.sh -h > usage.txt

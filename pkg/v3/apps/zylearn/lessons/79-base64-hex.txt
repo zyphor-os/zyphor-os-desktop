@@ -1,0 +1,23 @@
+# Encoding: base64 and hex dumps
+
+Encoding is NOT encryption - it just changes how data is written.
+
+  base64              turn any data into plain letters/digits (used in emails, web tokens)
+  base64 -d           decode it again
+  od -An -tx1         show bytes as hex numbers      (xxd does the same, nicer)
+  od -c               show bytes as characters, including hidden ones like \n
+  strings FILE        pull readable text out of a binary file  (apt install binutils)
+
+Everyone can decode base64, so never use it to "hide" passwords.
+
+Try it:
+  echo -n "hello" | base64
+  echo aGVsbG8= | base64 -d
+  printf 'AB\n' | od -c
+  strings /bin/ls | head
+
+Challenge (verify with: zylearn check 79-base64-hex)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/encode && cd ~/zylearn-practice/encode
+  2. Encode a phrase (-n = no newline):   echo -n "Zyphor OS" | base64 > encoded.txt
+  3. Decode it back:   base64 -d encoded.txt > decoded.txt
+  4. Show the bytes of ABC as hex:   printf 'ABC' | od -An -tx1 > hex.txt

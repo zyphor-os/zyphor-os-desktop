@@ -1,0 +1,6 @@
+the .deb exists | exists | ~/zylearn-practice/capstone2/zy-sysreport_1.0_all.deb | hint: dpkg-deb --build --root-owner-group pkg zy-sysreport_1.0_all.deb
+info.txt names the package | contains | ~/zylearn-practice/capstone2/info.txt | Package: zy-sysreport | hint: dpkg-deb -I ... > info.txt
+contents.txt lists the command | contains | ~/zylearn-practice/capstone2/contents.txt | usr/local/bin/sysreport | hint: dpkg-deb -c ... > contents.txt
+the installed command made a report | contains | ~/zylearn-practice/capstone2/installed-report.txt | System report for | hint: sysreport -o installed-report.txt
+status.txt says installed | contains | ~/zylearn-practice/capstone2/status.txt | install ok installed | hint: dpkg -s zy-sysreport > status.txt (while installed)
+the command is gone after removal | contains | ~/zylearn-practice/capstone2/after.txt | gone | hint: sudo dpkg -r zy-sysreport; hash -r

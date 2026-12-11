@@ -1,0 +1,4 @@
+ufw is installed | command | ufw | hint: sudo apt install ufw
+ufw-status.txt reports a status | contains | ~/zylearn-practice/firewall/ufw-status.txt | Status | hint: sudo ufw status verbose > ufw-status.txt
+the plan allows ssh | contains | ~/zylearn-practice/firewall/ufw-plan.txt | allow ssh | hint: sudo ufw allow ssh
+the plan enables the firewall | contains | ~/zylearn-practice/firewall/ufw-plan.txt | ufw enable | hint: sudo ufw enable comes LAST, after allow ssh

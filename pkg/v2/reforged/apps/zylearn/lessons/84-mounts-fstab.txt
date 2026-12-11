@@ -1,0 +1,29 @@
+# Disks, mounts and /etc/fstab
+
+Linux has no drive letters: a disk is MOUNTED onto a folder in the one big tree.
+
+  lsblk                 block devices: disks (sda, nvme0n1) and partitions (sda1 ...)
+  findmnt               everything that is mounted, shown as a tree
+  findmnt /             what is mounted at /
+  df -hT                free space per mounted filesystem, with its type (ext4, ...)
+  blkid                 UUID and type of each partition (needs sudo)
+  sudo mount /dev/sdb1 /mnt     mount by hand        sudo umount /mnt    unmount
+
+/etc/fstab lists what to mount at every boot - one line per filesystem:
+  <what>   <where>   <type>   <options>   <dump>  <fsck order>
+  UUID=... /         ext4     errors=remount-ro   0   1
+A typo in fstab can stop the machine booting, so READ it, but never edit it
+without a backup and a second look.
+
+Try it:
+  lsblk
+  findmnt -t ext4
+  df -hT | head
+  cat /etc/fstab
+
+Challenge (verify with: zylearn check 84-mounts-fstab)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/mounts && cd ~/zylearn-practice/mounts
+  2. Save the block devices:   lsblk > disks.txt
+  3. Save what is mounted at /:   findmnt / > root-mount.txt
+  4. Save the space used on /:   df -h / > root-usage.txt
+  5. Keep a copy of fstab (read only!):   cp /etc/fstab fstab-copy.txt

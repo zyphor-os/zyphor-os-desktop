@@ -1,0 +1,4 @@
+curl is installed | command | curl | hint: sudo apt install curl
+page.html has the page | contains | ~/zylearn-practice/web/page.html | Zylearn works | hint: curl -s http://127.0.0.1:8099/ > page.html
+headers.txt says 200 | contains | ~/zylearn-practice/web/headers.txt | 200 | hint: curl -sI http://127.0.0.1:8099/ > headers.txt
+server.pid was saved | nonempty | ~/zylearn-practice/web/server.pid | hint: echo $! > server.pid right after starting it

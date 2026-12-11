@@ -1,0 +1,4 @@
+the .deb exists | exists | ~/zylearn-practice/deb/hello-zy_1.0_all.deb | hint: dpkg-deb --build --root-owner-group pkg hello-zy_1.0_all.deb
+info.txt shows the package name | contains | ~/zylearn-practice/deb/info.txt | Package: hello-zy | hint: dpkg-deb -I hello-zy_1.0_all.deb > info.txt
+contents.txt lists the program | contains | ~/zylearn-practice/deb/contents.txt | usr/local/bin/hello-zy | hint: dpkg-deb -c hello-zy_1.0_all.deb > contents.txt
+run.txt has the greeting | contains | ~/zylearn-practice/deb/run.txt | Hello from hello-zy | hint: sudo dpkg -i the .deb, then hello-zy > run.txt

@@ -1,0 +1,5 @@
+openssl is installed | command | openssl | hint: sudo apt install openssl
+token.txt has a token | nonempty | ~/zylearn-practice/ssl/token.txt | hint: openssl rand -hex 16 > token.txt
+digest.txt is a SHA-256 line | contains | ~/zylearn-practice/ssl/digest.txt | 256 | hint: openssl dgst -sha256 secret.txt > digest.txt
+secret.enc exists | exists | ~/zylearn-practice/ssl/secret.enc | hint: openssl enc -aes-256-cbc -pbkdf2 -salt -in ... -out secret.enc
+secret.dec matches the original | contains | ~/zylearn-practice/ssl/secret.dec | meet at noon | hint: openssl enc -d ... -in secret.enc -out secret.dec

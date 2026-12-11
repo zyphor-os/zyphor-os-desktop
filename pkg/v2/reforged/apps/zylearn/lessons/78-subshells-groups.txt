@@ -1,0 +1,28 @@
+# Subshells, groups and running things together
+
+  ( cmd1; cmd2 )     a SUBSHELL: runs in a copy of your shell. A cd or a variable
+                     change inside is forgotten when it ends.
+  { cmd1; cmd2; }    a GROUP: runs in your own shell. Needs the spaces and the final ;
+                     Handy for redirecting several commands at once:
+                       { echo a; echo b; } > out.txt
+
+Joining commands:
+  a ; b      run b after a, no matter what
+  a && b     run b only if a SUCCEEDED
+  a || b     run b only if a FAILED
+  a & b &    start both in the background, then:  wait   (pause until they finish)
+
+Try it:
+  (cd /tmp && pwd); pwd
+  { echo one; echo two; } > /tmp/two.txt; cat /tmp/two.txt
+  test -d /nope && echo yes || echo no
+  (sleep 1; echo a) & (sleep 1; echo b) & wait
+
+Challenge (verify with: zylearn check 78-subshells-groups)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/groups && cd ~/zylearn-practice/groups
+  2. Prove a subshell forgets its cd:
+       (cd /tmp && pwd) > subshell-pwd.txt
+       pwd > here.txt
+  3. Redirect a group of 3 commands:   { echo one; echo two; echo three; } > group.txt
+  4. Use && and || together:   test -d /no/such/folder && echo yes > cond.txt || echo no > cond.txt
+  5. Run two jobs at once and wait:   (sleep 1; echo done1 > bg1.txt) & (sleep 1; echo done2 > bg2.txt) & wait

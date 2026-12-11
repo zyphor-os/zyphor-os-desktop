@@ -1,0 +1,33 @@
+# Who may use sudo: sudoers and visudo
+
+sudo's rules live in /etc/sudoers and in small files inside /etc/sudoers.d/.
+A syntax error there can lock everyone out of sudo, so NEVER edit them with nano.
+Always use visudo, which checks the syntax before saving:
+
+  sudo visudo                             edit /etc/sudoers
+  sudo visudo -f /etc/sudoers.d/NAME      edit one drop-in file (the tidy way)
+  sudo visudo -cf FILE                    only CHECK a file ("parsed OK")
+  sudo -l                                 what am I allowed to run?
+
+A rule:   WHO   WHERE=(AS WHOM)   WHAT
+  %zylearn-demo ALL=(root) /usr/bin/apt update, /usr/bin/apt upgrade
+  %group means a group; a plain name means one user. Be as specific as you can:
+  allowing exact commands is safer than ALL, and NOPASSWD should be rare.
+Drop-in files must be mode 440.
+
+Try it:
+  sudo -l
+  grep -v '^#' /etc/sudoers | grep -v '^$'
+  ls -l /etc/sudoers.d
+
+Challenge (verify with: zylearn check 90-sudoers-visudo)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/sudoers && cd ~/zylearn-practice/sudoers
+  2. Write a practice rule (NOT in /etc!):
+       cat > zylearn-demo <<'EOF'
+       # Members of group zylearn-demo may refresh and upgrade packages
+       %zylearn-demo ALL=(root) /usr/bin/apt update, /usr/bin/apt upgrade
+       Defaults:%zylearn-demo timestamp_timeout=5
+       EOF
+  3. Set the required mode:   chmod 440 zylearn-demo
+  4. Check it with visudo:   sudo visudo -cf zylearn-demo > check.txt 2>&1
+  5. Save what YOU may run:   sudo -l > mysudo.txt 2>&1

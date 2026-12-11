@@ -1,0 +1,6 @@
+ssh is installed | command | ssh | hint: sudo apt install openssh-client
+config defines zyserver | contains | ~/zylearn-practice/sshcfg/config | Host zyserver | hint: Host zyserver
+config is mode 600 | mode | ~/zylearn-practice/sshcfg/config | 600 | hint: chmod 600 config
+resolved.txt has the host | contains | ~/zylearn-practice/sshcfg/resolved.txt | hostname 192.168.1.50 | hint: ssh -F ./config -G zyserver > resolved.txt
+resolved.txt has the port | contains | ~/zylearn-practice/sshcfg/resolved.txt | port 2222 | hint: Port 2222 in the config
+resolved.txt has the user | contains | ~/zylearn-practice/sshcfg/resolved.txt | user student | hint: User student in the config

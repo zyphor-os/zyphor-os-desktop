@@ -1,0 +1,27 @@
+# More text tools: nl, tac, rev, column, seq, shuf
+
+Small tools that save big effort:
+
+  nl FILE              number the lines         (-w2 width, -s': ' separator)
+  tac FILE             print a file backwards, last line first (cat in reverse)
+  rev                  reverse the letters of every line
+  column -t            line up columns into a neat table
+  seq 1 5              count: 1 2 3 4 5         seq 10 5 30  ->  10 15 20 25 30
+  shuf -n 3 FILE       3 random lines           (shuf -i 1-100 -n 1 = random number)
+  fold -w 20           wrap long lines at 20 characters
+
+Try it:
+  seq 1 5 | tac
+  echo stressed | rev
+  printf 'name age\nana 30\nbob 4\n' | column -t
+  seq 1 100 | shuf -n 1
+
+Challenge (verify with: zylearn check 75-text-extras)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/textx && cd ~/zylearn-practice/textx
+  2. Make a word list:   printf 'one\ntwo\nthree\n' > words.txt
+  3. Number the lines as '1: one':   nl -w1 -s': ' words.txt > numbered.txt
+  4. Save the LAST line first using tac:   tac words.txt | head -n 1 > last-first.txt
+  5. Reverse a word:   echo stressed | rev > rev.txt
+  6. Make a neat table:   printf 'name age\nana 30\nbob 4\n' | column -t > table.txt
+  7. Count in steps of 5:   seq 10 5 30 > steps.txt
+  8. Pick 2 random words:   shuf -n 2 words.txt > random.txt

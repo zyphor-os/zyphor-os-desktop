@@ -1,0 +1,6 @@
+sysreport.sh is executable | mode | ~/zylearn-practice/sysreport/sysreport.sh | 755 | hint: chmod 755 sysreport.sh
+report.txt has the kernel section | contains | ~/zylearn-practice/sysreport/report.txt | == uname -r == | hint: section "$c" prints the heading
+report.txt has the disk section | contains | ~/zylearn-practice/sysreport/report.txt | == df -h / == | hint: the array includes "df -h /"
+custom.txt was created by -o | exists | ~/zylearn-practice/sysreport/custom.txt | hint: ./sysreport.sh -o custom.txt
+run.log has the success message | contains | ~/zylearn-practice/sysreport/run.log | Report written to report.txt | hint: ./sysreport.sh > run.log
+usage.txt shows usage | contains | ~/zylearn-practice/sysreport/usage.txt | usage: | hint: ./sysreport.sh -h > usage.txt

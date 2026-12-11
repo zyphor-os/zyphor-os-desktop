@@ -1,0 +1,46 @@
+# Options for your scripts: getopts
+
+Real tools take options:  greet.sh -n Mark -l extra files...
+getopts parses them for you, one letter at a time.
+
+  while getopts "n:lh" opt; do      letters allowed; a colon means "takes a value"
+    case $opt in
+      n) name=$OPTARG ;;            $OPTARG holds the value after -n
+      l) loud=1 ;;
+      *) exit 1 ;;                  unknown option
+    esac
+  done
+  shift $((OPTIND - 1))             throw away the options, keep the rest
+
+After the shift, $1, $2 ... or "$@" are the remaining normal arguments and $# counts them.
+
+Try it:
+  set -- -a -b value file1; echo "$@"
+  bash -c 'echo "$# args: $@"' _ one two three
+
+Challenge (verify with: zylearn check 72-getopts)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/opts && cd ~/zylearn-practice/opts
+  2. Write greet.sh:
+       cat > greet.sh <<'EOF'
+       #!/bin/bash
+       name="world"
+       loud=0
+       while getopts "n:lh" opt; do
+         case $opt in
+           n) name=$OPTARG ;;
+           l) loud=1 ;;
+           h) echo "usage: greet.sh [-n name] [-l] [args...]"; exit 0 ;;
+           *) exit 1 ;;
+         esac
+       done
+       shift $((OPTIND - 1))
+       msg="Hello, $name"
+       if [[ $loud -eq 1 ]]; then msg=${msg^^}; fi
+       echo "$msg"
+       echo "extra args: $#"
+       EOF
+  3. Make it executable:   chmod 755 greet.sh
+  4. Run it three ways:
+       ./greet.sh -n Mark -l one two > loud.txt
+       ./greet.sh > plain.txt
+       ./greet.sh -h > usage.txt

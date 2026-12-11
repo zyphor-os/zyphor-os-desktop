@@ -1,0 +1,7 @@
+numbered.txt has numbered lines | contains | ~/zylearn-practice/textx/numbered.txt | 2: two | hint: nl -w1 -s': ' words.txt
+last-first.txt starts with three | contains | ~/zylearn-practice/textx/last-first.txt | three | hint: tac prints the last line first
+rev.txt is desserts | contains | ~/zylearn-practice/textx/rev.txt | desserts | hint: echo stressed | rev
+column is installed | command | column | hint: sudo apt install bsdextrautils
+table.txt is aligned | contains | ~/zylearn-practice/textx/table.txt | name  age | hint: column -t pads the columns
+steps.txt counts by 5 | contains | ~/zylearn-practice/textx/steps.txt | 25 | hint: seq 10 5 30
+random.txt has 2 lines | lines-at-least | ~/zylearn-practice/textx/random.txt | 2 | hint: shuf -n 2 words.txt > random.txt

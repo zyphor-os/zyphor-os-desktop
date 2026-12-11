@@ -1,0 +1,3 @@
+encoded.txt is the base64 text | contains | ~/zylearn-practice/encode/encoded.txt | WnlwaG9yIE9T | hint: echo -n "Zyphor OS" | base64 > encoded.txt
+decoded.txt is the original | contains | ~/zylearn-practice/encode/decoded.txt | Zyphor OS | hint: base64 -d encoded.txt > decoded.txt
+hex.txt shows 41 42 43 | contains | ~/zylearn-practice/encode/hex.txt | 41 42 43 | hint: printf 'ABC' | od -An -tx1 > hex.txt

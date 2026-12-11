@@ -1,0 +1,26 @@
+# Random tokens, hashes and encryption with openssl
+
+openssl is the Swiss army knife of cryptography.
+
+  openssl rand -hex 16                     16 random bytes as hex (good for tokens)
+  openssl rand -base64 24                  24 random bytes as base64
+  openssl dgst -sha256 FILE                a SHA-256 fingerprint of a file
+  openssl enc -aes-256-cbc -pbkdf2 -salt -in FILE -out FILE.enc      encrypt (asks for a password)
+  openssl enc -d -aes-256-cbc -pbkdf2 -in FILE.enc -out FILE         decrypt
+
+For practice we pass the password with  -pass pass:zylearn.  In real life do NOT
+type passwords on the command line - other users can see it in "ps".
+
+Try it:
+  openssl rand -hex 8
+  echo test | openssl dgst -sha256
+  openssl version
+
+Challenge (verify with: zylearn check 80-openssl-basics)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/ssl && cd ~/zylearn-practice/ssl
+  2. Make a random token:   openssl rand -hex 16 > token.txt
+  3. Make a secret and fingerprint it:
+       echo "meet at noon" > secret.txt
+       openssl dgst -sha256 secret.txt > digest.txt
+  4. Encrypt it:   openssl enc -aes-256-cbc -pbkdf2 -salt -in secret.txt -out secret.enc -pass pass:zylearn
+  5. Decrypt it to a new file:   openssl enc -d -aes-256-cbc -pbkdf2 -in secret.enc -out secret.dec -pass pass:zylearn

@@ -1,0 +1,28 @@
+# Peeking inside the kernel: /proc and /sys
+
+/proc and /sys are not real files on disk - the kernel creates them live.
+Reading them is how tools like ps, free and uptime get their numbers.
+
+  /proc/version        kernel version         /proc/uptime    seconds since boot
+  /proc/cpuinfo        the CPU(s)             /proc/meminfo   memory in detail
+  /proc/PID/           one folder per running process (PID = its number)
+  /proc/$$/exe         a link to the program of your own shell
+  /proc/$$/cmdline     the command line it was started with (NUL-separated)
+  /sys/class/net/      network cards          /sys/class/power_supply/   battery
+
+  nproc    number of CPU cores        uname -r    kernel release
+Reading is safe. Writing to /proc or /sys can change the running kernel - not today.
+
+Try it:
+  head -n 3 /proc/meminfo
+  cat /proc/loadavg
+  ls /sys/class/net
+  ls /proc | head
+
+Challenge (verify with: zylearn check 86-proc-sys)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/proc && cd ~/zylearn-practice/proc
+  2. Save the kernel version:   cat /proc/version > kernel.txt
+  3. Save the first lines of memory info:   head -n 3 /proc/meminfo > mem.txt
+  4. Save the number of CPU cores:   nproc > cores.txt
+  5. Save the program your shell is running:   readlink /proc/$$/exe > shell.txt
+  6. Save your shell's command line:   tr '\0' ' ' < /proc/$$/cmdline > cmdline.txt

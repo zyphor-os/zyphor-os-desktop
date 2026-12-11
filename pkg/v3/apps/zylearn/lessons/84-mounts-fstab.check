@@ -1,0 +1,4 @@
+disks.txt lists devices | contains | ~/zylearn-practice/mounts/disks.txt | NAME | hint: lsblk > disks.txt
+root-mount.txt shows the mount | contains | ~/zylearn-practice/mounts/root-mount.txt | TARGET | hint: findmnt / > root-mount.txt
+root-usage.txt shows usage | contains | ~/zylearn-practice/mounts/root-usage.txt | Use% | hint: df -h / > root-usage.txt
+fstab-copy.txt exists | exists | ~/zylearn-practice/mounts/fstab-copy.txt | hint: cp /etc/fstab fstab-copy.txt

@@ -1,0 +1,4 @@
+the service has an ExecStart | contains | ~/zylearn-practice/units/zylearn-hello.service | ExecStart=/bin/echo | hint: ExecStart=/bin/echo hello from systemd
+the timer has OnCalendar | contains | ~/zylearn-practice/units/zylearn-hello.timer | OnCalendar=daily | hint: OnCalendar=daily in the [Timer] section
+verified.txt says verified | contains | ~/zylearn-practice/units/verified.txt | verified | hint: systemd-analyze verify ... && echo verified > verified.txt
+calendar.txt explains daily | contains | ~/zylearn-practice/units/calendar.txt | Next elapse | hint: systemd-analyze calendar daily > calendar.txt

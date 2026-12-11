@@ -1,0 +1,5 @@
+scripts.txt shows postinst | contains | ~/zylearn-practice/debscripts/scripts.txt | postinst | hint: dpkg-deb -e file.deb ctrl; ls ctrl > scripts.txt
+scripts.txt shows prerm | contains | ~/zylearn-practice/debscripts/scripts.txt | prerm | hint: chmod 755 both scripts before building
+status.txt says installed | contains | ~/zylearn-practice/debscripts/status.txt | install ok installed | hint: dpkg -s marker-zy > status.txt (while installed)
+marker.txt was made by postinst | contains | ~/zylearn-practice/debscripts/marker.txt | installed by marker-zy | hint: cat /var/lib/marker-zy-installed > marker.txt
+the marker is gone after removal | contains | ~/zylearn-practice/debscripts/after-remove.txt | No such file | hint: prerm deletes it: sudo dpkg -r marker-zy

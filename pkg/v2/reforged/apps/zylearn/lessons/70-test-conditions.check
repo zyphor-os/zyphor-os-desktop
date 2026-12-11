@@ -1,0 +1,5 @@
+result.txt knows sub is a directory | contains | ~/zylearn-practice/tests/result.txt | sub is a directory | hint: the -d test
+result.txt knows full.txt has content | contains | ~/zylearn-practice/tests/result.txt | full.txt is a file with content | hint: -f and -s together
+result.txt knows empty.txt is empty | contains | ~/zylearn-practice/tests/result.txt | empty.txt is an empty file | hint: -f without -s
+result.txt knows nothing is missing | contains | ~/zylearn-practice/tests/result.txt | nothing does not exist | hint: the final else branch
+size.txt says big | contains | ~/zylearn-practice/tests/size.txt | big | hint: [[ $n -gt 5 ]] && echo big > size.txt

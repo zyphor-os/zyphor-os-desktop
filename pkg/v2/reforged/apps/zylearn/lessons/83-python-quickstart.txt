@@ -1,0 +1,33 @@
+# Python for quick jobs
+
+Python is installed on almost every Linux system and is great when a shell script
+gets too complicated.
+
+  python3 --version
+  python3 -c 'print(2 + 3)'      run one line
+  python3 script.py arg1 arg2    run a script; arguments arrive in sys.argv
+  python3 -m http.server         a web server for the current folder (Ctrl+C stops it)
+  python3 -m json.tool f.json    pretty-print JSON, no jq needed
+
+In a script:
+  import sys              load the sys module
+  sys.argv[1]             the first argument     (sys.argv[0] is the script name)
+  open(path).read()       the whole file as text
+
+Try it:
+  python3 -c 'print(sum(range(1, 11)))'
+  python3 -c 'import os; print(os.getcwd())'
+  echo '{"a":1}' | python3 -m json.tool
+
+Challenge (verify with: zylearn check 83-python-quickstart)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/py && cd ~/zylearn-practice/py
+  2. Write count.py:
+       cat > count.py <<'EOF'
+       import sys
+       text = open(sys.argv[1]).read()
+       print("lines:", len(text.splitlines()))
+       print("words:", len(text.split()))
+       EOF
+  3. Make a sample file:   printf 'one two\nthree four five\n' > sample.txt
+  4. Run the script on it:   python3 count.py sample.txt > counts.txt
+  5. Save the sum of 1 to 10 from one line of Python:   python3 -c 'print(sum(range(1, 11)))' > sum.txt

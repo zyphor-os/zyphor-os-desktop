@@ -1,0 +1,27 @@
+# Process substitution and here-strings
+
+Some commands want FILES, but your data is the output of another command.
+
+  <(command)     looks like a file that contains the command's output
+  <<< "text"     a "here-string": feed a short text straight into stdin
+
+  diff <(sort a.txt) <(sort b.txt)       compare two sorted lists without temp files
+  comm -12 <(sort a) <(sort b)           lines that appear in BOTH
+  wc -w <<< "how many words here"        count words in a string
+  tr a-z A-Z <<< "quiet text"            shout a string
+  while read -r line; do ...; done < <(command)     loop over command output
+
+Try it:
+  diff <(echo one) <(echo two)
+  wc -w <<< "a b c d"
+  cat <(date) <(echo done)
+
+Challenge (verify with: zylearn check 77-process-substitution)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/psub && cd ~/zylearn-practice/psub
+  2. Make two lists:
+       printf 'pear\napple\nfig\n' > a.txt
+       printf 'fig\nkiwi\napple\n' > b.txt
+  3. Diff the sorted lists:   diff <(sort a.txt) <(sort b.txt) > diff.txt
+  4. Find lines in both lists:   comm -12 <(sort a.txt) <(sort b.txt) > common.txt
+  5. Shout with a here-string:   tr a-z A-Z <<< "zyphor os" > shout.txt
+  6. Count words in a here-string:   wc -w <<< "a b c d" > words.txt

@@ -1,0 +1,26 @@
+# File names and paths: basename, dirname, realpath
+
+Scripts constantly need to split or tidy up paths.
+
+  basename /a/b/file.tar.gz          file.tar.gz       the last part
+  basename /a/b/file.tar.gz .gz      file.tar          ... minus a suffix
+  dirname  /a/b/file.tar.gz          /a/b              everything before it
+  realpath file.txt                  the full absolute path (resolves . and ..)
+  readlink -f link                   follow a symlink to the real file
+  pwd -P                             your folder, with symlinks resolved
+
+In scripts, find the folder the script itself lives in:
+  here=$(dirname "$(realpath "$0")")
+
+Try it:
+  basename /etc/ssh/sshd_config
+  dirname /etc/ssh/sshd_config
+  cd /etc/../usr && realpath .
+  realpath ~/zylearn-practice
+
+Challenge (verify with: zylearn check 74-paths-names)
+  1. Create the test files:   mkdir -p ~/zylearn-practice/paths/a/b && cd ~/zylearn-practice/paths && touch a/b/file.tar.gz
+  2. Save the file name:   basename a/b/file.tar.gz > base.txt
+  3. Save it without .gz:   basename a/b/file.tar.gz .gz > base-nosuffix.txt
+  4. Save the folder part:   dirname a/b/file.tar.gz > dir.txt
+  5. Save the absolute path:   realpath a/b/file.tar.gz > abs.txt

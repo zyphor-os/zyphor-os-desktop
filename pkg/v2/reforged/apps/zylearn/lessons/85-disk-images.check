@@ -1,0 +1,3 @@
+disk.img exists | exists | ~/zylearn-practice/image/disk.img | hint: truncate -s 20M disk.img
+type.txt says ext4 | contains | ~/zylearn-practice/image/type.txt | ext4 | hint: mkfs.ext4 -q -F disk.img, then file disk.img > type.txt
+contents.txt listed hello.txt | contains | ~/zylearn-practice/image/contents.txt | hello.txt | hint: ls mnt > contents.txt while it is mounted

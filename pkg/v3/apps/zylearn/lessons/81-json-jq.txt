@@ -1,0 +1,33 @@
+# JSON on the command line with jq
+
+Web services speak JSON. jq lets you read and reshape it in the terminal.
+  sudo apt install jq
+
+  jq . file.json                  pretty-print the whole thing
+  jq '.name' file.json            one field            (-r removes the quotes)
+  jq '.[]' file.json              every item of a list
+  jq '.[].name'                   one field from every item
+  jq 'length'                     how many items
+  jq '.[] | select(.age >= 18)'   keep only items that match
+  jq -r '.[] | "\(.name) is \(.age)"'     build your own text lines
+
+Works with APIs too:   curl -s URL | jq '.field'
+
+Try it:
+  echo '{"os":"zyphor","ver":1}' | jq .
+  echo '{"os":"zyphor","ver":1}' | jq -r .os
+  echo '[1,2,3]' | jq length
+
+Challenge (verify with: zylearn check 81-json-jq)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/json && cd ~/zylearn-practice/json
+  2. Write people.json:
+       cat > people.json <<'EOF'
+       [
+         {"name": "Ana", "age": 31},
+         {"name": "Ben", "age": 17},
+         {"name": "Cy", "age": 45}
+       ]
+       EOF
+  3. Save every name, one per line:   jq -r '.[].name' people.json > names.txt
+  4. Count the adults (age 18 or more):   jq '[.[] | select(.age >= 18)] | length' people.json > adults.txt
+  5. Build sentences:   jq -r '.[] | "\(.name) is \(.age)"' people.json > sentences.txt

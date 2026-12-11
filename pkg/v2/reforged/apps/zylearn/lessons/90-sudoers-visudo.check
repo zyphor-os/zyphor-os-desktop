@@ -1,0 +1,4 @@
+zylearn-demo has the rule | contains | ~/zylearn-practice/sudoers/zylearn-demo | ALL=(root) | hint: %zylearn-demo ALL=(root) /usr/bin/apt update
+zylearn-demo is mode 440 | mode | ~/zylearn-practice/sudoers/zylearn-demo | 440 | hint: chmod 440 zylearn-demo
+visudo parsed it OK | contains | ~/zylearn-practice/sudoers/check.txt | parsed OK | hint: sudo visudo -cf zylearn-demo > check.txt 2>&1
+mysudo.txt exists | nonempty | ~/zylearn-practice/sudoers/mysudo.txt | hint: sudo -l > mysudo.txt 2>&1

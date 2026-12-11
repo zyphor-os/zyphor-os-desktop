@@ -1,0 +1,6 @@
+name is report | contains | ~/zylearn-practice/expand/out.txt | name: report | hint: ${file%%.*} removes everything from the first dot
+ext is txt | contains | ~/zylearn-practice/expand/out.txt | ext: txt | hint: ${file##*.} removes everything up to the last dot
+upper case works | contains | ~/zylearn-practice/expand/out.txt | upper: REPORT.FINAL.TXT | hint: ${file^^}
+swap works | contains | ~/zylearn-practice/expand/out.txt | swap: report.draft.txt | hint: ${file/final/draft}
+length is 16 | contains | ~/zylearn-practice/expand/out.txt | length: 16 | hint: ${#file}
+default value works | contains | ~/zylearn-practice/expand/out.txt | default: fallback | hint: ${MISSING:-fallback}

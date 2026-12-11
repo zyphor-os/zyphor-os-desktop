@@ -1,0 +1,48 @@
+# Capstone: a system report tool
+
+Combine functions, arrays, getopts, redirection and exit codes in one useful tool.
+
+The script will:
+  - accept  -o FILE  (where to write the report) and  -h  (usage),
+  - loop over an ARRAY of commands,
+  - print a neat heading before each command's output,
+  - write everything to the report file in one go with a { } group.
+
+  printf '\n== %s ==\n' "title"        printf is a tidier echo
+  $c                                   (unquoted on purpose) splits "df -h /" into a command and its arguments
+
+Try it:
+  ./sysreport.sh
+  cat report.txt
+  ./sysreport.sh -o /tmp/other.txt
+
+Challenge (verify with: zylearn check 98-capstone-sysreport)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/sysreport && cd ~/zylearn-practice/sysreport
+  2. Write sysreport.sh:
+       cat > sysreport.sh <<'EOF'
+       #!/bin/bash
+       set -euo pipefail
+       out="report.txt"
+       while getopts "o:h" opt; do
+         case $opt in
+           o) out=$OPTARG ;;
+           h) echo "usage: sysreport.sh [-o file]"; exit 0 ;;
+           *) exit 1 ;;
+         esac
+       done
+       section() { printf '\n== %s ==\n' "$1"; }
+       checks=("uname -r" "whoami" "df -h /" "date")
+       {
+         echo "System report for $(uname -n)"
+         for c in "${checks[@]}"; do
+           section "$c"
+           $c || echo "(command failed)"
+         done
+       } > "$out"
+       echo "Report written to $out"
+       EOF
+  3. Make it executable:   chmod 755 sysreport.sh
+  4. Run it with the default file, a custom file, and -h:
+       ./sysreport.sh > run.log
+       ./sysreport.sh -o custom.txt > run2.log
+       ./sysreport.sh -h > usage.txt

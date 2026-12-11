@@ -1,0 +1,49 @@
+# Capstone: ship your tool as a .deb
+
+Last step of the journey: turn the script from lesson 98 into a real package
+that anyone can install with one command - exactly how software is shipped on Zyphor OS.
+
+  1. Lay out the files as they should appear on the system (usr/local/bin/sysreport).
+  2. Describe the package in DEBIAN/control.
+  3. Build with dpkg-deb, inspect with -I and -c.
+  4. Install with dpkg -i, test it from anywhere, remove it with dpkg -r.
+
+This lesson needs lesson 98 done first (it copies ~/zylearn-practice/sysreport/sysreport.sh).
+
+  command -v NAME       prints where NAME would run from, or nothing if it is not found
+  hash -r               make bash forget remembered program locations
+
+Try it:
+  command -v ls
+  dpkg -S /bin/ls
+  dpkg -L coreutils | head
+
+Challenge (verify with: zylearn check 99-capstone-package)
+  1. Create the package folders:   mkdir -p ~/zylearn-practice/capstone2/pkg/DEBIAN ~/zylearn-practice/capstone2/pkg/usr/local/bin && cd ~/zylearn-practice/capstone2
+  2. Copy your script in under its final name:
+       cp ~/zylearn-practice/sysreport/sysreport.sh pkg/usr/local/bin/sysreport
+       chmod 755 pkg/usr/local/bin/sysreport
+  3. Write the control file:
+       cat > pkg/DEBIAN/control <<'EOF'
+       Package: zy-sysreport
+       Version: 1.0
+       Section: utils
+       Priority: optional
+       Architecture: all
+       Depends: bash, coreutils
+       Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+       Description: Writes a short system report
+        Capstone package from the Zylearn lessons.
+       EOF
+  4. Build and inspect:
+       dpkg-deb --build --root-owner-group pkg zy-sysreport_1.0_all.deb
+       dpkg-deb -I zy-sysreport_1.0_all.deb > info.txt
+       dpkg-deb -c zy-sysreport_1.0_all.deb > contents.txt
+  5. Install it and run the installed command from this folder:
+       sudo dpkg -i zy-sysreport_1.0_all.deb
+       sysreport -o installed-report.txt > install-run.log
+       dpkg -s zy-sysreport > status.txt
+  6. Remove it and prove the command is gone:
+       sudo dpkg -r zy-sysreport
+       hash -r
+       command -v sysreport > after.txt || echo gone > after.txt

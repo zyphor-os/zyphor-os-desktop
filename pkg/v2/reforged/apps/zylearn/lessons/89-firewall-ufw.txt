@@ -1,0 +1,33 @@
+# A simple firewall with ufw
+
+A firewall decides which network connections may reach your computer.
+ufw ("uncomplicated firewall") is the friendly front-end:
+  sudo apt install ufw
+
+  sudo ufw status verbose        is it on? which rules?
+  sudo ufw default deny incoming     block everything coming in ...
+  sudo ufw default allow outgoing    ... but let your own programs out
+  sudo ufw allow ssh                 open port 22     (also: allow 80/tcp, allow 8080)
+  sudo ufw allow from 192.168.1.0/24 to any port 22     only from your home network
+  sudo ufw delete allow 80/tcp       remove a rule
+  sudo ufw enable                    turn it on        sudo ufw disable   turn it off
+
+GOLDEN RULE: when working over SSH, allow ssh BEFORE you enable the firewall,
+or you lock yourself out. Today we only read the status and write a plan.
+
+Try it:
+  sudo ufw status verbose
+  sudo ufw app list
+  ss -tln
+
+Challenge (verify with: zylearn check 89-firewall-ufw)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/firewall && cd ~/zylearn-practice/firewall
+  2. Save the current firewall status:   sudo ufw status verbose > ufw-status.txt 2>&1
+  3. Write a safe plan (do not run it yet):
+       cat > ufw-plan.txt <<'EOF'
+       sudo ufw default deny incoming
+       sudo ufw default allow outgoing
+       sudo ufw allow ssh
+       sudo ufw allow 80/tcp
+       sudo ufw enable
+       EOF

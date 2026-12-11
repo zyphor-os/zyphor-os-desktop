@@ -1,0 +1,36 @@
+# Testing things with [[ ]]
+
+Scripts make decisions with  if [[ TEST ]]; then ... fi.
+
+  FILES     -e exists   -f regular file   -d directory   -s not empty
+            -r readable  -w writable      -x executable
+  STRINGS   [[ $a == $b ]]   [[ $a != $b ]]   -z empty   -n not empty
+            [[ $name == *.txt ]]    pattern match (no quotes on the pattern)
+  NUMBERS   -eq  -ne  -lt  -le  -gt  -ge      e.g.  [[ $n -gt 5 ]]
+  COMBINE   &&  (and)    ||  (or)    !  (not)
+
+Short forms:   [[ -f notes.txt ]] && echo "found it"
+Long form:     if [[ -d $dir ]]; then ... elif ...; else ...; fi
+
+Try it:
+  [[ -d /etc ]] && echo "/etc is a directory"
+  [[ -f /etc/passwd && -s /etc/passwd ]] && echo "has content"
+  n=7; [[ $n -gt 5 ]] && echo "big"
+  [[ hello.txt == *.txt ]] && echo "a text file"
+
+Challenge (verify with: zylearn check 70-test-conditions)
+  1. Create the folder:   mkdir -p ~/zylearn-practice/tests && cd ~/zylearn-practice/tests
+  2. Write check.sh:
+       cat > check.sh <<'EOF'
+       #!/bin/bash
+       check() {
+         if [[ -d $1 ]]; then echo "$1 is a directory"
+         elif [[ -f $1 && -s $1 ]]; then echo "$1 is a file with content"
+         elif [[ -f $1 ]]; then echo "$1 is an empty file"
+         else echo "$1 does not exist"
+         fi
+       }
+       for item in "$@"; do check "$item"; done
+       EOF
+  3. Make test items and run the script:   mkdir -p sub && echo hi > full.txt && touch empty.txt && bash check.sh sub full.txt empty.txt nothing > result.txt
+  4. Do a number test:   n=7; [[ $n -gt 5 ]] && echo big > size.txt
