@@ -4,7 +4,7 @@ set -e
 THEME_FILE="/boot/grub/themes/kali/theme.txt"
 
 cat > "$THEME_FILE" <<'EOF'
-# Zyphor OS GRUB BOOTLOADER CONFIG December 10, 2026 @ 10:54 AM
+# Zyphor OS GRUB BOOTLOADER CONFIG December 11, 2026 @ 08:37 AM
 
 # Global Property
 title-text: ""
