@@ -5,6 +5,37 @@ set -e
 
 echo "[zyphor-bashrc-config] Installing Bash configuration..."
 
+# ---------------------------------------------------------------------------
+# 0. Lock down ownership and permissions (anti privilege-escalation)
+#
+#    /etc/bashrc.d/zyphor.sh is SOURCED by shells, including root's, and
+#    /etc/zyphor/blerc is sourced by ble.sh. Anyone who can write to either
+#    file, or rename/replace it by writing to its directory, gets code
+#    execution as whoever opens the next shell (possibly root).
+#
+#    So: root:root, no group/other write, on the files AND their directories.
+#    - files: 0644. They are sourced, never executed, so the exec bit is
+#      useless. (0555 also works, but root bypasses it and it adds nothing.)
+#    - dirs:  0755 (0775 from a careless build would let a group replace files)
+#    Symlinks are skipped so a planted link cannot redirect chown/chmod.
+# ---------------------------------------------------------------------------
+harden() {
+    # usage: harden MODE PATH...
+    mode=$1; shift
+    for p in "$@"; do
+        [ -e "$p" ] || continue
+        if [ -L "$p" ]; then
+            echo "[zyphor-bashrc-config] WARNING: $p is a symlink, not changing it" >&2
+            continue
+        fi
+        chown root:root "$p"
+        chmod "$mode" "$p"
+    done
+}
+
+harden 0755 /etc/bashrc.d /etc/zyphor
+harden 0644 /etc/bashrc.d/zyphor.sh /etc/zyphor/blerc
+
 CONFIG=/etc/bashrc.d/zyphor.sh
 MARKER="bashrc.d/zyphor.sh"
 SNIPPET='
