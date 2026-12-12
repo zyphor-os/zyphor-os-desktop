@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+
+[ "$1" = "configure" ] || exit 0
+
+# /etc/skel/.face is copied into every new user's home (and rendered by
+# greeters), so nobody but root may be able to write it, or replace it by
+# writing to /etc/skel. It is a data file (SVG), never executed: 0644, not 0555.
+# Symlinks are skipped so a planted link cannot redirect chown/chmod.
+harden() {
+    # usage: harden MODE PATH...
+    mode=$1; shift
+    for p in "$@"; do
+        [ -e "$p" ] || continue
+        if [ -L "$p" ]; then
+            echo "[zyphor-face-icon] WARNING: $p is a symlink, not changing it" >&2
+            continue
+        fi
+        chown root:root "$p"
+        chmod "$mode" "$p"
+    done
+}
+
+harden 0755 /etc/skel
+harden 0644 /etc/skel/.face
+
+exit 0
