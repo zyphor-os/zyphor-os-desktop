@@ -170,49 +170,49 @@ release:
 # V2 Legacy UPDATES ===========================================================
 
 # 	zyphor build package pkg/v2/legacy/updater/updates
-# 	mv pkg/v2/legacy/updater/updates.deb zyphor-updates.deb
+# 	mv pkg/v2/legacy/updater/updates*.deb .
 
-# 	zyphor build package pkg/v2/legacy/updater/zor
-# 	mv pkg/v2/legacy/updater/zor.deb zyphor-os-release.deb
+	zyphor build package pkg/v2/legacy/updater/zor
+	mv pkg/v2/legacy/updater/zyphor-os-release*.deb .
 
-# 	zyphor build package pkg/v2/legacy/updater/zwn
-# 	mv pkg/v2/legacy/updater/zwn.deb zyphor-whats-new.deb
+	zyphor build package pkg/v2/legacy/updater/zwn
+	mv pkg/v2/legacy/updater/zyphor-whats-new*.deb .
 
 # 	zyphor build package pkg/v2/legacy/zywin/zywin
-# 	mv pkg/v2/legacy/zywin/zywin.deb zywin.deb
+# 	mv pkg/v2/legacy/zywin/zywin*.deb .
 
 # 	zyphor build package pkg/v2/legacy/zywin-ui/zywin-ui
-# 	mv pkg/v2/legacy/zywin-ui/zywin-ui.deb zywin-ui.deb
+# 	mv pkg/v2/legacy/zywin-ui/zywin-ui*.deb .
 
 # 	zyphor build package pkg/v2/legacy/zywelcome/zywelcome
-# 	mv pkg/v2/legacy/zywelcome/zywelcome.deb zywelcome.deb
+# 	mv pkg/v2/legacy/zywelcome/zywelcome*.deb .
 
 # 	zyphor build package pkg/v2/legacy/zylearn/zylearn
-# 	mv pkg/v2/legacy/zylearn/zylearn.deb zylearn.deb
+# 	mv pkg/v2/legacy/zylearn/zylearn*.deb .
 
 # 	zyphor build package pkg/v2/legacy/updater/updates
-# 	mv pkg/v2/legacy/updater/updates.deb zyphor-updates.deb
+# 	mv pkg/v2/legacy/updater/updates*.deb .
 
 # 	zyphor build package pkg/v2/legacy/zcli
-# 	mv pkg/v2/legacy/zcli.deb zyphor-cli.deb
+# 	mv pkg/v2/legacy/zcli*.deb .
 
-# 	zyphor build package pkg/v2/legacy/zrc
-# 	mv pkg/v2/legacy/zrc.deb zyphor-repo-config.deb
+	zyphor build package pkg/v2/legacy/zrc
+	mv pkg/v2/legacy/zyphor-repo-config*.deb .
 
 # 	zyphor build package pkg/v2/legacy/zysh
-# 	mv pkg/v2/legacy/zysh.deb zysh.deb
+# 	mv pkg/v2/legacy/zysh*.deb .
 
 # 	zyphor build package pkg/v2/legacy/zcc-web
-# 	mv pkg/v2/legacy/zcc-web.deb zyphor-command-center-web.deb
+# 	mv pkg/v2/legacy/zcc-web*.deb .
 		
 # 	zyphor build package pkg/v2/legacy/zycamera-launcher/zycamera-launcher
-# 	mv pkg/v2/legacy/zycamera-launcher/zycamera-launcher.deb zycamera-launcher.deb
+# 	mv pkg/v2/legacy/zycamera-launcher/zycamera-launcher*.deb .
 
 # 	zyphor build package pkg/v2/legacy/zou/grub-screensaver-1
-# 	mv pkg/v2/legacy/zou/grub-screensaver-1.deb grub-screensaver-1.deb
+# 	mv pkg/v2/legacy/zou/grub-screensaver-1*.deb .
 
-# 	zyphor build package pkg/v2/legacy/zyphor-grub-theme
-# 	mv pkg/v2/legacy/zyphor-grub-theme.deb zyphor-grub-theme.deb
+	zyphor build package pkg/v2/legacy/zyphor-grub-theme
+	mv pkg/v2/legacy/zyphor-grub-theme*.deb .
 
 # V2 Reforged UPDATES ====================================================
 
@@ -239,8 +239,8 @@ release:
 # 	zyphor build package pkg/v2/reforged/zyphor-blesh
 # 	mv pkg/v2/reforged/zyphor-blesh*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
 
-	zyphor build package pkg/v2/reforged/zyphor-face-icon
-	mv pkg/v2/reforged/zyphor-face-icon*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
+# 	zyphor build package pkg/v2/reforged/zyphor-face-icon
+# 	mv pkg/v2/reforged/zyphor-face-icon*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
 	
 # 	zyphor build package pkg/v2/reforged/zyphor-fastfetch-config
 # 	mv pkg/v2/reforged/zyphor-fastfetch-config*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
@@ -334,8 +334,8 @@ release:
 # 	zyphor build package pkg/v3/zyphor-lightdm-theme
 # 	mv pkg/v3/zyphor-lightdm-theme*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
-	zyphor build package pkg/v3/zyphor-face-icon
-	mv pkg/v3/zyphor-face-icon*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
+# 	zyphor build package pkg/v3/zyphor-face-icon
+# 	mv pkg/v3/zyphor-face-icon*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
 # 	zyphor build package pkg/v3/zyphor-calamares-settings
 # 	mv pkg/v3/zyphor-calamares-settings*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
@@ -382,7 +382,7 @@ release:
 
 # 	---
 
-# 	mv ./*.deb ../zyphor-os.github.io/ada-lovelace-lts/pool/main/z --verbose
+	mv ./*.deb ../zyphor-os.github.io/ada-lovelace-lts/pool/main/z --verbose
 
 # 	mv ./*.deb ../zyphor-os.github.io/bethany-lts/pool/main/z --verbose
 
