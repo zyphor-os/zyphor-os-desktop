@@ -31,11 +31,15 @@ zyphor_build_repo() {
   #   (Enter)                  -> $codename                (stable, default)
   #   updates                  -> $codename-updates
   #   security                 -> $codename-security
+  #   testing                  -> $codename-testing
   #   apps                     -> $codename-apps
   #   apps-updates             -> $codename-apps-updates
   #   apps-security            -> $codename-apps-security
+  #   apps-testing             -> $codename-apps-testing
+  #   <anything else>          -> $codename-<anything else>   (custom)
   #
-  # The full suite name (e.g. "bethany-updates") is accepted too.
+  # The full suite name (e.g. "ada-lovelace-updates") is accepted too.
+  # Custom names may contain only lowercase letters, digits and dashes.
   # ------------------------------------------------------------
 
   echo ""
@@ -43,9 +47,12 @@ zyphor_build_repo() {
   echo "         $codename                 stable (default)"
   echo "         $codename-updates         important updates"
   echo "         $codename-security        security updates"
+  echo "         $codename-testing         testing"
   echo "         $codename-apps            stable applications"
   echo "         $codename-apps-updates    application updates"
   echo "         $codename-apps-security   application security updates"
+  echo "         $codename-apps-testing    application testing"
+  echo "         <custom>                  any name you type (e.g. nightly, beta)"
   echo ""
 
   read -rp "[zyphor] Enter channel (press Enter for stable): " channel
@@ -72,6 +79,10 @@ zyphor_build_repo() {
       SUITE="$codename-security"
       CHANNEL_LABEL="security"
       ;;
+    testing)
+      SUITE="$codename-testing"
+      CHANNEL_LABEL="testing"
+      ;;
     apps)
       SUITE="$codename-apps"
       CHANNEL_LABEL="apps"
@@ -84,10 +95,21 @@ zyphor_build_repo() {
       SUITE="$codename-apps-security"
       CHANNEL_LABEL="apps-security"
       ;;
+    apps-testing)
+      SUITE="$codename-apps-testing"
+      CHANNEL_LABEL="apps-testing"
+      ;;
     *)
-      echo "[error] Unknown channel: $channel"
-      echo "[error] Valid channels: stable, updates, security, apps, apps-updates, apps-security"
-      return 1
+      # Custom channel: letters, digits and dashes only
+      # (channel becomes part of dists/<suite>, so keep it path-safe)
+      if [[ ! "$channel" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+        echo "[error] Invalid channel name: $channel"
+        echo "[error] Use only lowercase letters, numbers and dashes."
+        return 1
+      fi
+      SUITE="$codename-$channel"
+      CHANNEL_LABEL="$channel (custom)"
+      echo "[zyphor] Using custom channel: $channel"
       ;;
   esac
 
