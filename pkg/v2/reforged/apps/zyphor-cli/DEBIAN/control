@@ -1,5 +1,5 @@
 Package: zyphor-cli
-Version: 14.8.0-r31-testing-1
+Version: 14.9.0-r32
 Section: utils
 Priority: optional
 Architecture: all
