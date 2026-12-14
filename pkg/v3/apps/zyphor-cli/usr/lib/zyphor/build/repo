@@ -6,15 +6,6 @@ zyphor_build_repo() {
   echo "[zyphor] Generating repository metadata..."
 
   # ------------------------------------------------------------
-  # Validate repository structure
-  # ------------------------------------------------------------
-
-  if [ ! -d "pool" ]; then
-    echo "[error] pool directory not found"
-    return 1
-  fi
-
-  # ------------------------------------------------------------
   # Ask for LTS codename
   # ------------------------------------------------------------
 
@@ -115,8 +106,57 @@ zyphor_build_repo() {
 
   echo "[zyphor] Building suite: $SUITE (channel: $CHANNEL_LABEL)"
 
+  # ------------------------------------------------------------
+  # Choose the package pool
+  #
+  #   stable            -> pool/
+  #   updates           -> pool-updates/
+  #   security          -> pool-security/
+  #   testing           -> pool-testing/
+  #   apps-testing      -> pool-apps-testing/
+  #   <custom>          -> pool-<custom>/
+  #
+  # Every channel has its own pool, a sibling of pool/ (NOT inside it),
+  # so stable's "dpkg-scanpackages pool" never picks up other channels' .debs.
+  # The Filename: fields in each Packages file point to that channel's pool.
+  # ------------------------------------------------------------
+
+  POOL_DIR="pool"
+
+  if [ -n "$channel" ] && [ "$channel" != "stable" ]; then
+    POOL_DIR="pool-$channel"
+  fi
+
+  echo "[zyphor] Using pool: $POOL_DIR"
+
+  # ------------------------------------------------------------
+  # Validate repository structure
+  # ------------------------------------------------------------
+
+  if [ ! -d "$POOL_DIR" ]; then
+    echo "[error] $POOL_DIR directory not found"
+    if [ "$POOL_DIR" != "pool" ]; then
+      echo "[error] Create it and put the $channel .deb files inside:"
+      echo "        mkdir -p $POOL_DIR/main"
+    fi
+    return 1
+  fi
+
+  if ! find "$POOL_DIR" -type f -name '*.deb' | grep -q .; then
+    if [ "$POOL_DIR" = "pool" ]; then
+      # Stable must never be published empty by accident
+      echo "[error] No .deb files found in $POOL_DIR"
+      return 1
+    fi
+
+    # Non-stable channels may legitimately be empty (e.g. every update was
+    # promoted to stable). Build a valid, signed, empty channel.
+    echo "[warning] No .deb files found in $POOL_DIR"
+    echo "[warning] Building an EMPTY $SUITE channel (Packages will list 0 packages)."
+  fi
+
   # Each channel gets its own dists/<suite>/ tree (own Packages, Release and
-  # signatures) while all channels share the same pool/.
+  # signatures) and its own pool (pool/ for stable, pool-<channel>/ otherwise).
   REPO_DIR="$(pwd)"
   DIST_DIR="$REPO_DIR/dists/$SUITE"
   BINARY_DIR="$DIST_DIR/main/binary-amd64"
@@ -139,9 +179,9 @@ zyphor_build_repo() {
   # Generate Packages
   # ------------------------------------------------------------
 
-  echo "[zyphor] Generating Packages..."
+  echo "[zyphor] Generating Packages from $POOL_DIR..."
 
-  if ! dpkg-scanpackages pool /dev/null > "$BINARY_DIR/Packages"; then
+  if ! dpkg-scanpackages "$POOL_DIR" /dev/null > "$BINARY_DIR/Packages"; then
     echo "[error] Failed to generate Packages file"
     return 1
   fi
@@ -355,6 +395,7 @@ EOF
   echo " LTS Codename : $codename"
   echo " Channel      : $CHANNEL_LABEL"
   echo " Suite        : $SUITE"
+  echo " Pool         : $POOL_DIR"
   echo " Repository   : $REPO_DIR"
   echo " Packages     : $BINARY_DIR/Packages"
   echo " Packages.gz  : $BINARY_DIR/Packages.gz"
