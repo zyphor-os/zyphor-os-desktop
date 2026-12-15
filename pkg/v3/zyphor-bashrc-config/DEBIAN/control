@@ -1,5 +1,5 @@
 Package: zyphor-bashrc-config
-Version: 4.2.4-r10-alpha
+Version: 4.3.4
 Section: shells
 Priority: optional
 Architecture: all

@@ -1,5 +1,5 @@
 Package: zyphor-fastfetch-config
-Version: 1.0.1-r1
+Version: 1.1.0
 Section: utils
 Priority: optional
 Architecture: all
