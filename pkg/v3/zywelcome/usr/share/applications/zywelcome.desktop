@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Zyphor
+Comment=Introduction to Zyphor OS
+Exec=/usr/bin/zywelcome
+Icon=zyphor-logo
+Categories=System;
+Terminal=false
