@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+
+import json
+import os
+import sys
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, Gdk, GdkPixbuf
+
+DATA_DIR = os.environ.get("ZYWELCOME_DATA", "/usr/share/zywelcome")
+SLIDES_FILE = os.path.join(DATA_DIR, "slides", "slides.json")
+IMAGES_DIR = os.path.join(DATA_DIR, "slides", "images")
+CSS_FILE = os.path.join(DATA_DIR, "style.css")
+
+FLAG_DIR = os.path.expanduser("~/.config/zyphor")
+FLAG_FILE = os.path.join(FLAG_DIR, "welcome_done")
+
+
+def load_slides():
+    try:
+        with open(SLIDES_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        print(f"[zywelcome] cannot load slides: {e}", file=sys.stderr)
+        return []
+
+
+class Welcome(Gtk.Window):
+    def __init__(self, slides, autostart):
+        super().__init__(title="Welcome to Zyphor OS 2 \"Ada Lovelace\" LTS Reforged")
+        self.slides = slides
+        self.autostart = autostart
+        self.index = 0
+
+        self.set_default_size(760, 480)
+        self.set_resizable(False)
+        self.set_position(Gtk.WindowPosition.CENTER)
+        self.connect("destroy", self.on_close)
+        self.connect("key-press-event", self.on_key)
+
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.add(root)
+
+        self.stack = Gtk.Stack()
+        self.stack.set_transition_duration(250)
+        for i, slide in enumerate(slides):
+            self.stack.add_named(self.build_slide(slide), str(i))
+        root.pack_start(self.stack, True, True, 0)
+
+        bar = Gtk.Box(spacing=10)
+        bar.set_margin_start(20)
+        bar.set_margin_end(20)
+        bar.set_margin_top(10)
+        bar.set_margin_bottom(16)
+        root.pack_start(bar, False, False, 0)
+
+        self.show_check = Gtk.CheckButton(label="Show this at startup")
+        bar.pack_start(self.show_check, False, False, 0)
+
+        self.counter = Gtk.Label()
+        self.counter.get_style_context().add_class("counter")
+        bar.pack_start(self.counter, True, True, 0)
+
+        self.back_btn = Gtk.Button(label="Back")
+        self.back_btn.connect("clicked", lambda _b: self.go(-1))
+        bar.pack_start(self.back_btn, False, False, 0)
+
+        self.next_btn = Gtk.Button(label="Next")
+        self.next_btn.connect("clicked", lambda _b: self.go(1))
+        bar.pack_start(self.next_btn, False, False, 0)
+
+        self.update_ui()
+
+    def build_slide(self, slide):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        box.set_valign(Gtk.Align.CENTER)
+        box.set_margin_start(50)
+        box.set_margin_end(50)
+
+        image = slide.get("image")
+        if image:
+            path = os.path.join(IMAGES_DIR, image)
+            if os.path.isfile(path):
+                pix = GdkPixbuf.Pixbuf.new_from_file_at_scale(path, -1, 130, True)
+                box.pack_start(Gtk.Image.new_from_pixbuf(pix), False, False, 0)
+
+        title = Gtk.Label(label=slide.get("title", ""))
+        title.get_style_context().add_class("slide-title")
+        box.pack_start(title, False, False, 0)
+
+        text = Gtk.Label(label=slide.get("text", ""))
+        text.set_line_wrap(True)
+        text.set_justify(Gtk.Justification.CENTER)
+        text.set_max_width_chars(60)
+        text.get_style_context().add_class("slide-text")
+        box.pack_start(text, False, False, 0)
+
+        return box
+
+    def go(self, step):
+        new = self.index + step
+        if new >= len(self.slides):
+            self.destroy()
+            return
+        if new < 0:
+            return
+        self.stack.set_transition_type(
+            Gtk.StackTransitionType.SLIDE_LEFT if step > 0
+            else Gtk.StackTransitionType.SLIDE_RIGHT
+        )
+        self.index = new
+        self.update_ui()
+
+    def update_ui(self):
+        self.stack.set_visible_child_name(str(self.index))
+        self.counter.set_text(f"{self.index + 1} / {len(self.slides)}")
+        self.back_btn.set_sensitive(self.index > 0)
+        last = self.index == len(self.slides) - 1
+        self.next_btn.set_label("Get Started" if last else "Next")
+
+    def on_key(self, _w, event):
+        if event.keyval == Gdk.KEY_Escape:
+            self.destroy()
+        elif event.keyval == Gdk.KEY_Right:
+            self.go(1)
+        elif event.keyval == Gdk.KEY_Left:
+            self.go(-1)
+
+    def on_close(self, _w):
+        # Autostart popup is one-time unless "Show this at startup" is ticked
+        if self.autostart and not self.show_check.get_active():
+            try:
+                os.makedirs(FLAG_DIR, exist_ok=True)
+                open(FLAG_FILE, "w").close()
+            except OSError:
+                pass
+        Gtk.main_quit()
+
+
+def main():
+    autostart = "--autostart" in sys.argv
+    if autostart and os.path.exists(FLAG_FILE):
+        return
+
+    slides = load_slides()
+    if not slides:
+        return
+
+    if os.path.isfile(CSS_FILE):
+        provider = Gtk.CssProvider()
+        provider.load_from_path(CSS_FILE)
+        Gtk.StyleContext.add_provider_for_screen(
+            Gdk.Screen.get_default(), provider,
+            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+        )
+
+    win = Welcome(slides, autostart)
+    win.show_all()
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()
