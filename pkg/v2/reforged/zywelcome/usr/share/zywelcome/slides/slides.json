@@ -1,0 +1,27 @@
+[
+    {
+        "title": "Welcome to Zyphor OS 2 \"Ada Lovelace\" LTS Reforged",
+        "text": "Thank you for using Zyphor OS.\nLet's take a quick look around.",
+        "image": "zyphor-logo.png"
+    },
+    {
+        "title": "What is Zyphor OS?",
+        "text": "Zyphor OS is a community-driven, Linux-based operating system designed to provide a convenient, reliable, and general-purpose computing environment with integrated productivity tooling."
+    },
+    {
+        "title": "The zyphor command",
+        "text": "Run 'zyphor' or 'zy' in a terminal to install apps, set up dev tools and upgrade the system.\nFor example, run 'sudo zy install package-name' to install a package, 'sudo zy setup dev php' to setup PHP and NodeJS runtime environment and 'sudo zy system upgrade' and 'sudo zy system clean' to upgrade and clean the system."
+    },
+    {
+        "title": "Zyphor Command Center",
+        "text": "A graphical user interface (GUI) for managing Zyphor OS through clickable controls instead of terminal commands. Open the Command Center to install applications, manage system updates, clean unnecessary files, configure development environments, manage system settings, and access other Zyphor tools through an intuitive desktop interface. Designed to make system administration easier and more accessible without manually entering commands in the terminal."
+    },
+    {
+        "title": "Learn Linux",
+        "text": "Open a terminal, install and try 'zylearn' to start the Linux lessons."
+    },
+    {
+        "title": "You're all set",
+        "text": "Join the community, report bugs, and enjoy.\n\nzyphor-os.github.io\n\nRun 'sudo zy system upgrade' to upgrade the system and 'sudo zy system clean' to clean and optimize the system NOW!."
+    }
+]
