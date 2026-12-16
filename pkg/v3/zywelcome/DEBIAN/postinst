@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        DATA=/usr/share/zywelcome
+
+        # Data tree: root-owned, dirs 755, files 644
+        chown -R root:root "$DATA"
+        find "$DATA" -type d -exec chmod 755 {} +
+        find "$DATA" -type f -exec chmod 644 {} +
+
+        # The launcher: root-owned, executable, not writable by others
+        chown root:root /usr/bin/zywelcome
+        chmod 755 /usr/bin/zywelcome
+
+        # Desktop entries
+        for f in /etc/xdg/autostart/zywelcome.desktop \
+                 /usr/share/applications/zywelcome.desktop; do
+            if [ -f "$f" ]; then
+                chown root:root "$f"
+                chmod 644 "$f"
+            fi
+        done
+        ;;
+esac
+
+exit 0
