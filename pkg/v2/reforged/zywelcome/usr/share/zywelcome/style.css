@@ -1,0 +1,6 @@
+window { background: #14171c; }
+.slide-title { color: #00d4ff; font-size: 26px; font-weight: bold; }
+.slide-text  { color: #d8dee9; font-size: 15px; }
+.counter     { color: #7b8794; }
+checkbutton label { color: #aab2bd; }
+button { padding: 6px 18px; }
