@@ -1,4 +1,4 @@
-pkg/v3/zyphor-desktop-environment/usr/lib/zyphor/zyphor-setup-bookmarks#!/bin/sh
+#!/bin/sh
 
 set -eu
 
