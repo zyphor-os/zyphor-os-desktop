@@ -1,8 +1,9 @@
 Package: zyphor-desktop-environment
-Version: 6.3.0~zyphor3.test-7
+Version: 6.3.0~zyphor3.test-8
 Section: admin
 Priority: optional
 Architecture: all
 Depends: zyphor-command-center
+Suggests: zyphor-sidepane-xfce
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
-Description: Zyphor OS Desktop Environment Theme
+Description: Zyphor OS Desktop Environment Theme in XFCE
