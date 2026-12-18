@@ -1,0 +1,13 @@
+Package: zyphor-sidepane-xfce
+Version: 1.0.0~zyphor2.test-2
+Section: xfce
+Priority: optional
+Architecture: all
+Depends: thunar
+Breaks: zyphor-desktop-environment (<< 1.2.0~zyphor2.test-4~)
+Replaces: zyphor-desktop-environment (<< 1.2.0~zyphor2.test-4~)
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Description: Zyphor OS Thunar side pane bookmarks for XFCE
+ Configures the default Thunar side pane bookmarks for new and
+ existing users.
+ 
