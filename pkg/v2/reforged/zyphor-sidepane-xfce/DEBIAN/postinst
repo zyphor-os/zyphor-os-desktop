@@ -1,0 +1,48 @@
+#!/bin/sh
+set -e
+
+HELPER=/usr/lib/zyphor/zyphor-setup-bookmarks
+
+# Lock down the helper and its directory
+chown root:root /usr/lib/zyphor "$HELPER"
+chmod 0755 /usr/lib/zyphor "$HELPER"
+
+# Configure default bookmarks for future users
+mkdir -p /etc/skel/.config/autostart
+
+cat > /etc/skel/.config/autostart/zyphor-bookmarks.desktop <<EOF
+[Desktop Entry]
+Type=Application
+Name=Zyphor Bookmark Setup
+Comment=Configure default Thunar bookmarks
+Exec=$HELPER
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+EOF
+
+# Configure bookmarks for existing users
+UID_MIN=$(awk '$1 == "UID_MIN" {print $2; exit}' /etc/login.defs)
+UID_MIN=${UID_MIN:-1000}
+UID_MAX=$(awk '$1 == "UID_MAX" {print $2; exit}' /etc/login.defs)
+UID_MAX=${UID_MAX:-60000}
+
+getent passwd | while IFS=: read -r username password uid gid gecos home shell
+do
+    case "$uid" in
+        ''|*[!0-9]*) continue ;;
+    esac
+
+    [ "$uid" -ge "$UID_MIN" ] && [ "$uid" -le "$UID_MAX" ] || continue
+    [ -d "$home" ] || continue
+
+    if ! runuser -u "$username" -- \
+        env -i HOME="$home" USER="$username" LOGNAME="$username" \
+        PATH=/usr/bin:/bin \
+        "$HELPER" </dev/null
+    then
+        echo "Warning: Could not configure bookmarks for $username" >&2
+    fi
+done
+
+exit 0
