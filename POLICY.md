@@ -141,6 +141,17 @@ Packages in the Testing channel may contain bugs, incomplete implementations, br
 
 **Use the Testing channel at your own risk.** It is intended for users who understand the potential consequences of installing experimental software. Back up important data before testing and avoid using it on critical production systems.
 
+### ⬆️ PACKAGE PROMOTION
+ 
+Every new package, update, and bug fix is first published to the **Testing** channel.
+ 
+- Packages stay in Testing for **at least 1 week** so testers can check for bugs, compatibility issues, and security problems.
+- If no serious issues are found, the package is **promoted** to its proper channel (Stable, Updates, or Security) for normal users.
+- If issues are found, the package is fixed and returns to Testing for another review period.
+- Critical security fixes may be promoted sooner when user safety requires it.
+ 
+**Nothing reaches normal users before it has been tested.**
+
 ### 📜 CHANNEL MANAGEMENT
 
 - Packages must be published according to their intended purpose and respective channel.
