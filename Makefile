@@ -248,8 +248,8 @@ release:
 # 	zyphor build package pkg/v2/reforged/zyphor-debian-handler
 # 	mv pkg/v2/reforged/zyphor-debian-handler*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
 
-	zyphor build package pkg/v2/reforged/zywelcome
-	mv pkg/v2/reforged/zywelcome*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
+# 	zyphor build package pkg/v2/reforged/zywelcome
+# 	mv pkg/v2/reforged/zywelcome*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
 
 # ---------- excluded
 
@@ -264,8 +264,8 @@ release:
 # 	zyphor build package pkg/v2/reforged/apps/zyphor-cli
 # 	mv pkg/v2/reforged/apps/zyphor-cli*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
 
-# 	zyphor build package pkg/v2/reforged/apps/zyphor-command-center
-# 	mv pkg/v2/reforged/apps/zyphor-command-center*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
+	zyphor build package pkg/v2/reforged/apps/zyphor-command-center
+	mv pkg/v2/reforged/apps/zyphor-command-center*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
 
 # 	zyphor build package pkg/v2/reforged/apps/zyphor-command-center-web
 # 	mv pkg/v2/reforged/apps/zyphor-command-center-web*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z --verbose
@@ -326,8 +326,8 @@ release:
 # 	zyphor build package pkg/v3/zyphor-debian-handler
 # 	mv pkg/v3/zyphor-debian-handler*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
-	zyphor build package pkg/v3/zywelcome
-	mv pkg/v3/zywelcome*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
+# 	zyphor build package pkg/v3/zywelcome
+# 	mv pkg/v3/zywelcome*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
 # 	excluded ------------------
 
@@ -376,8 +376,8 @@ release:
 # 	zyphor build package pkg/v3/apps/zyphor-command-center-web
 # 	mv pkg/v3/apps/zyphor-command-center-web*.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
 
-# 	zyphor build package pkg/v3/apps/zyphor-command-center
-# 	mv pkg/v3/apps/zyphor-command-center*.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
+	zyphor build package pkg/v3/apps/zyphor-command-center
+	mv pkg/v3/apps/zyphor-command-center*.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
 
 # 	zyphor build package pkg/v3/apps/zyphor-whats-new
 # 	mv pkg/v3/apps/zyphor-whats-new*.deb ../zyphor-os.github.io/bethany-lts/bethany-apps/pool/main/z --verbose
