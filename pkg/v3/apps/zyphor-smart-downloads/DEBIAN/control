@@ -1,5 +1,5 @@
 Package: zyphor-smart-downloads
-Version: 1.1.0
+Version: 1.1.1~zyphor3-test-1
 Section: utils
 Priority: optional
 Architecture: all
