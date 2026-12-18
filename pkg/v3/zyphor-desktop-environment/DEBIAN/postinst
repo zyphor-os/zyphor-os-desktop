@@ -1,43 +1,6 @@
-
 #!/bin/sh
 set -e
 
-# Configure default bookmarks for future users
-mkdir -p /etc/skel/.config/autostart
-
-cat > /etc/skel/.config/autostart/zyphor-bookmarks.desktop <<'EOF'
-[Desktop Entry]
-Type=Application
-Name=Zyphor Bookmark Setup
-Comment=Configure default Thunar bookmarks
-Exec=/usr/lib/zyphor/zyphor-setup-bookmarks
-OnlyShowIn=XFCE;
-NoDisplay=true
-X-GNOME-Autostart-enabled=true
-EOF
-
-# Configure bookmarks for existing users
-UID_MIN=$(awk '$1 == "UID_MIN" {print $2; exit}' /etc/login.defs)
-UID_MIN=${UID_MIN:-1000}
-
-getent passwd | while IFS=: read -r username password uid gid gecos home shell
-do
-    case "$uid" in
-        ''|*[!0-9]*) continue ;;
-    esac
-
-    [ "$uid" -ge "$UID_MIN" ] || continue
-    [ -d "$home" ] || continue
-
-    if ! runuser -u "$username" -- \
-        env HOME="$home" \
-        /usr/lib/zyphor/zyphor-setup-bookmarks
-    then
-        echo "Warning: Could not configure bookmarks for $username" >&2
-    fi
-done
-
-# Set ownership and permissions
 for dir in \
     /etc/skel/.config \
     /etc/skel/.fonts \
@@ -49,7 +12,10 @@ do
     if [ -e "$dir" ]; then
         chown -R root:root "$dir"
 
+        # Directories: readable and accessible
         find "$dir" -type d -exec chmod 755 {} \;
+
+        # Files: readable, without unnecessary execute permissions
         find "$dir" -type f -exec chmod 644 {} \;
     fi
 done
