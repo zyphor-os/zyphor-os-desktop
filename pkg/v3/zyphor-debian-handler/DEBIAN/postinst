@@ -6,11 +6,15 @@ DESKTOP=zyphor-debian-handler.desktop
 
 case "$1" in
   configure)
-    chown root:root /usr/bin/zydeb-handler \
+    # Ownership: everything root-owned, including the folder that holds the installer
+    chown root:root /usr/lib/zyphor-debian-handler \
+                    /usr/bin/zydeb-handler \
                     /usr/lib/zyphor-debian-handler/zydeb-install \
                     /usr/share/applications/zyphor-debian-handler.desktop \
                     /usr/share/polkit-1/actions/org.zyphor.debian-handler.policy
 
+    # Permissions
+    chmod 755 /usr/lib/zyphor-debian-handler
     chmod 555 /usr/bin/zydeb-handler
     chmod 555 /usr/lib/zyphor-debian-handler/zydeb-install
     chmod 644 /usr/share/applications/zyphor-debian-handler.desktop
