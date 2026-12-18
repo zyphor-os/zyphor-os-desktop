@@ -1,9 +1,26 @@
 #!/bin/sh
 set -e
 
+PLYMOUTH_DIR="/usr/share/plymouth"
+THEMES_DIR="/usr/share/plymouth/themes"
 THEME_DIR="/usr/share/plymouth/themes/zyphor"
 
-# Set ownership and permissions
+# Parent folders and stray files shipped outside the theme folder
+for d in "$PLYMOUTH_DIR" "$THEMES_DIR"; do
+    if [ -d "$d" ]; then
+        chown root:root "$d"
+        chmod 755 "$d"
+    fi
+done
+
+for f in "$PLYMOUTH_DIR/.gitignore" "$THEMES_DIR/.gitignore"; do
+    if [ -f "$f" ]; then
+        chown root:root "$f"
+        chmod 644 "$f"
+    fi
+done
+
+# Set ownership and permissions for the theme itself
 if [ -d "$THEME_DIR" ]; then
     chown -R root:root "$THEME_DIR"
 

@@ -224,8 +224,8 @@ release:
 # 	zyphor build package pkg/v2/reforged/zyphor-repo-config
 # 	mv pkg/v2/reforged/zyphor-repo-config*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
 
-# 	zyphor build package pkg/v2/reforged/zyphor-plymouth
-# 	mv pkg/v2/reforged/zyphor-plymouth*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
+	zyphor build package pkg/v2/reforged/zyphor-plymouth
+	mv pkg/v2/reforged/zyphor-plymouth*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
 
 # 	zyphor build package pkg/v2/reforged/zyphor-bashrc-config
 # 	mv pkg/v2/reforged/zyphor-bashrc-config*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
@@ -314,8 +314,8 @@ release:
 # 	zyphor build package pkg/v3/zyphor-blesh
 # 	mv pkg/v3/zyphor-blesh*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
-# 	zyphor build package pkg/v3/zyphor-plymouth
-# 	mv pkg/v3/zyphor-plymouth*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
+	zyphor build package pkg/v3/zyphor-plymouth
+	mv pkg/v3/zyphor-plymouth*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
 # 	zyphor build package pkg/v3/zyphor-face-icon
 # 	mv pkg/v3/zyphor-face-icon*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
