@@ -1,5 +1,5 @@
 Package: zyphor-command-center
-Version: 1.6.0
+Version: 1.6.1~zyphor3.test-1
 Section: utils
 Priority: optional
 Architecture: all
