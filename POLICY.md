@@ -1,6 +1,6 @@
 # ☠️ THE ZYPHOR DEVELOPMENT POLICY
 
-**Last Updated: December 18, 2026 at 01:27 PM (Philippine Standard Time)**
+**Last Updated: December 19, 2026 at 10:07 AM (Philippine Standard Time)**
 
 *One project. One standard. One shared responsibility.*
 
@@ -166,15 +166,19 @@ Every new package, update, and bug fix is first published to the **Testing** cha
 
 ## 🗓️ FRESH ISO RELEASE SCHEDULE
 
-**Regular release schedule: Every Saturday of the month.**
+**Regular release schedule: Once every month.**
 
-Fresh Zyphor OS ISO images are normally released every Saturday to provide users with the latest features, improvements, bug fixes, security patches, and system updates.
+Fresh Zyphor OS ISO images are normally released monthly to provide users with refreshed installation media containing accumulated improvements, package updates, bug fixes, security patches, and system enhancements.
 
-Emergency releases may be scheduled on Friday or earlier when necessary, particularly when the Lead OS Maintainer is unavailable on Saturday.
+Repository updates will continue on a **weekly basis**, ensuring that existing installations receive ongoing package maintenance without having to download and reinstall a fresh ISO.
 
-**This release policy has been in effect since November 14, 2026, and is being formally restated for clarity and consistency.**
+Bug fixes and security patches may be released at any time, including outside the regular schedule. Verified fixes can be promoted from testing whenever they are ready, without waiting for the next monthly ISO release.
 
-System stability, timely maintenance, and release quality remain our priorities.
+Emergency ISO releases may also be scheduled whenever necessary, particularly when critical installation issues or other significant problems require an updated installation image.
+
+**This revised release policy replaces the previous Saturday-based ISO release schedule.**
+
+System stability, timely maintenance, thorough testing, and release quality remain our priorities.
 
 ---
 
