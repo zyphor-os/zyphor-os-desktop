@@ -1,5 +1,5 @@
 Package: zywelcome
-Version: 1.0.0~zyphor2.test-2
+Version: 1.0.0
 Section: utils
 Priority: optional
 Architecture: all
