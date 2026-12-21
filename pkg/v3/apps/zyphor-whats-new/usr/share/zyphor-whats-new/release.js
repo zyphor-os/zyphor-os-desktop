@@ -1,9 +1,21 @@
 const releaseNotes = {
     distro: "Zyphor OS 3 \"Bethany\" LTS",
-    version: "3.2.0-bethany-lts-u18",
-    date: "Updated On: December 11, 2026 @ 11:03 AM",
+    version: "3.2.0-bethany-lts-u19",
+    date: "Updated On: December 21, 2026 @ 10:08 AM",
 
     sections: [
+        {
+            "title": "Packages Promoted from Testing",
+            "items": [
+                "`zywelcome` has been promoted from testing to stable. It provides the initial welcome popup displayed during the first boot of Zyphor OS, helping users get started with the system.",
+                "`zyphor-sidepane-xfce` has been promoted from testing to stable. This XFCE-specific package configures GTK 3.0 bookmarks in Thunar, providing convenient sidebar shortcuts to Downloads, Documents, Music, Pictures, Templates, and Videos.",
+                "To install the welcome application, run `sudo zy pkg install zywelcome`.",
+                "To install the Thunar sidebar shortcuts for XFCE, run `sudo zy pkg install zyphor-sidepane-xfce`.",
+                "`zyphor-desktop-environment` has been promoted from testing to updates for XFCE desktop environments. This package improves the desktop environment integration and configuration.",
+                "To receive the desktop environment update, run `sudo zy system upgrade` or click the **System Upgrade** button in the Zyphor Command Center.",
+                "These promotions reflect our ongoing commitment to package testing, validation, and maintenance before delivering updates to users."
+            ]
+        },
         {
             "title": "Updates Now Arrive in Separate Channels",
             "items": [
