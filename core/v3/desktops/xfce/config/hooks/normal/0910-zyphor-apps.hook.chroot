@@ -1,0 +1,54 @@
+#!/bin/sh
+# Add the Zyphor repository and preinstall the Zyphor apps during the ISO build.
+# live-build runs this as root inside the image's chroot.
+# Numbered after 0900-apt-recommends, so Recommends are installed as usual.
+set -eu
+export DEBIAN_FRONTEND=noninteractive
+# Package scripts must not pick up the build host's user.
+unset SUDO_USER
+
+POOL=https://github.com/zyphor-os/zyphor-os.github.io/raw/refs/heads/main/bethany-lts/bethany/pool/main/z
+KEYRING=zyphor-archive-keyring_2.1.0_all.deb
+REPO=zyphor-repo-config_6.3.0_all.deb
+
+apt-get update
+apt-get install -y wget ca-certificates
+
+work="$(mktemp -d)"
+chmod 755 "$work"    # apt's _apt user must be able to read the .debs
+trap 'rm -rf "$work"' EXIT
+
+wget -O "$work/$KEYRING" "$POOL/$KEYRING"
+wget -O "$work/$REPO" "$POOL/$REPO"
+
+# Stop the build if either file isn't the one that was reviewed.
+(cd "$work" && sha256sum -c -) <<SUMS
+1ec546165ace7317a1249e01ad3a26bde1c5ecb0a7b571dcc8cda6269b43db15  $KEYRING
+67e5ac6e7c1aa263bb98ca5414f4e4de3503d51e3a530d0889a097aad90a0797  $REPO
+SUMS
+
+apt-get install -y "$work/$KEYRING"
+apt-get install -y "$work/$REPO"
+# Fail here if the Zyphor repository can't be fetched or verified.
+apt-get update --error-on=any
+
+apt-get install -y \
+    zyphor-cli \
+    zyphor-plymouth \
+    zyphor-fastfetch-config \
+    zyphor-face-icon \
+    zyphor-desktop-environment \
+    zyphor-bashrc-config \
+    zycamera-launcher \
+    vim
+
+zy system upgrade
+zy system clean
+
+# Cleanup. live-build removes the hook itself and handles the apt indices.
+apt-get clean
+find /var/log -type f -exec truncate -s 0 {} +
+rm -rf /var/log/journal/* /tmp/* /var/tmp/* /root/.cache/*
+rm -f /root/.bash_history /root/.zsh_history
+: > /etc/machine-id
+rm -f /var/lib/dbus/machine-id
