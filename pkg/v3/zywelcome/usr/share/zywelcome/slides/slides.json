@@ -22,6 +22,6 @@
     },
     {
         "title": "You're all set",
-        "text": "Join the community, report bugs, and enjoy.\n\nzyphor-os.github.io\n\nRun 'sudo zy system upgrade' to upgrade the system and 'sudo zy system clean' to clean and optimize the system NOW!."
+        "text": "Join the community, report bugs, and enjoy!\n\nzyphor-os.github.io\n\n⚠️ WARNING: This ISO image may not contain the latest system updates, security patches, or Zyphor-specific package improvements. After installation, please perform a full system upgrade to ensure your system is up to date.\n\nRun 'sudo zy system upgrade' to upgrade the system and 'sudo zy system clean' to clean and optimize the system. Keep your system updated and enjoy Zyphor OS!"
     }
 ]
