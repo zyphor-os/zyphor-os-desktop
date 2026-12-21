@@ -1,5 +1,5 @@
 Package: zyphor-desktop-environment
-Version: 6.3.0~zyphor3.test-8
+Version: 6.3.0+zyphor3.zup8
 Section: admin
 Priority: optional
 Architecture: all
