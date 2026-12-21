@@ -1,5 +1,5 @@
 Package: zyphor-sidepane-xfce
-Version: 1.0.0~zyphor3.test-1
+Version: 1.0.0
 Section: xfce
 Priority: optional
 Architecture: all
