@@ -1,5 +1,5 @@
 Package: zyphor-desktop-environment
-Version: 1.2.0~zyphor2.test-4
+Version: 1.2.0+zyphor2.zup4
 Section: admin
 Priority: optional
 Architecture: all
