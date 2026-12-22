@@ -41,6 +41,7 @@ apt-get install -y \
     zyphor-bashrc-config \
     zycamera-launcher \
     zyphor-debian-handler \
+    zywelcome \
     vim \
     p7zip-full \
     p7zip-rar
