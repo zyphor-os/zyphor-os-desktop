@@ -1,7 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Zyphor Welcome
+Comment=Welcome to Zyphor OS
 Exec=/usr/bin/zywelcome --autostart
-OnlyShowIn=XFCE;
+Terminal=false
 NoDisplay=true
 X-GNOME-Autostart-enabled=true
