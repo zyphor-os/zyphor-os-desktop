@@ -38,7 +38,10 @@ apt-get install -y \
     zyphor-desktop-environment \
     zyphor-bashrc-config \
     zycamera-launcher \
-    vim
+    zyphor-debian-handler \
+    vim \
+    p7zip-full \
+    p7zip-rar
 
 zy system upgrade
 zy system clean
