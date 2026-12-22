@@ -10,7 +10,7 @@
     },
     {
         "title": "The zyphor command",
-        "text": "Run 'zyphor' or 'zy' in a terminal to install apps, set up dev tools and upgrade the system.\nFor example, run 'sudo zy install package-name' to install a package, 'sudo zy setup dev php' to setup PHP and NodeJS runtime environment and 'sudo zy system upgrade' and 'sudo zy system clean' to upgrade and clean the system."
+        "text": "Run 'zyphor' or 'zy' in a terminal to install apps, set up dev tools and upgrade the system.\nFor example, run 'sudo zy pkg install package-name' to install a package, 'sudo zy setup dev php' to setup PHP and NodeJS runtime environment and 'sudo zy system upgrade' and 'sudo zy system clean' to upgrade and clean the system."
     },
     {
         "title": "Zyphor Command Center",
