@@ -6,4 +6,4 @@
 # this package (dch -i -D trixie "Version X.Y.").
 DISTRO_ID=zyphor-os
 DISTRO_NAME="Zyphor OS 2"
-DISTRO_VERSION="2.2.1"
+DISTRO_VERSION="2.3.0"
