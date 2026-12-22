@@ -251,8 +251,8 @@ release:
 # 	zyphor build package pkg/v2/reforged/zyphor-debian-handler
 # 	mv pkg/v2/reforged/zyphor-debian-handler*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
 
-# 	zyphor build package pkg/v2/reforged/zywelcome
-# 	mv pkg/v2/reforged/zywelcome*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
+	zyphor build package pkg/v2/reforged/zywelcome
+	mv pkg/v2/reforged/zywelcome*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
 
 # ---------- excluded
 
@@ -305,8 +305,8 @@ release:
 # 	zyphor build package pkg/v3/zyphor-archive-keyring
 # 	mv pkg/v3/zyphor-archive-keyring*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
-	zyphor build package pkg/v3/zyphor-desktop-environment
-	mv pkg/v3/zyphor-desktop-environment*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
+# 	zyphor build package pkg/v3/zyphor-desktop-environment
+# 	mv pkg/v3/zyphor-desktop-environment*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
 # 	zyphor build package pkg/v3/zyphor-sidepane-xfce
 # 	mv pkg/v3/zyphor-sidepane-xfce*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
@@ -332,8 +332,8 @@ release:
 # 	zyphor build package pkg/v3/zyphor-debian-handler
 # 	mv pkg/v3/zyphor-debian-handler*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
-# 	zyphor build package pkg/v3/zywelcome
-# 	mv pkg/v3/zywelcome*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
+	zyphor build package pkg/v3/zywelcome
+	mv pkg/v3/zywelcome*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
 # 	excluded ------------------
 
