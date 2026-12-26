@@ -1,0 +1,11 @@
+Package: zyrollback
+Version: 1.0.0~zyphor.goofy-1
+Section: admin
+Priority: optional
+Architecture: all
+Depends: apt, sudo
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Description: Zyphor OS Package Rollback Tool
+ Returns a package to its latest version from the stable, updates or
+ security channels, for example after a failed test build.
+ 
