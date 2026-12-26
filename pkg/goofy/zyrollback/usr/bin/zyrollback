@@ -2,11 +2,8 @@
 # zyrollback: return a package to its latest stable/updates/security version
 set -euo pipefail
 
-# Only versions from these suites are considered (never testing or goofy)
-SUITES=(
-    ada-lovelace ada-lovelace-updates ada-lovelace-security
-    ada-lovelace-apps ada-lovelace-apps-updates ada-lovelace-apps-security
-)
+# Versions from these suites are ignored; every other enabled suite counts as stable
+UNSTABLE='^(goofy|testing|unstable|sid|experimental)$|-(testing|backports)$'
 
 die() { echo "Zyphor: ✘ $*" >&2; exit 1; }
 
@@ -31,7 +28,7 @@ while IFS='|' read -r _ version source; do
     read -r _ suite _ type <<< "$source" || true
     suite=${suite%%/*}
     [[ ${type:-} == "Packages" ]] || continue
-    [[ " ${SUITES[*]} " == *" $suite "* ]] || continue
+    [[ $suite =~ $UNSTABLE ]] && continue
 
     if [[ -z $target ]] || dpkg --compare-versions "$version" gt "$target"; then
         target=$version
@@ -39,7 +36,7 @@ while IFS='|' read -r _ version source; do
     fi
 done <<< "$madison"
 
-[[ -n $target ]] || die "$pkg has no stable version. To remove it: sudo apt remove $pkg"
+[[ -n $target ]] || die "No stable version of $pkg found. Nothing was changed. Check: apt-cache policy $pkg"
 
 installed=$(dpkg-query -W -f='${db:Status-Status} ${Version}' "$pkg" 2>/dev/null || true)
 if [[ $installed == "installed "* ]]; then
