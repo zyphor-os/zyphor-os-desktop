@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        chown root:root /usr/bin/zyperf
+        chmod 555 /usr/bin/zyperf
+
+        chown root:root /usr/share/applications/zyperf.desktop
+        chmod 644 /usr/share/applications/zyperf.desktop
+
+        if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database -q /usr/share/applications || true
+        fi
+
+        echo "Zyphor: ✔ zyperf installed. Run it with: zyperf"
+        ;;
+esac
+
+exit 0
