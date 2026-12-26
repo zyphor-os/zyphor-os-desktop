@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Simple GUI calculator using Tkinter."""
+import ast
+import operator
+import tkinter as tk
+
+OPERATORS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.Mod: operator.mod,
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+
+
+def evaluate(node):
+    """Safely evaluate a parsed arithmetic expression (no eval)."""
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+        return float(node.value)
+    if isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
+        return OPERATORS[type(node.op)](evaluate(node.left), evaluate(node.right))
+    if isinstance(node, ast.UnaryOp) and type(node.op) in OPERATORS:
+        return OPERATORS[type(node.op)](evaluate(node.operand))
+    raise ValueError("Invalid expression")
+
+
+class Calculator(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        self.title("Calculator")
+        self.geometry("320x420")
+        self.minsize(260, 340)
+        self.error = False
+
+        self.text = tk.StringVar()
+        tk.Label(self, textvariable=self.text, anchor="e", font=("Arial", 26),
+                 bg="white", fg="black", padx=10).grid(
+            row=0, column=0, columnspan=4, sticky="nsew", padx=4, pady=4)
+
+        layout = [
+            ["C", "⌫", "%", "/"],
+            ["7", "8", "9", "*"],
+            ["4", "5", "6", "-"],
+            ["1", "2", "3", "+"],
+            ["±", "0", ".", "="],
+        ]
+        for r, row in enumerate(layout, start=1):
+            for c, key in enumerate(row):
+                tk.Button(self, text=key, font=("Arial", 18),
+                          command=lambda k=key: self.press(k)).grid(
+                    row=r, column=c, sticky="nsew", padx=2, pady=2)
+
+        for i in range(6):
+            self.rowconfigure(i, weight=1, uniform="row")
+        for i in range(4):
+            self.columnconfigure(i, weight=1, uniform="col")
+
+        self.bind("<Key>", self.on_key)
+
+    def press(self, key):
+        if self.error:
+            self.text.set("")
+            self.error = False
+
+        current = self.text.get()
+        if key == "C":
+            self.text.set("")
+        elif key == "⌫":
+            self.text.set(current[:-1])
+        elif key == "=":
+            self.calculate()
+        elif key == "±":
+            if current.startswith("-(") and current.endswith(")"):
+                self.text.set(current[2:-1])
+            elif current:
+                self.text.set(f"-({current})")
+        else:
+            self.text.set(current + key)
+
+    def calculate(self):
+        expression = self.text.get()
+        if not expression:
+            return
+        try:
+            result = evaluate(ast.parse(expression, mode="eval").body)
+            self.text.set(f"{result:.12g}")
+        except ZeroDivisionError:
+            self.show_error("Cannot divide by 0")
+        except (ValueError, SyntaxError, OverflowError, RecursionError):
+            self.show_error("Error")
+
+    def show_error(self, message):
+        self.text.set(message)
+        self.error = True
+
+    def on_key(self, event):
+        if event.keysym in ("Return", "KP_Enter"):
+            self.press("=")
+        elif event.keysym == "BackSpace":
+            self.press("⌫")
+        elif event.keysym == "Escape":
+            self.press("C")
+        elif event.char and event.char in "0123456789.+-*/%()=":
+            self.press(event.char)
+
+
+if __name__ == "__main__":
+    Calculator().mainloop()
