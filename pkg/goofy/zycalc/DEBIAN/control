@@ -1,5 +1,5 @@
 Package: zycalc
-Version: 1.0.0~zyphor.goofy-1
+Version: 1.0.0~zyphor.goofy-2
 Section: utils
 Priority: optional
 Architecture: all
@@ -8,4 +8,3 @@ Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Description: Zyphor OS Calculator
  A simple graphical calculator for Zyphor OS with keyboard support.
  It handles addition, subtraction, multiplication, division and remainders.
- 
