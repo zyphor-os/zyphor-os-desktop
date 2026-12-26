@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Zyphor Performance Monitor: live CPU, memory, disk and network usage."""
+import glob
+import os
+import platform
+import shutil
+import time
+import tkinter as tk
+from collections import deque
+
+BG, CARD, TEXT, MUTED = "#15171c", "#1f232b", "#f0f0f0", "#9aa0aa"
+HISTORY = 60  # seconds shown in each graph
+
+
+def read(path, default=""):
+    try:
+        with open(path) as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError):
+        return default
+
+
+def cpu_times():
+    """Return {name: (busy, total)} for the whole CPU and each core."""
+    result = {}
+    for line in read("/proc/stat").splitlines():
+        if line.startswith("cpu"):
+            name, *values = line.split()
+            values = [int(v) for v in values[:8]]
+            total = sum(values)
+            result[name] = (total - sum(values[3:5]), total)  # idle + iowait
+    return result
+
+
+def memory():
+    info = {}
+    for line in read("/proc/meminfo").splitlines():
+        key, value = line.split(":", 1)
+        info[key] = int(value.split()[0]) * 1024
+    return info
+
+
+def disk_bytes():
+    """Total bytes read and written on real disks."""
+    reads = writes = 0
+    for line in read("/proc/diskstats").splitlines():
+        parts = line.split()
+        if os.path.exists(f"/sys/block/{parts[2]}/device"):
+            reads += int(parts[5]) * 512
+            writes += int(parts[9]) * 512
+    return reads, writes
+
+
+def net_bytes():
+    """Total bytes received and sent, excluding loopback and virtual links."""
+    stats = {}
+    for line in read("/proc/net/dev").splitlines()[2:]:
+        name, data = line.split(":", 1)
+        fields = data.split()
+        if name.strip() != "lo":
+            stats[name.strip()] = (int(fields[0]), int(fields[8]))
+    real = [n for n in stats if os.path.exists(f"/sys/class/net/{n}/device")]
+    chosen = real or list(stats)
+    return (sum(stats[n][0] for n in chosen), sum(stats[n][1] for n in chosen))
+
+
+def temperature():
+    values = []
+    for path in glob.glob("/sys/class/thermal/thermal_zone*/temp"):
+        raw = read(path).strip()
+        if raw.isdigit() and 0 < int(raw) < 150000:
+            values.append(int(raw) / 1000)
+    return f"{max(values):.0f} °C" if values else "N/A"
+
+
+def size(n):
+    for unit in ("B", "KB", "MB", "GB"):
+        if n < 1024:
+            return f"{n:.1f} {unit}"
+        n /= 1024
+    return f"{n:.1f} TB"
+
+
+class Graph(tk.Frame):
+    def __init__(self, master, title, color, maximum=None):
+        super().__init__(master, bg=CARD, padx=10, pady=8)
+        self.color, self.maximum = color, maximum
+        self.data = deque([0] * HISTORY, maxlen=HISTORY)
+        tk.Label(self, text=title, bg=CARD, fg=color,
+                 font=("Sans", 12, "bold")).pack(anchor="w")
+        self.value = tk.Label(self, bg=CARD, fg=TEXT, font=("Sans", 16))
+        self.value.pack(anchor="w")
+        self.canvas = tk.Canvas(self, height=110, width=300, bg=BG,
+                                highlightthickness=0)
+        self.canvas.pack(fill="both", expand=True, pady=4)
+        self.detail = tk.Label(self, bg=CARD, fg=MUTED, font=("Sans", 10))
+        self.detail.pack(anchor="w")
+
+    def update_graph(self, number, value, detail):
+        self.data.append(number)
+        self.value.config(text=value)
+        self.detail.config(text=detail)
+        c = self.canvas
+        c.delete("all")
+        w, h = c.winfo_width(), c.winfo_height()
+        top = self.maximum or max(max(self.data), 1024)
+        for i in range(1, 4):
+            c.create_line(0, h * i / 4, w, h * i / 4, fill="#2b303a")
+        points = []
+        for i, v in enumerate(self.data):
+            points += [i * w / (HISTORY - 1), h - 2 - (h - 4) * min(v / top, 1)]
+        c.create_line(*points, fill=self.color, width=2)
+
+
+class Monitor(tk.Tk):
+    def __init__(self):
+        super().__init__(className="Zyperf")
+        self.title("Zyphor Performance Monitor")
+        self.geometry("720x640")
+        self.minsize(640, 560)
+        self.configure(bg=BG)
+
+        self.cpu = Graph(self, "CPU", "#4fc3f7", maximum=100)
+        self.ram = Graph(self, "Memory", "#ba68c8", maximum=100)
+        self.disk = Graph(self, "Disk activity", "#81c784")
+        self.net = Graph(self, "Network", "#ffb74d")
+        for i, g in enumerate((self.cpu, self.ram, self.disk, self.net)):
+            g.grid(row=i // 2, column=i % 2, sticky="nsew", padx=5, pady=5)
+
+        self.cores = tk.Canvas(self, height=60, bg=CARD, highlightthickness=0)
+        self.cores.grid(row=2, column=0, columnspan=2, sticky="ew", padx=5)
+        self.footer = tk.Label(self, bg=BG, fg=MUTED, font=("Sans", 10),
+                               justify="left")
+        self.footer.grid(row=3, column=0, columnspan=2, sticky="w",
+                         padx=8, pady=6)
+        for i in range(2):
+            self.columnconfigure(i, weight=1, uniform="col")
+            self.rowconfigure(i, weight=1)
+
+        self.last_cpu = cpu_times()
+        self.last_disk, self.last_net = disk_bytes(), net_bytes()
+        self.last_time = time.monotonic()
+        self.after(500, self.refresh)
+
+    def usage(self, now, name):
+        busy, total = now[name]
+        old_busy, old_total = self.last_cpu.get(name, (busy, total))
+        span = total - old_total
+        return max(0, min(100, 100 * (busy - old_busy) / span)) if span else 0
+
+    def refresh(self):
+        now = time.monotonic()
+        seconds = max(now - self.last_time, 0.001)
+
+        cpu = cpu_times()
+        percent = self.usage(cpu, "cpu")
+        cores = [self.usage(cpu, n) for n in cpu if n != "cpu"]
+        load = " ".join(f"{x:.2f}" for x in os.getloadavg())
+        self.cpu.update_graph(percent, f"{percent:.0f}%",
+                              f"{len(cores)} threads · load {load}")
+
+        mem = memory()
+        total = mem["MemTotal"]
+        used = total - mem["MemAvailable"]
+        swap = mem["SwapTotal"] - mem["SwapFree"]
+        self.ram.update_graph(
+            100 * used / total, f"{100 * used / total:.0f}%",
+            f"{size(used)} of {size(total)} · swap {size(swap)} "
+            f"of {size(mem['SwapTotal'])}")
+
+        disk = disk_bytes()
+        r, w = [max(0, a - b) / seconds for a, b in zip(disk, self.last_disk)]
+        root = shutil.disk_usage("/")
+        self.disk.update_graph(
+            r + w, f"{size(r + w)}/s",
+            f"read {size(r)}/s · write {size(w)}/s · / has "
+            f"{size(root.free)} free")
+
+        net = net_bytes()
+        down, up = [max(0, a - b) / seconds for a, b in zip(net, self.last_net)]
+        self.net.update_graph(down + up, f"{size(down + up)}/s",
+                              f"down {size(down)}/s · up {size(up)}/s")
+
+        self.draw_cores(cores)
+
+        uptime = int(float(read("/proc/uptime", "0").split()[0]))
+        days, rest = divmod(uptime, 86400)
+        hours, rest = divmod(rest, 3600)
+        processes = sum(d.isdigit() for d in os.listdir("/proc"))
+        self.footer.config(text=(
+            f"Kernel {platform.release()} · Uptime {days}d {hours}h "
+            f"{rest // 60}m · Processes {processes} · "
+            f"Temperature {temperature()}"))
+
+        self.last_cpu, self.last_disk, self.last_net = cpu, disk, net
+        self.last_time = now
+        self.after(1000, self.refresh)
+
+    def draw_cores(self, cores):
+        c = self.cores
+        c.delete("all")
+        width = c.winfo_width() / max(len(cores), 1)
+        for i, value in enumerate(cores):
+            x = i * width
+            c.create_rectangle(x + 2, 46 - 42 * value / 100, x + width - 2, 46,
+                               fill="#4fc3f7", width=0)
+            if width >= 22:
+                c.create_text(x + width / 2, 53, text=str(i), fill=MUTED,
+                              font=("Sans", 8))
+
+
+if __name__ == "__main__":
+    Monitor().mainloop()
