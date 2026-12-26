@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        chown root:root /usr/bin/zyrollback
+        chmod 555 /usr/bin/zyrollback
+
+        echo "Zyphor: ✔ zyrollback installed. Usage: zyrollback <package-name>"
+        ;;
+esac
+
+exit 0
