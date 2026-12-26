@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        chown root:root /usr/bin/zycalc
+        chmod 555 /usr/bin/zycalc
+
+        chown root:root /usr/share/applications/zycalc.desktop
+        chmod 644 /usr/share/applications/zycalc.desktop
+
+        if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database -q /usr/share/applications || true
+        fi
+
+        echo "Zyphor: ✔ zycalc installed. Run it with: zycalc"
+        ;;
+esac
+
+exit 0
