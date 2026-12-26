@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Simple GUI calculator using Tkinter."""
+"""Zyphor Calculator: scientific calculator using Tkinter."""
 import ast
+import math
 import operator
 import tkinter as tk
 
@@ -10,100 +11,211 @@ OPERATORS = {
     ast.Mult: operator.mul,
     ast.Div: operator.truediv,
     ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
     ast.UAdd: operator.pos,
     ast.USub: operator.neg,
 }
 
+LAYOUT = [
+    ["DEG", "MC", "MR", "M+", "M-"],
+    ["sin", "cos", "tan", "π", "e"],
+    ["asin", "acos", "atan", "(", ")"],
+    ["ln", "log", "√", "x²", "xʸ"],
+    ["n!", "1/x", "abs", "mod", "Ans"],
+    ["7", "8", "9", "⌫", "C"],
+    ["4", "5", "6", "*", "/"],
+    ["1", "2", "3", "+", "-"],
+    ["0", ".", "EXP", "±", "="],
+]
 
-def evaluate(node):
-    """Safely evaluate a parsed arithmetic expression (no eval)."""
-    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
-        return float(node.value)
-    if isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
-        return OPERATORS[type(node.op)](evaluate(node.left), evaluate(node.right))
-    if isinstance(node, ast.UnaryOp) and type(node.op) in OPERATORS:
-        return OPERATORS[type(node.op)](evaluate(node.operand))
-    raise ValueError("Invalid expression")
+INSERTS = {
+    "sin": "sin(", "cos": "cos(", "tan": "tan(",
+    "asin": "asin(", "acos": "acos(", "atan": "atan(",
+    "ln": "ln(", "log": "log(", "√": "sqrt(", "abs": "abs(",
+    "n!": "fact(", "π": "pi", "x²": "^2", "xʸ": "^",
+    "1/x": "^(-1)", "mod": "%", "EXP": "*10^", "Ans": "ans",
+}
+
+
+def factorial(x):
+    if x < 0 or x > 170 or x != int(x):
+        raise ValueError("Factorial needs a whole number from 0 to 170")
+    return float(math.factorial(int(x)))
 
 
 class Calculator(tk.Tk):
     def __init__(self):
-        super().__init__()
-        self.title("Calculator")
-        self.geometry("320x420")
-        self.minsize(260, 340)
-        self.error = False
+        super().__init__(className="Zycalc")
+        self.title("Zyphor Calculator")
+        self.geometry("460x600")
+        self.minsize(380, 500)
 
-        self.text = tk.StringVar()
-        tk.Label(self, textvariable=self.text, anchor="e", font=("Arial", 26),
-                 bg="white", fg="black", padx=10).grid(
-            row=0, column=0, columnspan=4, sticky="nsew", padx=4, pady=4)
+        self.degrees = True
+        self.memory = 0.0
+        self.answer = 0.0
+        self.fresh = False  # True right after a result is shown
 
-        layout = [
-            ["C", "⌫", "%", "/"],
-            ["7", "8", "9", "*"],
-            ["4", "5", "6", "-"],
-            ["1", "2", "3", "+"],
-            ["±", "0", ".", "="],
-        ]
-        for r, row in enumerate(layout, start=1):
+        self.info = tk.StringVar()
+        tk.Label(self, textvariable=self.info, anchor="e", fg="gray",
+                 font=("Arial", 12), padx=10).grid(
+            row=0, column=0, columnspan=5, sticky="nsew")
+
+        self.entry = tk.Entry(self, justify="right", font=("Arial", 24))
+        self.entry.grid(row=1, column=0, columnspan=5, sticky="nsew",
+                        padx=4, pady=4)
+        self.entry.focus_set()
+
+        for r, row in enumerate(LAYOUT, start=2):
             for c, key in enumerate(row):
-                tk.Button(self, text=key, font=("Arial", 18),
-                          command=lambda k=key: self.press(k)).grid(
-                    row=r, column=c, sticky="nsew", padx=2, pady=2)
+                button = tk.Button(self, text=key, font=("Arial", 14),
+                                   takefocus=False,
+                                   command=lambda k=key: self.press(k))
+                button.grid(row=r, column=c, sticky="nsew", padx=2, pady=2)
+                if key == "DEG":
+                    self.mode_button = button
 
-        for i in range(6):
-            self.rowconfigure(i, weight=1, uniform="row")
-        for i in range(4):
+        for i in range(len(LAYOUT) + 2):
+            self.rowconfigure(i, weight=1)
+        for i in range(5):
             self.columnconfigure(i, weight=1, uniform="col")
 
-        self.bind("<Key>", self.on_key)
+        self.entry.bind("<Key>", self.on_key)
+
+    # ---------- input ----------
+    def set_text(self, text):
+        self.entry.delete(0, tk.END)
+        self.entry.insert(0, text)
+
+    def insert(self, text):
+        # A number or function starts over; an operator continues the result.
+        if self.fresh and text[0] not in "+-*/%^":
+            self.set_text("")
+        self.fresh = False
+        if self.entry.selection_present():
+            self.entry.delete(tk.SEL_FIRST, tk.SEL_LAST)
+        self.entry.insert(tk.INSERT, text)
+        self.entry.xview(tk.INSERT)
+
+    def backspace(self):
+        self.fresh = False
+        if self.entry.selection_present():
+            self.entry.delete(tk.SEL_FIRST, tk.SEL_LAST)
+            return
+        position = self.entry.index(tk.INSERT)
+        if position > 0:
+            self.entry.delete(position - 1)
 
     def press(self, key):
-        if self.error:
-            self.text.set("")
-            self.error = False
-
-        current = self.text.get()
-        if key == "C":
-            self.text.set("")
-        elif key == "⌫":
-            self.text.set(current[:-1])
-        elif key == "=":
+        if key == "=":
             self.calculate()
+        elif key == "C":
+            self.set_text("")
+            self.info.set("")
+        elif key == "⌫":
+            self.backspace()
+        elif key == "DEG" or key == "RAD":
+            self.degrees = not self.degrees
+            self.mode_button.config(text="DEG" if self.degrees else "RAD")
         elif key == "±":
+            current = self.entry.get()
+            self.fresh = False
             if current.startswith("-(") and current.endswith(")"):
-                self.text.set(current[2:-1])
+                self.set_text(current[2:-1])
             elif current:
-                self.text.set(f"-({current})")
+                self.set_text(f"-({current})")
+        elif key == "MC":
+            self.memory = 0.0
+            self.info.set("Memory cleared")
+        elif key == "MR":
+            self.insert(f"({self.memory:.12g})".replace("e", "*10^"))
+        elif key in ("M+", "M-"):
+            value = self.calculate()
+            if value is not None:
+                self.memory += value if key == "M+" else -value
+                self.info.set(f"Memory: {self.memory:.12g}")
         else:
-            self.text.set(current + key)
-
-    def calculate(self):
-        expression = self.text.get()
-        if not expression:
-            return
-        try:
-            result = evaluate(ast.parse(expression, mode="eval").body)
-            self.text.set(f"{result:.12g}")
-        except ZeroDivisionError:
-            self.show_error("Cannot divide by 0")
-        except (ValueError, SyntaxError, OverflowError, RecursionError):
-            self.show_error("Error")
-
-    def show_error(self, message):
-        self.text.set(message)
-        self.error = True
+            self.insert(INSERTS.get(key, key))
 
     def on_key(self, event):
-        if event.keysym in ("Return", "KP_Enter"):
-            self.press("=")
-        elif event.keysym == "BackSpace":
-            self.press("⌫")
-        elif event.keysym == "Escape":
+        if event.keysym in ("Return", "KP_Enter") or event.char == "=":
+            self.calculate()
+            return "break"
+        if event.keysym == "Escape":
             self.press("C")
-        elif event.char and event.char in "0123456789.+-*/%()=":
-            self.press(event.char)
+            return "break"
+        if event.keysym in ("Left", "Right", "Home", "End", "BackSpace"):
+            self.fresh = False
+        elif event.char and event.char.isprintable() and not event.state & 0x4:
+            self.insert(event.char)
+            return "break"
+        return None
+
+    # ---------- math ----------
+    def call(self, name, x):
+        if name in ("sin", "cos", "tan"):
+            angle = math.radians(x) if self.degrees else x
+            if name == "tan" and abs(math.cos(angle)) < 1e-15:
+                raise ValueError("tan is undefined here")
+            result = getattr(math, name)(angle)
+            return 0.0 if abs(result) < 1e-15 else result
+        if name in ("asin", "acos", "atan"):
+            result = getattr(math, name)(x)
+            return math.degrees(result) if self.degrees else result
+        functions = {"ln": math.log, "log": math.log10, "sqrt": math.sqrt,
+                     "abs": abs, "fact": factorial}
+        if name not in functions:
+            raise ValueError("Unknown function")
+        return functions[name](x)
+
+    def evaluate(self, node):
+        """Safely evaluate a parsed expression (no eval)."""
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            return float(node.value)
+        if isinstance(node, ast.Name):
+            names = {"pi": math.pi, "e": math.e, "ans": self.answer}
+            if node.id in names:
+                return names[node.id]
+        if isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
+            result = OPERATORS[type(node.op)](
+                self.evaluate(node.left), self.evaluate(node.right))
+        elif isinstance(node, ast.UnaryOp) and type(node.op) in OPERATORS:
+            result = OPERATORS[type(node.op)](self.evaluate(node.operand))
+        elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+              and len(node.args) == 1 and not node.keywords):
+            result = self.call(node.func.id, self.evaluate(node.args[0]))
+        else:
+            raise ValueError("Invalid expression")
+        if isinstance(result, complex) or not math.isfinite(result):
+            raise ValueError("Math error")
+        return result
+
+    def calculate(self):
+        expression = self.entry.get().strip()
+        if not expression:
+            return None
+        # Close any brackets the user left open
+        expression += ")" * max(0, expression.count("(") - expression.count(")"))
+        try:
+            tree = ast.parse(expression.replace("^", "**"), mode="eval")
+            result = self.evaluate(tree.body)
+        except ZeroDivisionError:
+            self.info.set("Cannot divide by 0")
+        except OverflowError:
+            self.info.set("Number too large")
+        except (ValueError, TypeError, SyntaxError, RecursionError, MemoryError):
+            self.info.set("Math or syntax error")
+        else:
+            self.answer = result
+            self.info.set(f"{expression} =")
+            # Write 1e+20 as 1*10^20 so "e" is not read as the constant
+            shown = f"{result:.12g}"
+            if "e" in shown:
+                shown = "(" + shown.replace("e", "*10^") + ")"
+            self.set_text(shown)
+            self.entry.icursor(tk.END)
+            self.fresh = True
+            return result
+        return None
 
 
 if __name__ == "__main__":
