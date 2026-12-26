@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Zyphor Calculator
+GenericName=Calculator
+Comment=Simple calculator for Zyphor OS
+Exec=/usr/bin/zycalc
+Icon=accessories-calculator
+Terminal=false
+Categories=Utility;Calculator;
+Keywords=calc;math;calculator;
+StartupNotify=false
