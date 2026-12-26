@@ -1,5 +1,5 @@
 Package: zyphor-repo-config
-Version: 6.3.0
+Version: 6.4.0~zyphor3.test-1
 Section: admin
 Priority: optional
 Architecture: all
