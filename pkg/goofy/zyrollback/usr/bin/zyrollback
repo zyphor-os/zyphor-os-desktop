@@ -1,0 +1,69 @@
+#!/bin/bash
+# zyrollback: return a package to its latest stable/updates/security version
+set -euo pipefail
+
+# Only versions from these suites are considered (never testing or goofy)
+SUITES=(
+    ada-lovelace ada-lovelace-updates ada-lovelace-security
+    ada-lovelace-apps ada-lovelace-apps-updates ada-lovelace-apps-security
+)
+
+die() { echo "Zyphor: ✘ $*" >&2; exit 1; }
+
+[[ $# -eq 1 ]] || die "Usage: zyrollback <package-name>"
+pkg=$1
+[[ $pkg =~ ^[a-z0-9][a-z0-9+.-]+$ ]] || die "Invalid package name: $pkg"
+
+if [[ $EUID -ne 0 ]]; then
+    exec sudo -- "$0" "$pkg"
+fi
+
+echo "Zyphor: updating package lists..."
+apt-get update || die "apt-get update failed."
+
+# Find the highest version offered by the allowed suites
+madison=$(LC_ALL=C apt-cache madison "$pkg")
+target=""
+source_suite=""
+
+while IFS='|' read -r _ version source; do
+    version=${version//[[:space:]]/}
+    read -r _ suite _ type <<< "$source" || true
+    suite=${suite%%/*}
+    [[ ${type:-} == "Packages" ]] || continue
+    [[ " ${SUITES[*]} " == *" $suite "* ]] || continue
+
+    if [[ -z $target ]] || dpkg --compare-versions "$version" gt "$target"; then
+        target=$version
+        source_suite=$suite
+    fi
+done <<< "$madison"
+
+[[ -n $target ]] || die "$pkg has no stable version. To remove it: sudo apt remove $pkg"
+
+installed=$(dpkg-query -W -f='${db:Status-Status} ${Version}' "$pkg" 2>/dev/null || true)
+if [[ $installed == "installed "* ]]; then
+    installed=${installed#installed }
+else
+    installed="not installed"
+fi
+
+echo
+echo "  Package   : $pkg"
+echo "  Installed : $installed"
+echo "  Stable    : $target ($source_suite)"
+echo
+
+if [[ $installed == "$target" ]]; then
+    echo "Zyphor: ✔ $pkg is already on the latest stable version."
+    exit 0
+fi
+
+read -rp "Install $pkg $target? [y/N] " answer
+[[ $answer =~ ^[Yy]$ ]] || die "Cancelled."
+
+# No -y: apt asks again if other packages must change or be removed
+apt-get install --allow-downgrades -V "$pkg=$target" || die "Rollback failed."
+
+echo "Zyphor: ✔ $pkg is now on $target."
+echo "Disable testing/goofy, or the next upgrade may install the newer version again."
