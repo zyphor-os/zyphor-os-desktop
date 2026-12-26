@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Zyphor Performance Monitor
+GenericName=Resource Monitor
+Comment=Monitor CPU, memory, disk and network usage
+Exec=/usr/bin/zyperf
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;
+Keywords=performance;cpu;ram;memory;task;resources;
+StartupWMClass=Zyperf
