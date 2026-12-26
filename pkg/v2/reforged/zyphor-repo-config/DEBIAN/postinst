@@ -13,6 +13,11 @@ deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https:
 deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps ada-lovelace-apps-updates main
 deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps ada-lovelace-apps-security main
 # deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace-apps ada-lovelace-apps-testing main
+
+# Goofy: UNSTABLE packages. These are experimental, may be broken, and can damage your system.
+# Uncomment only if you are a developer or tester. Do not use it on your main machine.
+
+# deb [arch=amd64 signed-by=/usr/share/keyrings/zyphor-archive-keyring.gpg] https://zyphor-os.github.io/goofy goofy main
 EOF
 
 chown root:root /etc/apt/sources.list.d/zyphor.list
