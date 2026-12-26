@@ -396,8 +396,11 @@ release:
 # 	zyphor build package pkg/goofy/zycalc
 # 	mv pkg/goofy/zycalc*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
 
-	zyphor build package pkg/goofy/zyperf
-	mv pkg/goofy/zyperf*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
+# 	zyphor build package pkg/goofy/zyperf
+# 	mv pkg/goofy/zyperf*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
+
+	zyphor build package pkg/goofy/zyrollback
+	mv pkg/goofy/zyrollback*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
 
 # 	---
 
