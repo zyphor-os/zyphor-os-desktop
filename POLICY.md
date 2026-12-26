@@ -1,6 +1,6 @@
 # ☠️ THE ZYPHOR DEVELOPMENT POLICY
 
-**Last Updated: December 19, 2026 at 10:07 AM (Philippine Standard Time)**
+**Last Updated: December 26, 2026 at 10:48 AM (Philippine Standard Time)**
 
 *One project. One standard. One shared responsibility.*
 
@@ -130,7 +130,7 @@ The channel dedicated to security-related package releases.
 
 The channel intended for security testers, package testers, developers, and experienced users who want to help evaluate upcoming packages.
 
-- Contains experimental, pre-release, or newly prepared packages.
+- Contains pre-release, nearly ready, or newly prepared packages.
 - Allows contributors and testers to identify bugs, compatibility issues, regressions, and potential security concerns.
 - Packages may be promoted to other channels after evaluation and approval.
 - Testing packages are not guaranteed to be stable or suitable for production environments.
@@ -139,18 +139,34 @@ The channel intended for security testers, package testers, developers, and expe
 
 Packages in the Testing channel may contain bugs, incomplete implementations, breaking changes, or unresolved compatibility issues. Installing them may cause application failures, package conflicts, system instability, or even prevent parts of your system from functioning correctly.
 
-**Use the Testing channel at your own risk.** It is intended for users who understand the potential consequences of installing experimental software. Back up important data before testing and avoid using it on critical production systems.
+**Use the Testing channel at your own risk.** It is intended for users who understand the potential consequences of installing pre-release software. Back up important data before testing and avoid using it on critical production systems.
+
+### 🚧 GOOFY (UNSTABLE)
+
+The experimental channel intended strictly for developers, contributors, and testers who want to explore early, unfinished packages and prototypes.
+
+- Contains experimental, actively changing, or unfinished packages that are not yet ready for the Testing channel.
+- Allows developers to share work-in-progress builds, test new ideas early, and gather feedback before formal evaluation.
+- Packages in Goofy may change frequently, be heavily reworked, or never make it to a final release.
+- Not suitable for regular users, daily drivers, or production environments.
+
+<ins>⚠️ IMPORTANT WARNING</ins>
+
+Packages in the Goofy channel are **UNSTABLE**. They may contain severe bugs, missing features, breaking changes, or cause system instability and data loss. They may even break your system entirely.
+
+**Enable the Goofy channel strictly at your own risk.** Do not use it on your main or work computer. Only turn it on if you fully understand the risks, maintain proper backups, and want to actively help test and develop Zyphor OS.
 
 ### ⬆️ PACKAGE PROMOTION
- 
-Every new package, update, and bug fix is first published to the **Testing** channel.
- 
-- Packages stay in Testing for **at least 1 week** so testers can check for bugs, compatibility issues, and security problems.
-- If no serious issues are found, the package is **promoted** to its proper channel (Stable, Updates, or Security) for normal users.
-- If issues are found, the package is fixed and returns to Testing for another review period.
+
+Packages move through Zyphor OS in a structured pipeline to ensure stability before reaching everyday users:
+
+- **Goofy (Unstable) → Testing:** Experimental packages begin in Goofy. Once a package is functional and ready for formal validation, it may be promoted to Testing.
+- **Testing (1-Week Validation):** Every new package, update, and bug fix stays in Testing for **at least 1 week** so testers can check for bugs, compatibility issues, and security concerns. *(Routine updates and minor fixes may enter Testing directly without passing through Goofy.)*
+- **Testing → Stable / Updates / Security:** If no serious issues are found after the review period, the package is **promoted** to its proper channel (**Stable**, **Updates**, or **Security**) for normal users.
+- If issues are found, the package is fixed and returned to Testing for another review period.
 - Critical security fixes may be promoted sooner when user safety requires it.
- 
-**Nothing reaches normal users before it has been tested.**
+
+**Nothing reaches normal users before it has been tested. Stable stays stable; Goofy is for experiments.**
 
 ### 📜 CHANNEL MANAGEMENT
 
