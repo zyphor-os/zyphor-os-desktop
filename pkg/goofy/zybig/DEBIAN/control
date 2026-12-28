@@ -1,0 +1,10 @@
+Package: zybig
+Version: 1.0.0~zyphor.goofy-1
+Section: utils
+Priority: optional
+Architecture: all
+Depends: bash, coreutils, findutils
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Description: Disk usage tool for Zyphor OS
+ Lists the largest files and folders in a directory.
+ 
