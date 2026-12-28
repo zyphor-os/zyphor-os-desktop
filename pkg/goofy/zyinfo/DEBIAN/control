@@ -1,0 +1,11 @@
+Package: zyinfo
+Version: 1.0.0~zyphor.goofy-1
+Section: utils
+Priority: optional
+Architecture: all
+Depends: bash, coreutils, procps, iproute2, mawk | gawk
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Description: System report tool for Zyphor OS
+ Prints the OS, kernel, hardware, disk, network and Zyphor
+ repository channels, ready to paste into a bug report.
+ 
