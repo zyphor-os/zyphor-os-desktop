@@ -1,0 +1,11 @@
+Package: zylook
+Version: 1.0.0~zyphor.goofy-1
+Section: utils
+Priority: optional
+Architecture: all
+Depends: bash, grep, findutils
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Description: Simple search tool for Zyphor OS
+ Search for text inside files, or search for files by name,
+ without having to remember grep and find options.
+ 
