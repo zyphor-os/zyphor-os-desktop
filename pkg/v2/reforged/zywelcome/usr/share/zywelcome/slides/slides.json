@@ -21,6 +21,14 @@
         "text": "Open a terminal, install and try 'zylearn' to start the Linux lessons."
     },
     {
+        "title": "Install .deb Packages Easily",
+        "text": "Installing Debian packages is simple. Just double-click a .deb package to open Zyphor Debian Handler and install it through a graphical interface. No need to manually run installation commands in the terminal."
+    },
+    {
+        "title": "Run Windows Applications with Wine",
+        "text": "Want to run Windows applications? Simply run 'sudo zy setup wine' to install and configure Wine. Once configured, you can double-click supported .exe, .msi, and .iso installers and applications to open them directly with Wine.\n\nWant to remove Wine? Run 'sudo zy setup wine undo' to uninstall Wine and its related packages. You can optionally remove Wine configurations and installed Windows applications, as well as disable the i386 architecture. Each removal option will ask for your confirmation before proceeding.\n\nNo complicated manual Wine configuration required. Simply the Zyphor Way."
+    },
+    {
         "title": "You're all set",
         "text": "Join the community, report bugs, and enjoy!\n\nzyphor-os.github.io\n\n⚠️ WARNING: This ISO image may not contain the latest system updates, security patches, or Zyphor-specific package improvements. After installation, please perform a full system upgrade to ensure your system is up to date.\n\nRun 'sudo zy system upgrade' to upgrade the system and 'sudo zy system clean' to clean and optimize the system. Keep your system updated and enjoy Zyphor OS!"
     }
