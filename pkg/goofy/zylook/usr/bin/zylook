@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -u
+
+usage() {
+    cat <<EOF
+zylook - search text or files
+
+Usage:
+  zylook --string "text" [dir...]   Search for text inside files
+  zylook --file "name" [dir...]     Search for files by name
+  zylook --help                     Show this help
+
+Examples:
+  zylook --string "Hello" dir/
+  zylook --file "Hello" dir/
+  zylook --file "*.txt" ~/Documents
+EOF
+}
+
+die() {
+    echo "Zyphor: ✖ $*" >&2
+    exit 2
+}
+
+case "${1:-}" in
+    --string|--file) mode="$1" ;;
+    -h|--help)       usage; exit 0 ;;
+    "")              usage; exit 2 ;;
+    *)               die "Unknown option: $1 (try zylook --help)" ;;
+esac
+
+[ -n "${2:-}" ] || die "$mode needs a search value"
+pattern="$2"
+shift 2
+
+[ "$#" -gt 0 ] || set -- .
+
+dirs=()
+for dir in "$@"; do
+    [ -d "$dir" ] || die "Directory not found: $dir"
+    # keep names starting with "-" from being read as options
+    [[ "$dir" == -* ]] && dir="./$dir"
+    dirs+=("$dir")
+done
+
+case "$mode" in
+    --string) exec grep -rn -e "$pattern" -- "${dirs[@]}" ;;
+    --file)   exec find "${dirs[@]}" -name "$pattern" ;;
+esac
