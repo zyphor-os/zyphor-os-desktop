@@ -1,0 +1,10 @@
+Package: zyback
+Version: 1.0.0~zyphor.goofy-1
+Section: utils
+Priority: optional
+Architecture: all
+Depends: bash, coreutils
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Description: Quick file backup tool for Zyphor OS
+ Makes a timestamped copy of a file and restores it later.
+ 
