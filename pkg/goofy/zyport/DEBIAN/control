@@ -1,0 +1,10 @@
+Package: zyport
+Version: 1.0.0~zyphor.goofy-1
+Section: utils
+Priority: optional
+Architecture: all
+Depends: bash, grep, coreutils, iproute2
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Description: Port inspection tool for Zyphor OS
+ Shows which program is using a port and can stop it.
+ 
