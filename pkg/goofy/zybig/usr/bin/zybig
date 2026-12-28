@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -u
+
+usage() {
+    cat <<EOF
+zybig - find what is taking up space
+
+Usage:
+  zybig [dir] [count]          Largest items directly inside dir
+  zybig --files [dir] [count]  Largest files, including subfolders
+  zybig --help                 Show this help
+
+Defaults: current folder, 10 results
+EOF
+}
+
+die() {
+    echo "Zyphor: ✖ $*" >&2
+    exit 1
+}
+
+mode="items"
+case "${1:-}" in
+    -h|--help) usage; exit 0 ;;
+    --files)   mode="files"; shift ;;
+esac
+
+dir="${1:-.}"
+count="${2:-10}"
+
+[ -d "$dir" ] || die "Directory not found: $dir"
+[[ "$count" =~ ^[1-9][0-9]*$ ]] || die "Invalid count: $count"
+[[ "$dir" == -* ]] && dir="./$dir"
+
+if [ "$mode" = "files" ]; then
+    find "$dir" -xdev -type f -printf '%s\t%p\n' 2>/dev/null |
+        sort -rn | head -n "$count" |
+        numfmt -d $'\t' --field=1 --to=iec
+else
+    find "$dir" -mindepth 1 -maxdepth 1 -exec du -shx -- {} + 2>/dev/null |
+        sort -rh | head -n "$count"
+fi
