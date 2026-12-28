@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    chown root:root /usr/bin/zybig
+    chmod 755 /usr/bin/zybig
+fi
+
+exit 0
