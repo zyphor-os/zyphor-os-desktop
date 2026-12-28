@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+set -u
+export LC_ALL=C
+
+usage() {
+    cat <<EOF
+zyinfo - show a system report
+
+Usage:
+  zyinfo          Show the report
+  zyinfo --help   Show this help
+EOF
+}
+
+row() {
+    printf '%-10s %s\n' "$1:" "${2:-unknown}"
+}
+
+channels() {
+    local f lists=() sources=()
+
+    for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list; do
+        [ -r "$f" ] && lists+=("$f")
+    done
+    for f in /etc/apt/sources.list.d/*.sources; do
+        [ -r "$f" ] && sources+=("$f")
+    done
+
+    {
+        # one-line format: deb [options] url suite components
+        [ "${#lists[@]}" -gt 0 ] && awk '
+            $1 == "deb" {
+                i = 2
+                if ($i ~ /^\[/) {
+                    while (i <= NF && $i !~ /\]$/) i++
+                    i++
+                }
+                if (tolower($i) ~ /zyphor/) print $(i + 1)
+            }' "${lists[@]}"
+
+        # deb822 format: URIs: and Suites: fields
+        [ "${#sources[@]}" -gt 0 ] && awk '
+            function flush() {
+                if (zy && !off) print suites
+                zy = 0; off = 0; suites = ""
+            }
+            FNR == 1 { flush() }
+            /^[[:space:]]*$/ { flush(); next }
+            /^URIs:/ && tolower($0) ~ /zyphor/ { zy = 1 }
+            /^Suites:/ { sub(/^Suites:[[:space:]]*/, ""); suites = $0 }
+            /^Enabled:[[:space:]]*no/ { off = 1 }
+            END { flush() }' "${sources[@]}"
+    } | tr -s ' ' '\n' | sort -u | paste -sd ' ' -
+}
+
+case "${1:-}" in
+    "")        ;;
+    -h|--help) usage; exit 0 ;;
+    *)         echo "Zyphor: ✖ Unknown option: $1" >&2; exit 2 ;;
+esac
+
+echo "=== Zyphor System Report ==="
+row "Date"     "$(date '+%Y-%m-%d %H:%M %z')"
+row "OS"       "$(. /etc/os-release && echo "$PRETTY_NAME")"
+row "Kernel"   "$(uname -r)"
+row "Arch"     "$(uname -m)"
+row "Desktop"  "${XDG_CURRENT_DESKTOP:-}"
+row "CPU"      "$(awk -F': ' '/^model name/ {print $2; exit}' /proc/cpuinfo)"
+row "RAM"      "$(free -h | awk '/^Mem:/ {print $3 " used of " $2}')"
+row "Disk (/)" "$(df -h / | awk 'NR == 2 {print $3 " used of " $2 " (" $5 ")"}')"
+row "Uptime"   "$(uptime -p)"
+row "Local IP" "$(ip -4 -o addr show scope global | awk '{print $4 " (" $2 ")"}' | paste -sd ' ' -)"
+row "Channels" "$(channels)"
