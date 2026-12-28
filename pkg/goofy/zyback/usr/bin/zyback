@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -u
+shopt -s nullglob
+
+usage() {
+    cat <<EOF
+zyback - back up a file before editing it
+
+Usage:
+  zyback <file>            Make a backup
+  zyback --list <file>     List backups
+  zyback --restore <file>  Restore the newest backup
+  zyback --help            Show this help
+EOF
+}
+
+die() {
+    echo "Zyphor: ✖ $*" >&2
+    exit 1
+}
+
+action="backup"
+case "${1:-}" in
+    -h|--help) usage; exit 0 ;;
+    "")        usage; exit 1 ;;
+    --list)    action="list"; shift ;;
+    --restore) action="restore"; shift ;;
+esac
+
+file="${1:-}"
+[ -n "$file" ] || die "Please give a file name"
+
+backups=("$file".[0-9]*-[0-9]*.zybak)
+
+case "$action" in
+    backup)
+        [ -f "$file" ] || die "File not found: $file"
+        target="$file.$(date +%Y%m%d-%H%M%S).zybak"
+        [ ! -e "$target" ] || die "Backup already exists, try again in a second"
+        cp -p -- "$file" "$target" || die "Backup failed. Try with sudo."
+        echo "Zyphor: ✔ Saved $target"
+        ;;
+    list)
+        [ "${#backups[@]}" -gt 0 ] || die "No backups for $file"
+        printf '%s\n' "${backups[@]}"
+        ;;
+    restore)
+        [ "${#backups[@]}" -gt 0 ] || die "No backups for $file"
+        latest="${backups[-1]}"
+        read -r -p "Overwrite $file with $latest? [y/N] " answer
+        [[ "$answer" =~ ^[Yy]$ ]] || { echo "Cancelled."; exit 0; }
+        cp -p -- "$latest" "$file" || die "Restore failed. Try with sudo."
+        echo "Zyphor: ✔ Restored $file"
+        ;;
+esac
