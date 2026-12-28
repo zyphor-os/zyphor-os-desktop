@@ -402,8 +402,20 @@ release:
 # 	zyphor build package pkg/goofy/zyrollback
 # 	mv pkg/goofy/zyrollback*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
 
-	zyphor build package pkg/goofy/zylook
-	mv pkg/goofy/zylook*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
+# 	zyphor build package pkg/goofy/zylook
+# 	mv pkg/goofy/zylook*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
+
+	zyphor build package pkg/goofy/zyback
+	mv pkg/goofy/zyback*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
+
+	zyphor build package pkg/goofy/zybig
+	mv pkg/goofy/zybig*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
+
+	zyphor build package pkg/goofy/zyinfo
+	mv pkg/goofy/zyinfo*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
+
+	zyphor build package pkg/goofy/zyport
+	mv pkg/goofy/zyport*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
 
 # 	---
 
