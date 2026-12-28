@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    chown root:root /usr/bin/zyback
+    chmod 755 /usr/bin/zyback
+fi
+
+exit 0
