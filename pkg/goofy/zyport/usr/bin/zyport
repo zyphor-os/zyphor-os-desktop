@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -u
+
+usage() {
+    cat <<EOF
+zyport - see what is using a port
+
+Usage:
+  zyport                List all listening ports
+  zyport <port>         Show what is using a port
+  zyport --kill <port>  Stop what is using a port
+  zyport --help         Show this help
+EOF
+}
+
+die() {
+    echo "Zyphor: ✖ $*" >&2
+    exit 1
+}
+
+check_port() {
+    [[ "$1" =~ ^[1-9][0-9]{0,4}$ ]] && [ "$1" -le 65535 ] || die "Invalid port: $1"
+}
+
+lookup() {
+    ss -H -tulnp "sport = :$1"
+}
+
+case "${1:-}" in
+    -h|--help) usage ;;
+    "")        ss -tulnp ;;
+    --kill)
+        port="${2:-}"
+        check_port "$port"
+        found="$(lookup "$port")"
+        [ -n "$found" ] || die "Nothing is using port $port"
+
+        pids="$(grep -o 'pid=[0-9]*' <<<"$found" | cut -d= -f2 | sort -u)"
+        [ -n "$pids" ] || die "Cannot see the process. Try: sudo zyport --kill $port"
+
+        echo "$found"
+        read -r -p "Stop PID(s) $(echo $pids)? [y/N] " answer
+        [[ "$answer" =~ ^[Yy]$ ]] || { echo "Cancelled."; exit 0; }
+
+        kill $pids || die "Could not stop the process. Try with sudo."
+        echo "Zyphor: ✔ Stop signal sent"
+        ;;
+    *)
+        check_port "$1"
+        found="$(lookup "$1")"
+        [ -n "$found" ] || { echo "Port $1 is free."; exit 0; }
+        echo "$found"
+        [[ "$found" == *pid=* ]] || echo "Run with sudo to see the process."
+        ;;
+esac
