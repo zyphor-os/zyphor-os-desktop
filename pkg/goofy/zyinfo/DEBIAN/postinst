@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    chown root:root /usr/bin/zyinfo
+    chmod 755 /usr/bin/zyinfo
+fi
+
+exit 0
