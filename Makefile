@@ -251,8 +251,8 @@ release:
 # 	zyphor build package pkg/v2/reforged/zyphor-debian-handler
 # 	mv pkg/v2/reforged/zyphor-debian-handler*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
 
-# 	zyphor build package pkg/v2/reforged/zywelcome
-# 	mv pkg/v2/reforged/zywelcome*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
+	zyphor build package pkg/v2/reforged/zywelcome
+	mv pkg/v2/reforged/zywelcome*.deb ../zyphor-os.github.io/ada-lovelace-lts-reforged/ada-lovelace/pool/main/z --verbose
 
 # ---------- excluded
 
@@ -332,8 +332,8 @@ release:
 # 	zyphor build package pkg/v3/zyphor-debian-handler
 # 	mv pkg/v3/zyphor-debian-handler*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
-# 	zyphor build package pkg/v3/zywelcome
-# 	mv pkg/v3/zywelcome*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
+	zyphor build package pkg/v3/zywelcome
+	mv pkg/v3/zywelcome*.deb ../zyphor-os.github.io/bethany-lts/bethany/pool/main/z --verbose
 
 # 	excluded ------------------
 
@@ -405,17 +405,17 @@ release:
 # 	zyphor build package pkg/goofy/zylook
 # 	mv pkg/goofy/zylook*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
 
-	zyphor build package pkg/goofy/zyback
-	mv pkg/goofy/zyback*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
+# 	zyphor build package pkg/goofy/zyback
+# 	mv pkg/goofy/zyback*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
 
-	zyphor build package pkg/goofy/zybig
-	mv pkg/goofy/zybig*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
+# 	zyphor build package pkg/goofy/zybig
+# 	mv pkg/goofy/zybig*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
 
-	zyphor build package pkg/goofy/zyinfo
-	mv pkg/goofy/zyinfo*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
+# 	zyphor build package pkg/goofy/zyinfo
+# 	mv pkg/goofy/zyinfo*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
 
-	zyphor build package pkg/goofy/zyport
-	mv pkg/goofy/zyport*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
+# 	zyphor build package pkg/goofy/zyport
+# 	mv pkg/goofy/zyport*.deb ../zyphor-os.github.io/goofy/pool/main --verbose
 
 # 	---
 
