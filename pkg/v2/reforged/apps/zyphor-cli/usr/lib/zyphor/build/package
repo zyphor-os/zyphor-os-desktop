@@ -3,12 +3,9 @@
 # zyphor build package <package-folder-name>
 
 zyphor_build_package() {
-  PKG_DIR="$3"
-
-  # Default to current directory if not provided
-  if [ -z "$PKG_DIR" ]; then
-    PKG_DIR="."
-  fi
+  local PKG_DIR="${3:-.}"
+  local CONTROL_FILE PKG_NAME PKG_VERSION PKG_ARCH FILE_VERSION OUT_DIR OUT_FILE
+  local STAGE_DIR CHANGELOG_FILE DOC_DIR CHANGELOG_NAME STATUS
 
   echo "[zyphor] Building .deb package from: $PKG_DIR"
 
@@ -57,12 +54,72 @@ zyphor_build_package() {
   OUT_FILE="$OUT_DIR/${PKG_NAME}_${FILE_VERSION}_${PKG_ARCH}.deb"
 
   # ------------------------------------------------------------
+  # Stage a copy so the source folder is never modified
+  # ------------------------------------------------------------
+
+  STAGE_DIR="$(mktemp -d)" || { echo "[error] Failed to create staging directory"; exit 1; }
+
+  if ! cp -a "$PKG_DIR/." "$STAGE_DIR/"; then
+    echo "[error] Failed to copy package files"
+    rm -rf "$STAGE_DIR"
+    exit 1
+  fi
+
+  chmod 755 "$STAGE_DIR"
+
+  # ------------------------------------------------------------
+  # Include Debian changelog
+  # ------------------------------------------------------------
+
+  CHANGELOG_FILE=""
+
+  if [ -f "$STAGE_DIR/DEBIAN/changelog" ]; then
+    CHANGELOG_FILE="$STAGE_DIR/DEBIAN/changelog"
+  elif [ -f "$STAGE_DIR/debian/changelog" ]; then
+    CHANGELOG_FILE="$STAGE_DIR/debian/changelog"
+  fi
+
+  if [ -n "$CHANGELOG_FILE" ]; then
+    DOC_DIR="$STAGE_DIR/usr/share/doc/$PKG_NAME"
+
+    # Versions with a "-revision" are non-native and use changelog.Debian.gz
+    if [[ "$PKG_VERSION" == *-* ]]; then
+      CHANGELOG_NAME="changelog.Debian.gz"
+    else
+      CHANGELOG_NAME="changelog.gz"
+    fi
+
+    echo "[zyphor] Including Debian package changelog..."
+
+    mkdir -p "$DOC_DIR"
+
+    if ! gzip -n -9 -c "$CHANGELOG_FILE" > "$DOC_DIR/$CHANGELOG_NAME"; then
+      echo "[error] Failed to compress package changelog"
+      rm -rf "$STAGE_DIR"
+      exit 1
+    fi
+
+    chmod 644 "$DOC_DIR/$CHANGELOG_NAME"
+
+    echo "[zyphor] Changelog included as $CHANGELOG_NAME"
+  else
+    echo "[warning] No Debian changelog found. Skipping."
+  fi
+
+  # Never ship the lowercase debian/changelog as a system file
+  rm -f "$STAGE_DIR/debian/changelog"
+  rmdir "$STAGE_DIR/debian" 2>/dev/null
+
+  # ------------------------------------------------------------
   # Build
   # ------------------------------------------------------------
 
-  dpkg-deb --build "$PKG_DIR" "$OUT_FILE"
+  dpkg-deb --root-owner-group --build "$STAGE_DIR" "$OUT_FILE"
+  STATUS=$?
 
-  if [ $? -eq 0 ]; then
+  rm -rf "$STAGE_DIR"
+
+  if [ "$STATUS" -eq 0 ]; then
     echo "[zyphor] Package build complete: $OUT_FILE"
   else
     echo "[error] Package build failed"
