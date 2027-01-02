@@ -1,4 +1,4 @@
-![Zyphor Logo](showcase/zyphor-os-ada-lovelace-lts.png)
+![Zyphor Logo](showcase/banner.jpeg)
 
 ## 📚 Installer
 
@@ -33,23 +33,10 @@ Old Versions
 **Date Created:** March 30, 2026
 
 ---
-**Other projects under Zyphor OS**
-
-Zyphor OS Server - https://github.com/zyphor-os/zyphor-os-server
-
-Zyphor OS Minimal - https://github.com/zyphor-os/zyphor-os-minimal
-
-Zyphor OS Documentation - https://github.com/zyphor-os/zyphor-os.github.io
-
-Website - https://zyphor-os.github.io
-
----
 
 ## Contributors
 
 Contributors are not limited to software developers. Some collaborators contributed through ideas, testing, security assessments, bug reporting, graphic design, documentation, feedback, and community support. Their efforts have helped shape and improve Zyphor OS, and their contributions are sincerely appreciated.
-
----
 
 | Avatar | Name | Role |
 |:---:|:---|:---|
@@ -76,36 +63,6 @@ Designed with simplicity, stability, performance, and practicality in mind, Zyph
 Built to make Linux more accessible without compromising its flexibility, Zyphor OS brings together a familiar desktop environment, streamlined system management, and its own collection of utilities through the Zyphor ecosystem.
 
 More than just another Linux distribution, Zyphor OS is an ongoing community-driven project focused on continuous improvement, responsible maintenance, and building an operating system that users can rely on.
-
-## 📸 Screenshots
-
-<p align="center">
-  <img src="showcase/image1.jpg" width="45%" />
-  <img src="showcase/image2.jpg" width="45%" />
-</p>
-
-<p align="center">
-  <img src="showcase/image3.jpg" width="45%" />
-  <img src="showcase/image4.jpg" width="45%" />
-</p>
-
-<p align="center">
-  <img src="showcase/image5.jpg" width="45%" />
-  <img src="showcase/image6.jpg" width="45%" />
-</p>
-
-<p align="center">
-  <img src="showcase/image7.jpg" width="45%" />
-  <img src="showcase/image8.jpg" width="45%" />
-</p>
-
-<p align="center">
-  <img src="showcase/image9.jpg" width="45%" />
-  <img src="showcase/image10.jpg" width="45%" />
-</p>
-
-<p align="center">
-  <img src="showcase/image11.jpg" width="45%" />
 </p>
 
 ---
