@@ -1,3 +1,9 @@
+zyphor-cli (14.10.1~zyphor2.test-3) ada-lovelace; urgency=medium
+
+  * Added a changelog when compiling or building a .deb package package
+
+ -- Mark Jason Espelita <markjasonespelita@gmail.com>  Sat, 02 Jan 2027 19:17:00 +0800
+
 zyphor-cli (14.10.1~zyphor2.test-1) ada-lovelace; urgency=medium
 
   * Added changelog
