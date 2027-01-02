@@ -1,3 +1,9 @@
+zyphor-cli (4.9.1~zyphor3.test-3) bethany; urgency=medium
+
+  * Added a changelog when compiling or building a .deb package package
+
+ -- Mark Jason Espelita <markjasonespelita@gmail.com>  Sat, 02 Jan 2027 19:17:00 +0800
+
 zyphor-cli (4.9.1~zyphor3.test-1) bethany; urgency=medium
 
   * Added changelog
